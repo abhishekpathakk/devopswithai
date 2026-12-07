@@ -847,3 +847,110 @@ p {
   height: auto;
   display: block;
 }
+
+/* Mascot Hero Section on About Page */
+.about-mascot-hero {
+  position: relative;
+  width: 100%;
+  min-height: clamp(540px, 78vh, 760px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 25%, #0d1f3d 0%, #070d1d 52%, #050505 100%);
+  border-bottom: 1px solid rgba(0, 210, 255, 0.14);
+  padding-top: 76px;
+}
+
+.mascot-bg-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(4.2rem, 17vw, 13.5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  color: rgba(255, 255, 255, 0.08);
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.mascot-stage {
+  position: relative;
+  width: min(920px, 94vw);
+  height: clamp(440px, 64vh, 600px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 2;
+}
+
+.mascot-arrow-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.mascot-node-btn {
+  position: absolute;
+  z-index: 5;
+  background: transparent;
+  border: none;
+  font-family: 'Caveat', cursive;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 700;
+  color: #f4f7ff;
+  cursor: pointer;
+  padding: 0.25rem 0.65rem;
+  border-radius: 10px;
+  transition: color 0.25s ease, text-shadow 0.25s ease, transform 0.25s ease;
+  white-space: nowrap;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+
+.mascot-node-btn:hover,
+.mascot-node-btn.active {
+  color: var(--color-accent);
+  text-shadow: 0 0 18px rgba(0, 210, 255, 0.7);
+  transform: scale(1.08);
+}
+
+.mascot-mobile-pills {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .about-mascot-hero {
+    min-height: auto;
+    padding: 96px 1rem 2.5rem;
+    flex-direction: column;
+  }
+
+  .mascot-stage {
+    height: 360px;
+    width: 100%;
+  }
+
+  .mascot-arrow-svg,
+  .mascot-node-btn {
+    display: none;
+  }
+
+  .mascot-mobile-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-top: 1.25rem;
+    z-index: 5;
+    position: relative;
+  }
+}
