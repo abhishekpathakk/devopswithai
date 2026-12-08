@@ -6,7 +6,7 @@ const STAGES = [
   {
     id: 'build',
     label: 'Build',
-    x: 140,
+    x: 135,
     icon: Terminal,
     summary: 'Structured specs & AI-assisted implementation',
     detail: 'Requirements, domain models, frontend/backend APIs, and database migrations are built with clean module boundaries—reviewed line-by-line by a human engineer.',
@@ -15,7 +15,7 @@ const STAGES = [
   {
     id: 'observe',
     label: 'Observe',
-    x: 380,
+    x: 375,
     icon: Activity,
     summary: 'Structured logs, metrics & trace readiness',
     detail: 'Telemetry, health probes, and error alerting are wired in before launch—so nothing runs blind in production.',
@@ -24,7 +24,7 @@ const STAGES = [
   {
     id: 'evaluate',
     label: 'Evaluate',
-    x: 620,
+    x: 625,
     icon: ShieldCheck,
     summary: 'Automated tests, security scans & 7 quality gates',
     detail: 'Unit, integration, and E2E suites plus dependency/IAM vulnerability scans verify that AI-accelerated code is actually production-ready.',
@@ -33,7 +33,7 @@ const STAGES = [
   {
     id: 'deploy',
     label: 'Deploy',
-    x: 860,
+    x: 865,
     icon: Rocket,
     summary: 'Versioned IaC & zero-downtime cloud rollout',
     detail: 'Infrastructure as Code provisions repeatable environments and promotes immutable artifacts through CI/CD with one-click rollback readiness.',
@@ -73,7 +73,7 @@ const PipelineAnimation = () => {
               type="button"
               onClick={() => setActiveIdx(idx)}
               className={`pipeline-label pipeline-label-btn ${isActive ? 'active' : ''}`}
-              style={{ left: `${(stage.x / 1000) * 100}%` }}
+              style={{ left: `${(stage.x / 1000) * 100}%`, translate: '-50% 0' }}
               initial={{ opacity: 0, y: -16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
