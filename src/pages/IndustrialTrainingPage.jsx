@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import IndustrialTraining from '../components/IndustrialTraining';
 import { motion } from 'framer-motion';
 
@@ -11,6 +11,7 @@ const IndustrialTrainingPage = () => {
     year: '3rd Year'
   });
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -18,25 +19,34 @@ const IndustrialTrainingPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+    const webhookUrl =
+      import.meta.env.VITE_TRAINING_WEBHOOK_URL ||
+      'https://53ky6bcalhclxal32iwopxvqym0gaqyl.lambda-url.us-east-1.on.aws/';
+
+    setIsSubmitting(true);
     try {
-      const res = await fetch('/api/enroll', {
+      const res = await fetch(webhookUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({
+          ...formData,
+          submittedAt: new Date().toISOString()
+        })
       });
-      
+
       if (res.ok) {
         setSubmitted(true);
       } else {
-        console.error("Enrollment failed", await res.text());
-        alert("There was an error submitting your form. Please try again.");
+        console.error('Enrollment failed', await res.text());
+        alert('There was an error submitting your form. Please try again.');
       }
     } catch (error) {
-      console.error("Network error during enrollment", error);
-      alert("Network error. Please try again.");
+      console.error('Network error during enrollment', error);
+      alert('Network error. Please try again.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -103,8 +113,13 @@ const IndustrialTrainingPage = () => {
                   </select>
                 </div>
 
-                <button type="submit" className="btn btn-primary" style={{ padding: '1.25rem', fontSize: '1.1rem', marginTop: '1rem' }}>
-                  Submit Application
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="btn btn-primary"
+                  style={{ padding: '1.25rem', fontSize: '1.1rem', marginTop: '1rem', opacity: isSubmitting ? 0.7 : 1 }}
+                >
+                  {isSubmitting ? 'Submitting...' : 'Submit Application'}
                 </button>
               </motion.form>
             )}
