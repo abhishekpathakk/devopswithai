@@ -1,278 +1,597 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, Cpu, Network, CloudCog, ShieldCheck, Layers } from 'lucide-react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  XCircle,
+  Code2,
+  Layers,
+  GitBranch,
+  Lock,
+  Mail,
+  ExternalLink,
+  FlaskConical,
+  ShieldCheck,
+  Activity
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import NeuralBackground from '../components/NeuralBackground';
-import TestimonialSlider from '../components/TestimonialSlider';
+import HeroArchitectureConsole from '../components/HeroArchitectureConsole';
 import PipelineAnimation from '../components/PipelineAnimation';
 import LogoTicker from '../components/LogoTicker';
 
-const Counter = ({ value, duration = 2 }) => {
-  const [count, setCount] = React.useState(0);
+const PILLARS = [
+  {
+    num: '01',
+    title: 'Accelerated Development',
+    desc: 'Shorten delivery cycles from requirements to working software using AI-assisted engineering with clear technical specs.'
+  },
+  {
+    num: '02',
+    title: 'Legacy Modernization',
+    desc: 'Transform brittle monoliths, outdated APIs, and manual infrastructure into modular, cloud-native applications.'
+  },
+  {
+    num: '03',
+    title: 'Cost Optimization',
+    desc: 'Eliminate repetitive boilerplate and manual operational overhead—lowering both build and cloud maintenance costs.'
+  },
+  {
+    num: '04',
+    title: 'Engineering Quality',
+    desc: 'Preserve strict testing, security scanning, clean architecture, and long-term maintainability on every release.'
+  }
+];
 
-  React.useEffect(() => {
-    let start = 0;
-    const end = parseInt(value.replace(/[^0-9]/g, ''));
-    if (start === end) return;
+const CORE_SERVICES = [
+  {
+    num: '01',
+    path: '/services/app-development',
+    tag: 'BUILD',
+    title: 'AI-Driven Application Development',
+    summary: 'Full-stack web applications and business platforms engineered from structured specs to automated CI/CD.',
+    points: [
+      'Generate & refine requirements, specs, and architecture plans',
+      'Develop frontend, backend, APIs & database integrations',
+      'Implement automated testing & deployment pipelines'
+    ]
+  },
+  {
+    num: '02',
+    path: '/services/modernization',
+    tag: 'MODERNIZE',
+    title: 'Legacy Application Modernization',
+    summary: 'Incremental refactoring of aging monoliths, databases, and integrations into containerized cloud-native systems.',
+    points: [
+      'Refactor outdated codebases with regression safety nets',
+      'Modernize databases, APIs & application integrations',
+      'Containerize workloads; introduce microservices only where justified'
+    ]
+  },
+  {
+    num: '03',
+    path: '/services/rapid-mvp',
+    tag: 'VALIDATE',
+    title: 'Rapid Prototyping & MVP Development',
+    summary: 'Convert business ideas into functional, testable MVPs quickly—without throwaway boilerplate.',
+    points: [
+      'Validate business requirements through working software',
+      'Keep clean module boundaries for post-MVP scaling',
+      'Ship live preview environments without wasted cycles'
+    ]
+  },
+  {
+    num: '04',
+    path: '/services/devops-cloud',
+    tag: 'SCALE & SECURE',
+    title: 'AI-Driven DevOps & Cloud Engineering',
+    summary: 'Production infrastructure, Kubernetes, CI/CD automation, observability, and DevSecOps across AWS, Azure & GCP.',
+    points: [
+      'Infrastructure as Code (AWS CDK / Terraform) & CI/CD',
+      'Kubernetes, container orchestration & cloud optimization',
+      'Security automation, IAM hardening & observability'
+    ]
+  }
+];
 
-    let totalMiliseconds = duration * 1000;
-    let incrementTime = totalMiliseconds / end;
+const TRADITIONAL_ITEMS = [
+  'Extensive manual requirement analysis and slow handoffs',
+  'Manual documentation and static architecture preparation',
+  'Repetitive boilerplate coding and slow implementation',
+  'Time-consuming manual test creation at the end',
+  'Manual deployment checklists and fragile operations'
+];
 
-    let timer = setInterval(() => {
-      start += 1;
-      setCount(start);
-      if (start === end) clearInterval(timer);
-    }, incrementTime);
+const AI_DRIVEN_ITEMS = [
+  'AI-assisted requirement analysis and edge-case discovery',
+  'Structured technical specs and architecture planning upfront',
+  'AI-assisted implementation with human engineering oversight',
+  'Automated code reviews, unit, integration & E2E test generation',
+  'CI/CD-driven deployment, IaC provisioning & validation',
+  'Continuous security, performance, and reliability checks'
+];
 
-    return () => clearInterval(timer);
-  }, [value, duration]);
+const QUALITY_GATES = [
+  {
+    num: '01',
+    code: 'ARCH_REVIEW',
+    title: 'Architecture & Design Reviews',
+    desc: 'Every system boundary, data model, and failure mode is reviewed by an engineer before scaling implementation.',
+    checks: ['Domain & module boundary review', 'Database schema & indexing audit', 'Failure mode & dependency mapping']
+  },
+  {
+    num: '02',
+    code: 'CODE_QUALITY',
+    title: 'Code Quality & Maintainability',
+    desc: 'AI output is refactored for clarity—shallow nesting, zero duplicated logic, strict linting, and readable naming.',
+    checks: ['Zero duplicated business logic', 'Strict ESLint / static type checks', 'Clean, maintainable module interfaces']
+  },
+  {
+    num: '03',
+    code: 'TEST_SUITES',
+    title: 'Unit, Integration & E2E Testing',
+    desc: 'Automated test suites verify core business rules, API contracts, and end-to-end user flows on every commit.',
+    checks: ['Unit tests for critical logic', 'API & database integration checks', 'End-to-end user journey verification']
+  },
+  {
+    num: '04',
+    code: 'DEVSECOPS',
+    title: 'Security & Vulnerability Scanning',
+    desc: 'Dependency audits, secret detection, input sanitization, and least-privilege IAM guard every build.',
+    checks: ['Dependency & container CVE scans', 'Secret & credential leak prevention', 'Least-privilege IAM & input validation']
+  },
+  {
+    num: '05',
+    code: 'PERF_SCALE',
+    title: 'Performance & Scalability Validation',
+    desc: 'Query efficiency, bundle size budgets, caching headers, and autoscaling behavior are verified before launch.',
+    checks: ['Query latency & N+1 checks', 'Frontend bundle & asset optimization', 'Autoscaling & rate-limit readiness']
+  },
+  {
+    num: '06',
+    code: 'IAC_DEPLOY',
+    title: 'Infrastructure & Deployment Validation',
+    desc: 'Versioned IaC plans, container health checks, and staging parity ensure zero surprises in production.',
+    checks: ['IaC plan diff & drift detection', 'Container health & readiness probes', 'Staging-to-production parity']
+  },
+  {
+    num: '07',
+    code: 'OBSERVABILITY',
+    title: 'Monitoring, Observability & Rollback',
+    desc: 'Structured logging, real-time alerts, and tested rollback paths mean issues are caught and reversed fast.',
+    checks: ['Structured logs & error alerting', 'Latency & availability telemetry', 'Tested automated rollback path']
+  }
+];
 
-  return <>{count}{value.replace(/[0-9]/g, '')}</>;
-};
+const USE_CASES = [
+  { num: '01', title: 'Legacy Application Modernization', desc: 'Incremental refactoring of aging enterprise apps into containerized, cloud-native services.' },
+  { num: '02', title: 'Enterprise Web Application Development', desc: 'Full-stack portals and customer-facing platforms built for reliability and clean UX.' },
+  { num: '03', title: 'Internal Business Workflow Automation', desc: 'Custom dashboards and automated pipelines replacing spreadsheet-driven operations.' },
+  { num: '04', title: 'API Development & Integration', desc: 'Versioned REST/GraphQL APIs connecting databases, SaaS tools, and internal services.' },
+  { num: '05', title: 'Cloud-Native Application Development', desc: 'Stateless, container-ready applications engineered for AWS, Azure, and GCP.' },
+  { num: '06', title: 'Monolith-to-Modular Transformation', desc: 'Clean domain separation and contract testing without risky big-bang rewrites.' },
+  { num: '07', title: 'Infrastructure Automation (IaC)', desc: 'Repeatable, version-controlled cloud environments eliminating manual console drift.' },
+  { num: '08', title: 'AI-Assisted Software Delivery', desc: 'End-to-end spec-to-production workflows with human review and automated quality gates.' }
+];
+
+const CAPABILITY_GROUPS = [
+  {
+    icon: Code2,
+    title: 'Application & APIs',
+    items: ['React & Modern Web', 'Node.js & Python', 'REST & GraphQL APIs', 'Type-Safe Contracts']
+  },
+  {
+    icon: Layers,
+    title: 'Data & Databases',
+    items: ['PostgreSQL & MySQL', 'Cloud SQL & Spanner', 'Databricks & Airflow', 'Zero-Downtime CDC']
+  },
+  {
+    icon: GitBranch,
+    title: 'Containers & CI/CD',
+    items: ['Docker & Multi-Stage Builds', 'Kubernetes (EKS / GKE)', 'GitHub Actions', 'Blue/Green & Canary']
+  },
+  {
+    icon: Lock,
+    title: 'Cloud, IaC & DevSecOps',
+    items: ['AWS, Azure & GCP', 'AWS CDK & Terraform', 'Least-Privilege IAM', 'Observability & Alerts']
+  }
+];
 
 const Home = () => {
-  const handleExploreClick = (e) => {
-    e.preventDefault();
-    document.getElementById('pipeline-section')?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const [activeGateIdx, setActiveGateIdx] = useState(0);
+  const [activePillarIdx, setActivePillarIdx] = useState(0);
+  const activeGate = QUALITY_GATES[activeGateIdx];
 
   const fadeInUp = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
-  };
-
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2 }
-    }
+    hidden: { opacity: 0, y: 22 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } }
   };
 
   return (
     <>
-      {/* Hero Section */}
-      <section className="hero" style={{ position: 'relative', overflow: 'hidden' }}>
+      {/* 1. Asymmetric Engineering Hero */}
+      <section className="hero-asymmetric blueprint-grid">
         <NeuralBackground />
-        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-          <motion.div 
-            className="hero-content"
-            initial="hidden"
-            animate="visible"
-            variants={staggerContainer}
-          >
-            <motion.div variants={fadeInUp} className="hero-badge">
-              Leading the Digital Frontier
-            </motion.div>
-            <motion.h1 variants={fadeInUp} className="text-huge">
-              Architecting Intelligence.<br />Engineering Scale.
-            </motion.h1>
-            <motion.p variants={fadeInUp} style={{ fontSize: 'min(1.25rem, 4.5vw)' }}>
-              Engineering the next generation of hyper-scalable, AI-driven infrastructure to redefine digital possibilities.
-            </motion.p>
-            <motion.div variants={fadeInUp} className="hero-buttons">
-              <button onClick={handleExploreClick} className="btn btn-primary">
-                Explore Our Pipeline <ArrowRight size={18} style={{ marginLeft: '8px' }} />
-              </button>
-              <a href="#contact" className="btn btn-outline">
-                Book a Consultation
-              </a>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      <div id="pipeline-section">
-        <PipelineAnimation />
-      </div>
-      <LogoTicker />
-
-      {/* Expertise / Services */}
-      <section id="expertise" className="section">
-        <div className="container">
-          <motion.div 
-            className="section-title"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={fadeInUp}
-          >
-            <h2>Core Expertise</h2>
-            <p style={{ maxWidth: '600px', margin: '0 auto' }}>Leveraging deep technical knowledge to deliver scalable, secure, and intelligent solutions for complex enterprise challenges.</p>
-          </motion.div>
-
-          <motion.div 
-            className="services-grid"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={staggerContainer}
-          >
-            <motion.div variants={fadeInUp}>
-              <Link to="/services/modernization" className="service-card" style={{ display: 'block', height: '100%' }}>
-                <Layers className="service-icon" />
-                <h3>Enterprise Modernization & AWS CDK</h3>
-                <p>Modernizing legacy architectures for industry leaders like Costco, FedEx, and Hyundai. We leverage AWS CDK, microservices, and automated IaC for unmatched velocity.</p>
-              </Link>
-            </motion.div>
-
-            <motion.div variants={fadeInUp}>
-              <Link to="/services/ai" className="service-card" style={{ display: 'block', height: '100%' }}>
-                <Cpu className="service-icon" />
-                <h3>AI Strategy & Implementation</h3>
-                <p>From predictive analytics to Generative AI, we design bespoke intelligent systems that integrate seamlessly into your business workflows.</p>
-              </Link>
-            </motion.div>
-
-            <motion.div variants={fadeInUp}>
-              <Link to="/services/mlops" className="service-card" style={{ display: 'block', height: '100%' }}>
-                <CloudCog className="service-icon" />
-                <h3>End-to-End MLOps Ecosystems</h3>
-                <p>Streamlining the lifecycle from research to production. We architect automated pipelines for model training, orchestration, and monitoring.</p>
-              </Link>
-            </motion.div>
-
-            <motion.div variants={fadeInUp}>
-              <Link to="/services/dataops" className="service-card" style={{ display: 'block', height: '100%' }}>
-                <Network className="service-icon" />
-                <h3>DataOps: Databricks & Airflow</h3>
-                <p>Unlock the full potential of your data with scalable DataOps practices, resilient pipelines and modern data lakehouses.</p>
-              </Link>
-            </motion.div>
-
-            <motion.div variants={fadeInUp}>
-              <Link to="/services/db-migration" className="service-card" style={{ display: 'block', height: '100%' }}>
-                <ShieldCheck className="service-icon" />
-                <h3>Database Migration</h3>
-                <p>Seamlessly migrate your legacy databases to modern, cloud-native solutions like Spanner and Cloud SQL with zero downtime.</p>
-              </Link>
-            </motion.div>
-            
-            <motion.div variants={fadeInUp}>
-              <Link to="/services/cloud-migration" className="service-card" style={{ display: 'block', height: '100%' }}>
-                <Network className="service-icon" />
-                <h3>Cloud to Cloud Migration</h3>
-                <p>Strategically move your workloads between cloud providers (e.g. Azure to GCP) to optimize costs, enhance performance, and leverage ecosystems.</p>
-              </Link>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* About Section for SEO */}
-      <section id="about" className="section" style={{ backgroundColor: 'var(--color-bg-secondary)' }}>
-        <div className="container">
-          <div className="stats-grid" style={{ gridTemplateColumns: '1fr' }}>
-            <motion.div 
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto' }}
+        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+          <div className="hero-split-grid">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55 }}
             >
-              <h2 className="text-title mb-6">The Engineer Behind the Architecture</h2>
-              <p className="mb-8" style={{ fontSize: 'min(1.2rem, 4vw)' }}>
-                As a seasoned <strong>Software Engineer</strong> and <strong>DevOps Specialist</strong>, Abhishek Pathak brings years of experience in building high-scale distributed systems and intelligent AI platforms. My mission is to bridge the gap between complex codebases and production-ready infrastructure.
+              <div className="mono-eyebrow">
+                <span className="pulse-dot" />
+                ABHISHEK PATHAK · DEVOPS WITH AI
+              </div>
+              <h1 className="hero-display-title">
+                Build Faster.<br />
+                Modernize Smarter.<br />
+                <span className="text-accent-gradient">Engineer Better.</span>
+              </h1>
+              <p className="hero-lead">
+                I combine AI-driven engineering practices with proven software architecture, DevOps automation, cloud engineering, and quality assurance—so you ship faster, lower engineering costs, and maintain production-grade reliability.
               </p>
-              <div className="hero-buttons" style={{ justifyContent: 'center' }}>
-                <a href="https://www.linkedin.com/in/abhishekpathakk9/" target="_blank" rel="noopener noreferrer" className="btn btn-outline">
-                  View LinkedIn Profile
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', marginBottom: '2rem' }}>
+                {['Faster Time to Market', 'Lower Engineering Costs', 'Production-Grade Quality'].map((outcome) => (
+                  <span key={outcome} className="outcome-pill">
+                    <CheckCircle2 size={14} color="#00d2ff" />
+                    {outcome}
+                  </span>
+                ))}
+              </div>
+
+              <div className="hero-buttons">
+                <Link to="/modernization-lab" className="btn btn-primary">
+                  Explore Modernization Lab <ArrowRight size={18} style={{ marginLeft: '8px' }} />
+                </Link>
+                <a href="#contact" className="btn btn-outline">
+                  Book a Consultation
                 </a>
               </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.15 }}
+            >
+              <HeroArchitectureConsole />
             </motion.div>
           </div>
         </div>
       </section>
-      
-      <section id="impact" className="section stats">
+
+      {/* 2. Business Challenges I Solve (Human Asymmetric Editorial Split — No 4-Tile Grid) */}
+      <section id="challenges" className="section-compact" style={{ backgroundColor: 'var(--color-bg-secondary)', borderTop: '1px solid rgba(56, 189, 248, 0.1)', borderBottom: '1px solid rgba(56, 189, 248, 0.1)' }}>
         <div className="container">
-          <motion.div 
-            className="stats-grid"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={staggerContainer}
-          >
-            <motion.div variants={fadeInUp}>
-              <div className="stat-number"><Counter value="500" /></div>
-              <div className="stat-label">Fortune 500 Trusted</div>
-            </motion.div>
-            <motion.div variants={fadeInUp}>
-              <div className="stat-number"><Counter value="99.99%" /></div>
-              <div className="stat-label">Uptime Delivered</div>
-            </motion.div>
-            <motion.div variants={fadeInUp}>
-              <div className="stat-number"><Counter value="50" />M+</div>
-              <div className="stat-label">Daily Predictions</div>
-            </motion.div>
-            <motion.div variants={fadeInUp}>
-              <div className="stat-number"><Counter value="40%" /></div>
-              <div className="stat-label">Faster Deployment</div>
-            </motion.div>
-          </motion.div>
+          <div className="challenges-asymmetric">
+            <div>
+              <span className="mono-label">01 // WHAT I ACTUALLY SOLVE</span>
+              <h2 className="text-title" style={{ marginBottom: '1.25rem' }}>
+                Most teams don&apos;t struggle to write code anymore. They struggle to ship software that survives production.
+              </h2>
+              <p style={{ fontSize: '1.05rem', color: '#cbd5e1', marginBottom: 0, maxWidth: '520px' }}>
+                AI makes it easy to generate a prototype in an afternoon—and just as easy to create an unmaintainable mess. My job is to give you the speed without the technical debt.
+              </p>
+            </div>
+
+            <div className="pillars-accordion">
+              {PILLARS.map((pillar, idx) => {
+                const isOpen = idx === activePillarIdx;
+                return (
+                  <button
+                    key={pillar.num}
+                    type="button"
+                    onClick={() => setActivePillarIdx(idx)}
+                    className={`pillar-accordion-item ${isOpen ? 'open' : ''}`}
+                  >
+                    <div className="pillar-accordion-head">
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+                        <span className="mono-num">{pillar.num}</span>
+                        <h3>{pillar.title}</h3>
+                      </div>
+                      <ArrowRight size={16} className="pillar-accordion-arrow" />
+                    </div>
+                    {isOpen && <p className="pillar-accordion-body">{pillar.desc}</p>}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Process */}
-      <section id="process" className="section">
+      {/* 3. AI-Driven Engineering Approach */}
+      <section id="approach" className="section">
         <div className="container">
-          <motion.div 
+          <motion.div
             className="section-title"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: '-80px' }}
+            variants={fadeInUp}
+            style={{ marginBottom: '1.5rem' }}
+          >
+            <span className="mono-label">02 // ENGINEERING APPROACH</span>
+            <h2>From Specification to Production</h2>
+            <p style={{ maxWidth: '720px', margin: '0 auto' }}>
+              AI accelerates engineering execution across requirements, architecture, implementation, and testing—while human engineering judgment and accountability stay firmly in control.
+            </p>
+          </motion.div>
+        </div>
+        <div id="pipeline-section">
+          <PipelineAnimation />
+        </div>
+      </section>
+
+      {/* 4. Core Service Offerings (Asymmetric Sticky Split + Interactive Rows) */}
+      <section id="expertise" className="section" style={{ backgroundColor: 'var(--color-bg-secondary)' }}>
+        <div className="container">
+          <div className="sticky-split-layout">
+            <div className="sticky-left">
+              <span className="mono-label">03 // CORE SERVICE OFFERINGS</span>
+              <h2 className="text-title" style={{ marginBottom: '1rem' }}>How I Build &amp; Modernize Systems</h2>
+              <p style={{ fontSize: '1.05rem', marginBottom: '1.75rem' }}>
+                Technology-agnostic, production-first engineering tailored to startups and enterprises—from initial specs and MVPs to cloud-native modernization.
+              </p>
+              <Link to="/modernization-lab" className="btn btn-outline">
+                <FlaskConical size={16} style={{ marginRight: '8px' }} />
+                See Blueprints in Action
+              </Link>
+            </div>
+
+            <div className="service-rows-stack">
+              {CORE_SERVICES.map((svc) => (
+                <Link key={svc.path} to={svc.path} className="service-row-item">
+                  <div className="service-row-top">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                      <span className="mono-num">{svc.num}</span>
+                      <span className="offering-tag">{svc.tag}</span>
+                    </div>
+                    <ArrowUpRight size={20} className="service-row-arrow" />
+                  </div>
+                  <h3>{svc.title}</h3>
+                  <p className="service-row-summary">{svc.summary}</p>
+                  <ul className="service-row-points">
+                    {svc.points.map((pt) => (
+                      <li key={pt}>
+                        <CheckCircle2 size={14} color="#00d2ff" style={{ flexShrink: 0, marginTop: '3px' }} />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Traditional vs AI-Driven Engineering Comparison */}
+      <section id="comparison" className="section blueprint-grid">
+        <div className="container">
+          <motion.div
+            className="section-title"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-80px' }}
             variants={fadeInUp}
           >
-            <h2>Our Methodology</h2>
-            <p style={{ maxWidth: '600px', margin: '0 auto' }}>A rigorous, proven approach to solving the most difficult engineering and data challenges.</p>
+            <span className="mono-label">04 // SDLC TRANSFORMATION</span>
+            <h2>Traditional vs. AI-Driven Engineering</h2>
+            <p style={{ maxWidth: '680px', margin: '0 auto' }}>
+              How structured AI-driven engineering reshapes the software lifecycle—without sacrificing human accountability.
+            </p>
           </motion.div>
 
-          <div className="process-timeline">
-            {[
-              { title: "Discovery & Audit", desc: "We conduct a deep-dive analysis into your current architecture, identifying bottlenecks and opportunities for AI integration." },
-              { title: "Strategic Architecture", desc: "Our principals design scalable, resilient blueprints aligned with your long-term business objectives." },
-              { title: "Iterative Engineering", desc: "Agile implementation with continuous integration, ensuring transparent progress and immediate value delivery." },
-              { title: "Operational Excellence", desc: "Handover with comprehensive MLOps/DevOps practices, monitoring systems, and team upskilling." }
-            ].map((step, index) => (
-              <motion.div 
-                key={index}
-                className="process-step"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-50px" }}
-                variants={fadeInUp}
-              >
-                <div className="step-number">{index + 1}</div>
-                <div className="timeline-line"></div>
-                <div className="step-content">
-                  <h3>{step.title}</h3>
-                  <p>{step.desc}</p>
+          <div className="comparison-grid">
+            <div className="comparison-card traditional">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+                <h3 style={{ marginBottom: 0 }}>Traditional Approach</h3>
+                <span className="mono-chip muted">MANUAL_HEAVY</span>
+              </div>
+              <ul className="comparison-list">
+                {TRADITIONAL_ITEMS.map((item, i) => (
+                  <li key={i}>
+                    <XCircle size={18} color="#64748b" style={{ flexShrink: 0, marginTop: '3px' }} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="comparison-card ai-driven">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.25rem' }}>
+                <h3 style={{ marginBottom: 0, color: '#00d2ff' }}>AI-Driven Engineering Approach</h3>
+                <span className="lab-illustrative-badge">HUMAN_OVERSIGHT</span>
+              </div>
+              <ul className="comparison-list">
+                {AI_DRIVEN_ITEMS.map((item, i) => (
+                  <li key={i}>
+                    <CheckCircle2 size={18} color="#00d2ff" style={{ flexShrink: 0, marginTop: '3px' }} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="comparison-note">
+                <strong>Core Principle:</strong> AI accelerates engineering work—it never replaces engineering accountability.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Engineering Quality & Security Standards (Interactive 2-Pane Gate Inspector) */}
+      <section id="quality" className="section" style={{ backgroundColor: 'var(--color-bg-secondary)' }}>
+        <div className="container">
+          <div className="section-header-inline" style={{ marginBottom: '2.5rem' }}>
+            <div>
+              <span className="mono-label">05 // QUALITY WITHOUT COMPROMISE</span>
+              <h2>Speed Should Never Come at the Cost of Quality.</h2>
+            </div>
+            <p style={{ maxWidth: '500px', marginBottom: 0, fontSize: '0.98rem' }}>
+              AI-generated code is not automatically production-ready. Every system I ship passes these seven mandatory engineering gates.
+            </p>
+          </div>
+
+          <div className="quality-inspector">
+            {/* Left Rail */}
+            <div className="quality-rail">
+              {QUALITY_GATES.map((gate, idx) => {
+                const isSelected = idx === activeGateIdx;
+                return (
+                  <button
+                    key={gate.num}
+                    type="button"
+                    onClick={() => setActiveGateIdx(idx)}
+                    className={`quality-rail-btn ${isSelected ? 'active' : ''}`}
+                  >
+                    <span className="mono-num">{gate.num}</span>
+                    <span className="quality-rail-title">{gate.title}</span>
+                    <ArrowRight size={15} className="quality-rail-arrow" />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right Active Inspector Pane */}
+            <div className="quality-detail-pane">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeGate.num}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.25rem' }}>
+                    <span className="lab-illustrative-badge">GATE {activeGate.num} · {activeGate.code}</span>
+                    <ShieldCheck size={22} color="#00d2ff" />
+                  </div>
+                  <h3 style={{ fontSize: '1.65rem', marginBottom: '0.85rem' }}>{activeGate.title}</h3>
+                  <p style={{ fontSize: '1.05rem', marginBottom: '1.75rem' }}>{activeGate.desc}</p>
+
+                  <div className="quality-checks-box">
+                    <div className="mono-label" style={{ marginBottom: '0.85rem' }}>VERIFICATION CHECKS</div>
+                    <ul>
+                      {activeGate.checks.map((chk) => (
+                        <li key={chk}>
+                          <CheckCircle2 size={16} color="#00d2ff" style={{ flexShrink: 0, marginTop: '3px' }} />
+                          <span>{chk}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Industry Use Cases (Clean Editorial Index) */}
+      <section id="use-cases" className="section">
+        <div className="container">
+          <div className="section-header-inline" style={{ marginBottom: '2.5rem' }}>
+            <div>
+              <span className="mono-label">06 // REPRESENTATIVE USE CASES</span>
+              <h2>Where AI-Driven Engineering Delivers Value</h2>
+            </div>
+            <Link to="/modernization-lab" className="btn btn-primary">
+              <FlaskConical size={17} style={{ marginRight: '8px' }} />
+              Open Modernization Lab
+            </Link>
+          </div>
+
+          <div className="use-cases-index">
+            {USE_CASES.map((uc) => (
+              <div key={uc.num} className="use-case-row">
+                <div className="use-case-row-left">
+                  <span className="mono-num">{uc.num}</span>
+                  <h3>{uc.title}</h3>
                 </div>
-              </motion.div>
+                <p className="use-case-row-desc">{uc.desc}</p>
+                <span className="illustrative-chip">Illustrative</span>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section id="testimonials" className="section" style={{ backgroundColor: 'var(--color-bg-secondary)' }}>
+      {/* 8. Technology Capabilities (Layered Spec Sheet — No 4-Tile Grid) */}
+      <section id="capabilities" className="section" style={{ backgroundColor: 'var(--color-bg-secondary)' }}>
         <div className="container">
-          <motion.div 
-            className="section-title"
+          <div className="section-header-inline" style={{ marginBottom: '2.5rem' }}>
+            <div>
+              <span className="mono-label">07 // TECHNOLOGY CAPABILITIES</span>
+              <h2>Technology-Agnostic Stack Mastery</h2>
+            </div>
+            <p style={{ maxWidth: '480px', marginBottom: 0, fontSize: '0.98rem' }}>
+              Tools change fast; solid architecture doesn&apos;t. I work across modern stacks without locking your product into a single AI vendor.
+            </p>
+          </div>
+
+          <div className="stack-spec-sheet">
+            {CAPABILITY_GROUPS.map((grp) => {
+              const Icon = grp.icon;
+              return (
+                <div key={grp.title} className="stack-spec-row">
+                  <div className="stack-spec-label">
+                    <Icon size={18} color="#00d2ff" />
+                    <h3>{grp.title}</h3>
+                  </div>
+                  <div className="stack-spec-tags">
+                    {grp.items.map((item) => (
+                      <span key={item} className="cap-tag">{item}</span>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <div style={{ marginTop: '3rem' }}>
+          <LogoTicker />
+        </div>
+      </section>
+
+      {/* 9. Why Choose Abhishek Pathak */}
+      <section id="why-abhishek" className="section">
+        <div className="container">
+          <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeInUp}
+            className="founder-banner"
           >
-            <h2>Client Success Stories</h2>
-            <p style={{ maxWidth: '600px', margin: '0 auto' }}>Hear from leaders who have transformed their infrastructure with our expertise.</p>
+            <span className="mono-label" style={{ display: 'block', marginBottom: '0.85rem' }}>08 // WHY WORK WITH ABHISHEK PATHAK</span>
+            <h2 className="text-title" style={{ marginBottom: '1.25rem' }}>
+              From Code Generation to Production Architecture
+            </h2>
+            <p style={{ fontSize: 'min(1.15rem, 4.2vw)', maxWidth: '800px', margin: '0 auto 1.5rem' }}>
+              With a Lead DevOps background modernizing mission-critical platforms across <strong>global retail, logistics, and automotive</strong> enterprises, I don&apos;t stop at generating application code. I take your software all the way through architecture, security, Infrastructure as Code, CI/CD, testing, and production reliability.
+            </p>
+            <p style={{ fontSize: '1.05rem', color: '#e2e8f0', maxWidth: '760px', margin: '0 auto 2rem', fontStyle: 'italic' }}>
+              &ldquo;I don&apos;t just use AI to write code. I use AI-driven engineering to rethink how software is designed, built, modernized, tested, secured, and delivered.&rdquo;
+            </p>
+            <div className="hero-buttons" style={{ justifyContent: 'center' }}>
+              <Link to="/about" className="btn btn-outline">
+                Meet Abhishek Pathak
+              </Link>
+              <Link to="/industrial-training" className="btn btn-outline" style={{ borderColor: 'rgba(0, 210, 255, 0.45)', color: '#00d2ff' }}>
+                <Activity size={17} style={{ marginRight: '8px' }} />
+                Industrial Training
+              </Link>
+            </div>
           </motion.div>
-          <TestimonialSlider />
         </div>
       </section>
 
-      {/* CTA */}
-      <section id="contact" className="section cta-section">
+      {/* 10. Contact & Consultation CTA */}
+      <section id="contact" className="section cta-section" style={{ backgroundColor: 'var(--color-bg-secondary)' }}>
         <div className="container">
           <motion.div
             initial="hidden"
@@ -280,11 +599,31 @@ const Home = () => {
             viewport={{ once: true }}
             variants={fadeInUp}
           >
-            <h2>Ready to Transform Your Infrastructure?</h2>
-            <p style={{ maxWidth: '600px', margin: '0 auto 2rem' }}>Partner with our experts to build the intelligent, scalable systems that will define your competitive advantage.</p>
-            <button className="btn btn-primary" style={{ padding: '1.25rem 3rem', fontSize: '1.125rem' }}>
-              Schedule an Executive Briefing
-            </button>
+            <span className="mono-label" style={{ display: 'block', marginBottom: '0.75rem' }}>09 // START A CONVERSATION</span>
+            <h2>Ready to Build or Modernize Faster?</h2>
+            <p style={{ maxWidth: '640px', margin: '0 auto 2rem' }}>
+              Let&apos;s discuss your application roadmap, legacy bottlenecks, or MVP goals—and design a production-grade path forward.
+            </p>
+            <div className="hero-buttons" style={{ justifyContent: 'center' }}>
+              <a
+                href="mailto:contact@devopswithai.in?subject=Project%20Consultation%20-%20DevOpsWithAI"
+                className="btn btn-primary"
+                style={{ padding: '1rem 2.25rem', fontSize: '1.05rem' }}
+              >
+                <Mail size={18} style={{ marginRight: '8px' }} />
+                Email Abhishek
+              </a>
+              <a
+                href="https://www.linkedin.com/in/abhishekpathakk9/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline"
+                style={{ padding: '1rem 2.25rem', fontSize: '1.05rem' }}
+              >
+                <ExternalLink size={18} style={{ marginRight: '8px' }} />
+                Connect on LinkedIn
+              </a>
+            </div>
           </motion.div>
         </div>
       </section>
