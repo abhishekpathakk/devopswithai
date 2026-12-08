@@ -93,7 +93,7 @@ const About = () => {
               <a href="https://www.linkedin.com/in/abhishekpathakk9/" target="_blank" rel="noopener noreferrer" className="nav-link" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <ExternalLink size={20} /> LinkedIn
               </a>
-              <a href="mailto:contact@devopswithai.in" className="nav-link" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <a href="mailto:mr.abhishekpathak@gmail.com" className="nav-link" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Mail size={20} /> Email
               </a>
             </div>
