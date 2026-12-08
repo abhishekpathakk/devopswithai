@@ -316,7 +316,7 @@ const MascotHero = () => {
               <ExternalLink size={16} /> LinkedIn
             </a>
             <a
-              href="mailto:contact@devopswithai.in"
+              href="mailto:mr.abhishekpathak@gmail.com"
               className="nav-link"
               style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.9rem' }}
             >

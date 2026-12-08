@@ -606,7 +606,7 @@ const Home = () => {
             </p>
             <div className="hero-buttons" style={{ justifyContent: 'center' }}>
               <a
-                href="mailto:contact@devopswithai.in?subject=Project%20Consultation%20-%20DevOpsWithAI"
+                href="mailto:mr.abhishekpathak@gmail.com?subject=Project%20Consultation%20-%20DevOpsWithAI"
                 className="btn btn-primary"
                 style={{ padding: '1rem 2.25rem', fontSize: '1.05rem' }}
               >
