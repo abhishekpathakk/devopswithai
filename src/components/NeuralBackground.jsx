@@ -57,11 +57,11 @@ const NeuralBackground = () => {
       draw() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(0, 210, 255, 0.8)'; // More intense cyan
+        ctx.fillStyle = 'rgba(236, 233, 226, 0.8)'; // More intense cyan
         ctx.fill();
         // Add a small glow to the particle itself
         ctx.shadowBlur = 10;
-        ctx.shadowColor = 'rgba(0, 210, 255, 0.5)';
+        ctx.shadowColor = 'rgba(236, 233, 226, 0.5)';
       }
     }
 
@@ -86,7 +86,7 @@ const NeuralBackground = () => {
 
           if (dist < connectionDistance) {
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(0, 210, 255, ${(1 - dist / connectionDistance) * 0.8})`; // Higher opacity
+            ctx.strokeStyle = `rgba(236, 233, 226, ${(1 - dist / connectionDistance) * 0.8})`; // Higher opacity
             ctx.lineWidth = 0.8; // Slightly thicker lines
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);

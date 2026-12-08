@@ -119,7 +119,7 @@ const MascotHero = () => {
             height: `${star.size}px`,
             borderRadius: '50%',
             background: '#cfe8ff',
-            boxShadow: '0 0 8px rgba(0, 210, 255, 0.6)',
+            boxShadow: '0 0 8px rgba(236, 233, 226, 0.6)',
             pointerEvents: 'none',
             zIndex: 0,
           }}
@@ -135,7 +135,7 @@ const MascotHero = () => {
           transform: 'translateX(-50%)',
           width: '85%',
           height: '260px',
-          background: 'radial-gradient(ellipse at center, rgba(0, 210, 255, 0.16) 0%, rgba(16, 185, 129, 0.08) 45%, transparent 75%)',
+          background: 'radial-gradient(ellipse at center, rgba(236, 233, 226, 0.16) 0%, rgba(16, 185, 129, 0.08) 45%, transparent 75%)',
           filter: 'blur(40px)',
           pointerEvents: 'none',
           zIndex: 0,
@@ -176,7 +176,7 @@ const MascotHero = () => {
               >
                 <motion.path
                   d={node.path}
-                  stroke={isHovered ? '#00d2ff' : 'rgba(244, 247, 255, 0.85)'}
+                  stroke={isHovered ? '#ece9e2' : 'rgba(236, 233, 226, 0.85)'}
                   strokeWidth={isHovered ? 3.5 : 2.6}
                   strokeLinecap="round"
                   initial={{ pathLength: 0, opacity: 0 }}
@@ -185,7 +185,7 @@ const MascotHero = () => {
                 />
                 <motion.path
                   d={node.arrowHead}
-                  stroke={isHovered ? '#00d2ff' : 'rgba(244, 247, 255, 0.9)'}
+                  stroke={isHovered ? '#ece9e2' : 'rgba(236, 233, 226, 0.9)'}
                   strokeWidth={isHovered ? 3.5 : 2.6}
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -226,7 +226,7 @@ const MascotHero = () => {
             width: 'clamp(220px, 28vw, 320px)',
             height: 'clamp(220px, 28vw, 320px)',
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(0, 210, 255, 0.28) 0%, rgba(138, 43, 226, 0.14) 50%, transparent 72%)',
+            background: 'radial-gradient(circle, rgba(236, 233, 226, 0.28) 0%, rgba(138, 43, 226, 0.14) 50%, transparent 72%)',
             filter: 'blur(32px)',
             pointerEvents: 'none',
             zIndex: 2,
@@ -264,7 +264,7 @@ const MascotHero = () => {
               display: 'flex',
               alignItems: 'flex-end',
               justifyContent: 'center',
-              filter: 'drop-shadow(0 0 24px rgba(0, 210, 255, 0.22))',
+              filter: 'drop-shadow(0 0 24px rgba(236, 233, 226, 0.22))',
             }}
           >
             <img
@@ -301,7 +301,7 @@ const MascotHero = () => {
               padding: '0.65rem 1rem',
               borderRadius: '100px',
               background: 'rgba(8, 13, 28, 0.9)',
-              border: '1px solid rgba(0, 210, 255, 0.45)',
+              border: '1px solid rgba(236, 233, 226, 0.45)',
               backdropFilter: 'blur(12px)',
               boxShadow: '0 10px 30px rgba(0, 0, 0, 0.7)',
             }}
@@ -336,8 +336,8 @@ const MascotHero = () => {
             style={{
               padding: '0.45rem 1rem',
               borderRadius: '100px',
-              background: 'rgba(0, 210, 255, 0.1)',
-              border: '1px solid rgba(0, 210, 255, 0.35)',
+              background: 'rgba(236, 233, 226, 0.1)',
+              border: '1px solid rgba(236, 233, 226, 0.35)',
               color: '#f4f7ff',
               fontFamily: "'Caveat', cursive",
               fontSize: '1.25rem',
@@ -348,7 +348,7 @@ const MascotHero = () => {
               gap: '0.35rem',
             }}
           >
-            <Sparkles size={13} color="#00d2ff" />
+            <Sparkles size={13} color="#ece9e2" />
             {node.label}
           </button>
         ))}

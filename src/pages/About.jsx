@@ -52,7 +52,7 @@ const About = () => {
               <span className="hero-badge" style={{ marginBottom: 0 }}>
                 The Mind Behind DevOpsWithAI
               </span>
-              <span className="hero-badge" style={{ marginBottom: 0, borderColor: 'rgba(0, 210, 255, 0.4)', color: 'var(--color-accent)' }}>
+              <span className="hero-badge" style={{ marginBottom: 0, borderColor: 'rgba(236, 233, 226, 0.4)', color: 'var(--color-accent)' }}>
                 8+ Years Experience • Principal Architect
               </span>
             </motion.div>

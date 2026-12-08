@@ -236,7 +236,7 @@ const Home = () => {
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', marginBottom: '2rem' }}>
                 {['Faster Time to Market', 'Lower Engineering Costs', 'Production-Grade Quality'].map((outcome) => (
                   <span key={outcome} className="outcome-pill">
-                    <CheckCircle2 size={14} color="#00d2ff" />
+                    <CheckCircle2 size={14} color="#ece9e2" />
                     {outcome}
                   </span>
                 ))}
@@ -357,7 +357,7 @@ const Home = () => {
                   <ul className="service-row-points">
                     {svc.points.map((pt) => (
                       <li key={pt}>
-                        <CheckCircle2 size={14} color="#00d2ff" style={{ flexShrink: 0, marginTop: '3px' }} />
+                        <CheckCircle2 size={14} color="#ece9e2" style={{ flexShrink: 0, marginTop: '3px' }} />
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -404,13 +404,13 @@ const Home = () => {
 
             <div className="comparison-card ai-driven">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.25rem' }}>
-                <h3 style={{ marginBottom: 0, color: '#00d2ff' }}>AI-Driven Engineering Approach</h3>
+                <h3 style={{ marginBottom: 0, color: '#ece9e2' }}>AI-Driven Engineering Approach</h3>
                 <span className="lab-illustrative-badge">HUMAN_OVERSIGHT</span>
               </div>
               <ul className="comparison-list">
                 {AI_DRIVEN_ITEMS.map((item, i) => (
                   <li key={i}>
-                    <CheckCircle2 size={18} color="#00d2ff" style={{ flexShrink: 0, marginTop: '3px' }} />
+                    <CheckCircle2 size={18} color="#ece9e2" style={{ flexShrink: 0, marginTop: '3px' }} />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -468,7 +468,7 @@ const Home = () => {
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.25rem' }}>
                     <span className="lab-illustrative-badge">GATE {activeGate.num} · {activeGate.code}</span>
-                    <ShieldCheck size={22} color="#00d2ff" />
+                    <ShieldCheck size={22} color="#ece9e2" />
                   </div>
                   <h3 style={{ fontSize: '1.65rem', marginBottom: '0.85rem' }}>{activeGate.title}</h3>
                   <p style={{ fontSize: '1.05rem', marginBottom: '1.75rem' }}>{activeGate.desc}</p>
@@ -478,7 +478,7 @@ const Home = () => {
                     <ul>
                       {activeGate.checks.map((chk) => (
                         <li key={chk}>
-                          <CheckCircle2 size={16} color="#00d2ff" style={{ flexShrink: 0, marginTop: '3px' }} />
+                          <CheckCircle2 size={16} color="#ece9e2" style={{ flexShrink: 0, marginTop: '3px' }} />
                           <span>{chk}</span>
                         </li>
                       ))}
@@ -539,7 +539,7 @@ const Home = () => {
               return (
                 <div key={grp.title} className="stack-spec-row">
                   <div className="stack-spec-label">
-                    <Icon size={18} color="#00d2ff" />
+                    <Icon size={18} color="#ece9e2" />
                     <h3>{grp.title}</h3>
                   </div>
                   <div className="stack-spec-tags">
@@ -581,7 +581,7 @@ const Home = () => {
               <Link to="/about" className="btn btn-outline">
                 Meet Abhishek Pathak
               </Link>
-              <Link to="/industrial-training" className="btn btn-outline" style={{ borderColor: 'rgba(0, 210, 255, 0.45)', color: '#00d2ff' }}>
+              <Link to="/industrial-training" className="btn btn-outline" style={{ borderColor: 'rgba(236, 233, 226, 0.45)', color: '#ece9e2' }}>
                 <Activity size={17} style={{ marginRight: '8px' }} />
                 Industrial Training
               </Link>
