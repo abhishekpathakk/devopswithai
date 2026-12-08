@@ -258,8 +258,8 @@ const MascotHero = () => {
             }}
             whileHover={{ scale: 1.04 }}
             style={{
-              width: 'clamp(230px, 28vw, 330px)',
-              height: 'clamp(280px, 34vw, 390px)',
+              width: 'clamp(175px, 28vw, 330px)',
+              height: 'clamp(220px, 34vw, 390px)',
               position: 'relative',
               display: 'flex',
               alignItems: 'flex-end',

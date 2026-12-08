@@ -6,7 +6,7 @@ const STAGES = [
   {
     id: 'build',
     label: 'Build',
-    x: 200,
+    x: 140,
     icon: Terminal,
     summary: 'Structured specs & AI-assisted implementation',
     detail: 'Requirements, domain models, frontend/backend APIs, and database migrations are built with clean module boundaries—reviewed line-by-line by a human engineer.',
@@ -15,7 +15,7 @@ const STAGES = [
   {
     id: 'observe',
     label: 'Observe',
-    x: 400,
+    x: 380,
     icon: Activity,
     summary: 'Structured logs, metrics & trace readiness',
     detail: 'Telemetry, health probes, and error alerting are wired in before launch—so nothing runs blind in production.',
@@ -24,7 +24,7 @@ const STAGES = [
   {
     id: 'evaluate',
     label: 'Evaluate',
-    x: 600,
+    x: 620,
     icon: ShieldCheck,
     summary: 'Automated tests, security scans & 7 quality gates',
     detail: 'Unit, integration, and E2E suites plus dependency/IAM vulnerability scans verify that AI-accelerated code is actually production-ready.',
@@ -33,7 +33,7 @@ const STAGES = [
   {
     id: 'deploy',
     label: 'Deploy',
-    x: 800,
+    x: 860,
     icon: Rocket,
     summary: 'Versioned IaC & zero-downtime cloud rollout',
     detail: 'Infrastructure as Code provisions repeatable environments and promotes immutable artifacts through CI/CD with one-click rollback readiness.',

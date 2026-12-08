@@ -936,29 +936,23 @@ p {
 
 @media (max-width: 768px) {
   .about-mascot-hero {
-    min-height: auto;
-    padding: 96px 1rem 2.5rem;
+    min-height: 430px;
+    padding: 88px 0.5rem 2rem;
     flex-direction: column;
   }
 
   .mascot-stage {
-    height: 360px;
+    height: 310px;
     width: 100%;
   }
 
-  .mascot-arrow-svg,
   .mascot-node-btn {
-    display: none;
+    font-size: 1.25rem;
+    padding: 0.15rem 0.4rem;
   }
 
   .mascot-mobile-pills {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.65rem;
-    margin-top: 1.25rem;
-    z-index: 5;
-    position: relative;
+    display: none;
   }
 }
 
@@ -2065,6 +2059,7 @@ p {
 
 /* Converged Pipeline Output Block */
 .pipeline-label-btn {
+  transform: translateX(-50%);
   background: rgba(8, 13, 26, 0.85);
   border: 1px solid rgba(56, 189, 248, 0.25);
   border-radius: 100px;
@@ -2073,7 +2068,19 @@ p {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   color: #cbd5e1;
+  white-space: nowrap;
   transition: all 0.2s ease;
+}
+
+@media (max-width: 640px) {
+  .pipeline-label-btn {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.52rem;
+  }
+
+  .pipeline-converge-card {
+    padding: 1.25rem 1rem;
+  }
 }
 
 .pipeline-label-btn:hover,
