@@ -118,7 +118,7 @@ const HeroArchitectureConsole = () => {
               <ul>
                 {activeTab.after.items.map((item) => (
                   <li key={item}>
-                    <CheckCircle2 size={14} color="#00d2ff" style={{ flexShrink: 0, marginTop: '3px' }} />
+                    <CheckCircle2 size={14} color="#ece9e2" style={{ flexShrink: 0, marginTop: '3px' }} />
                     <span>{item}</span>
                   </li>
                 ))}

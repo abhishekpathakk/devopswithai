@@ -186,15 +186,15 @@ const ModernizationLab = () => {
                 gap: '0.75rem',
                 padding: '0.9rem 1.25rem',
                 borderRadius: '12px',
-                background: 'rgba(0, 210, 255, 0.08)',
-                border: '1px solid rgba(0, 210, 255, 0.28)',
+                background: 'rgba(236, 233, 226, 0.08)',
+                border: '1px solid rgba(236, 233, 226, 0.28)',
                 fontSize: '0.92rem',
                 color: '#dbeafe'
               }}
             >
-              <Info size={18} color="#00d2ff" style={{ marginTop: '2px', flexShrink: 0 }} />
+              <Info size={18} color="#ece9e2" style={{ marginTop: '2px', flexShrink: 0 }} />
               <span>
-                <strong>Transparency Note:</strong> The blueprints below are <strong>illustrative engineering demonstrations</strong> showing my architecture, delivery workflow, and quality gates—distinct from private enterprise engagements. Learn more about my background on <Link to="/about" style={{ color: '#00d2ff', textDecoration: 'underline' }}>About</Link>.
+                <strong>Transparency Note:</strong> The blueprints below are <strong>illustrative engineering demonstrations</strong> showing my architecture, delivery workflow, and quality gates—distinct from private enterprise engagements. Learn more about my background on <Link to="/about" style={{ color: '#ece9e2', textDecoration: 'underline' }}>About</Link>.
               </span>
             </div>
           </motion.div>
@@ -244,7 +244,7 @@ const ModernizationLab = () => {
                 <div className="lab-card-header">
                   <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
                     <div className="lab-icon-box">
-                      <Icon size={24} color="#00d2ff" />
+                      <Icon size={24} color="#ece9e2" />
                     </div>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap', marginBottom: '0.35rem' }}>
@@ -259,7 +259,7 @@ const ModernizationLab = () => {
 
                   <div className="lab-transform-pill">
                     <span>{bp.fromLabel}</span>
-                    <ArrowRight size={15} color="#00d2ff" />
+                    <ArrowRight size={15} color="#ece9e2" />
                     <span style={{ color: '#fff', fontWeight: 600 }}>{bp.toLabel}</span>
                   </div>
                 </div>
@@ -269,11 +269,11 @@ const ModernizationLab = () => {
                   {bp.architectureFlow.map((step, i) => (
                     <div key={i} className="lab-arch-step-wrap">
                       <div className="lab-arch-step">
-                        <FileCode2 size={15} color="#00d2ff" />
+                        <FileCode2 size={15} color="#ece9e2" />
                         <span>{step}</span>
                       </div>
                       {i < bp.architectureFlow.length - 1 && (
-                        <ArrowRight size={16} color="rgba(0, 210, 255, 0.55)" className="lab-arch-arrow" />
+                        <ArrowRight size={16} color="rgba(236, 233, 226, 0.55)" className="lab-arch-arrow" />
                       )}
                     </div>
                   ))}
@@ -298,7 +298,7 @@ const ModernizationLab = () => {
                     <ul className="lab-deliverables-list">
                       {bp.deliverables.map((item, i) => (
                         <li key={i}>
-                          <CheckCircle2 size={15} color="#00d2ff" style={{ flexShrink: 0, marginTop: '3px' }} />
+                          <CheckCircle2 size={15} color="#ece9e2" style={{ flexShrink: 0, marginTop: '3px' }} />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -308,7 +308,7 @@ const ModernizationLab = () => {
 
                 {/* 5. Testing, Security & Quality Validation */}
                 <div className="lab-validation-bar">
-                  <ShieldCheck size={20} color="#00d2ff" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <ShieldCheck size={20} color="#ece9e2" style={{ flexShrink: 0, marginTop: '2px' }} />
                   <div>
                     <strong style={{ color: '#fff', display: 'block', marginBottom: '0.2rem' }}>
                       5. Testing, Security &amp; Quality Validation

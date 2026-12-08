@@ -92,7 +92,7 @@ const PipelineAnimation = () => {
             <linearGradient id="lineGradient" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stopColor="rgba(56, 189, 248, 0.15)" />
               <stop offset="55%" stopColor="rgba(56, 189, 248, 0.75)" />
-              <stop offset="100%" stopColor="#00d2ff" />
+              <stop offset="100%" stopColor="#ece9e2" />
             </linearGradient>
             <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
               <feGaussianBlur stdDeviation="4" result="blur" />
@@ -147,7 +147,7 @@ const PipelineAnimation = () => {
             cx="500"
             cy="312"
             r="5"
-            fill="#00d2ff"
+            fill="#ece9e2"
             filter="url(#glow)"
             animate={{ opacity: [0.5, 1, 0.5], scale: [1, 1.3, 1] }}
             transition={{ duration: 2, repeat: Infinity }}
@@ -190,7 +190,7 @@ const PipelineAnimation = () => {
             >
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
-                  <ActiveIcon size={20} color="#00d2ff" />
+                  <ActiveIcon size={20} color="#ece9e2" />
                   <h3 style={{ marginBottom: 0, fontSize: '1.28rem' }}>{activeStage.summary}</h3>
                 </div>
                 <p style={{ marginBottom: 0, fontSize: '0.96rem', maxWidth: '640px' }}>
@@ -201,7 +201,7 @@ const PipelineAnimation = () => {
               <div className="pipeline-converge-checks">
                 {activeStage.checks.map((chk) => (
                   <span key={chk} className="outcome-pill">
-                    <CheckCircle2 size={14} color="#00d2ff" />
+                    <CheckCircle2 size={14} color="#ece9e2" />
                     {chk}
                   </span>
                 ))}
