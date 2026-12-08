@@ -72,7 +72,7 @@ const About = () => {
               style={{ fontSize: 'min(1.2rem, 4.5vw)', color: 'var(--color-text-secondary)', marginBottom: '2rem' }}
             >
               DevOps Architect, Cloud Infrastructure Specialist, and AI Integration Expert. 
-              Trusted by engineering leaders to modernize legacy enterprise platforms for global giants including <strong>Costco</strong>, <strong>FedEx</strong>, and <strong>Hyundai</strong>, utilizing modern IaC like AWS CDK, multi-cloud architectures, and production MLOps.
+              Experienced in modernizing large-scale enterprise platforms across <strong>global retail, logistics, and automotive</strong> sectors—utilizing modern IaC like AWS CDK, multi-cloud architectures, and production MLOps.
             </motion.p>
 
             <div className="expertise-tags" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.75rem', marginBottom: '2rem' }}>
@@ -123,7 +123,7 @@ const About = () => {
             <div className="service-card">
               <Award className="service-icon" />
               <h3>The Impact</h3>
-              <p>From modernizing mission-critical legacy platforms for Costco, FedEx, and Hyundai to architecting automated AWS CDK pipelines and multi-region clusters, we deliver results that scale globally.</p>
+              <p>From modernizing mission-critical legacy platforms across global retail, logistics, and automotive enterprises to architecting automated AWS CDK pipelines and multi-region clusters, I deliver results that scale reliably.</p>
             </div>
           </div>
         </div>

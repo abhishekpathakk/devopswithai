@@ -1,33 +1,31 @@
-import React from 'react';
-
-const companies = [
-  "Costco", "FedEx", "Hyundai", "Cloudflare", "Workday", "Cisco", 
-  "LinkedIn", "Klarna", "Vanta", "Lyft", "Rippling",
-  "Coinbase", "Monday.com", "Bridgewater", "Abridge", "Mercor"
+const technologies = [
+  "AWS", "Google Cloud", "Microsoft Azure", "Kubernetes", "Docker",
+  "Terraform", "AWS CDK", "GitHub Actions", "React", "Node.js",
+  "Python", "PostgreSQL", "Databricks", "Apache Airflow", "Istio", "Prometheus"
 ];
 
 const LogoTicker = () => {
   return (
     <div className="logo-ticker-section">
-      <p className="ticker-heading">Modernizing enterprise platforms & driving AI innovation across global leaders</p>
+      <p className="ticker-heading">Production-tested across cloud platforms, containers, CI/CD, and modern web stacks</p>
       <div className="ticker-wrapper">
         <div className="ticker-track">
-          {/* First set of logos */}
-          {companies.map((logo, index) => (
-            <div key={`logo-1-${index}`} className="ticker-item">
-              <span className="ticker-logo-text">{logo}</span>
+          {/* First set */}
+          {technologies.map((tech, index) => (
+            <div key={`tech-1-${index}`} className="ticker-item">
+              <span className="ticker-logo-text">{tech}</span>
             </div>
           ))}
           {/* Duplicated for infinite scroll effect */}
-          {companies.map((logo, index) => (
-            <div key={`logo-2-${index}`} className="ticker-item">
-              <span className="ticker-logo-text">{logo}</span>
+          {technologies.map((tech, index) => (
+            <div key={`tech-2-${index}`} className="ticker-item">
+              <span className="ticker-logo-text">{tech}</span>
             </div>
           ))}
           {/* Triple for very wide screens */}
-          {companies.map((logo, index) => (
-            <div key={`logo-3-${index}`} className="ticker-item">
-              <span className="ticker-logo-text">{logo}</span>
+          {technologies.map((tech, index) => (
+            <div key={`tech-3-${index}`} className="ticker-item">
+              <span className="ticker-logo-text">{tech}</span>
             </div>
           ))}
         </div>

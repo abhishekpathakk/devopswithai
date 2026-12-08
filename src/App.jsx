@@ -6,6 +6,7 @@ import Home from './pages/Home';
 import ServicePage from './pages/ServicePage';
 import IndustrialTrainingPage from './pages/IndustrialTrainingPage';
 import About from './pages/About';
+import ModernizationLab from './pages/ModernizationLab';
 import SearchModal from './components/SearchModal';
 import './index.css';
 
@@ -53,12 +54,14 @@ function App() {
           <div className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
             {isHome ? (
               <>
+            <Link to="/modernization-lab" className="nav-link" onClick={() => setIsMenuOpen(false)}>Modernization Lab</Link>
             <Link to="/about" className="nav-link" onClick={() => setIsMenuOpen(false)}>About Us</Link>
             <Link to="/industrial-training" className="nav-link" style={{ color: 'var(--color-accent)' }} onClick={() => setIsMenuOpen(false)}>Industrial Training</Link>
               </>
             ) : (
               <>
                 <Link to="/" className="nav-link" onClick={() => setIsMenuOpen(false)}>Home</Link>
+                <Link to="/modernization-lab" className="nav-link" onClick={() => setIsMenuOpen(false)}>Modernization Lab</Link>
                 <Link to="/about" className="nav-link" onClick={() => setIsMenuOpen(false)}>About Us</Link>
                 <Link to="/industrial-training" className="nav-link" style={{ color: 'var(--color-accent)' }} onClick={() => setIsMenuOpen(false)}>Industrial Training</Link>
               </>
@@ -77,6 +80,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route path="/modernization-lab" element={<ModernizationLab />} />
           <Route path="/services/:serviceId" element={<ServicePage />} />
           <Route path="/industrial-training" element={<IndustrialTrainingPage />} />
         </Routes>
@@ -89,18 +93,17 @@ function App() {
             <div>
               <div className="footer-logo">Abhishek Pathak<br/><span style={{fontSize: '1rem', color: 'var(--color-text-secondary)'}}>DevOps & AI</span></div>
               <p style={{ color: '#a0a0a0', fontSize: '0.95rem' }}>
-                Elite consultancy at the intersection of Artificial Intelligence and robust DevOps practices.
+                Build Faster. Modernize Smarter. Engineer Better. AI-driven application development, legacy modernization, and cloud engineering by Abhishek Pathak.
               </p>
             </div>
             <div>
-              <div className="footer-title">Expertise</div>
+              <div className="footer-title">Capabilities</div>
               <div className="footer-links">
-                <Link to="/services/modernization" className="footer-link">Enterprise Modernization</Link>
-                <Link to="/services/ai" className="footer-link">AI Strategy</Link>
-                <Link to="/services/mlops" className="footer-link">MLOps</Link>
-                <Link to="/services/dataops" className="footer-link">DataOps</Link>
-                <Link to="/services/db-migration" className="footer-link">DB Migration</Link>
-                <Link to="/services/cloud-migration" className="footer-link">Cloud Migration</Link>
+                <Link to="/services/app-development" className="footer-link">AI-Driven App Dev</Link>
+                <Link to="/services/modernization" className="footer-link">Legacy Modernization</Link>
+                <Link to="/services/rapid-mvp" className="footer-link">Rapid MVP</Link>
+                <Link to="/services/devops-cloud" className="footer-link">DevOps &amp; Cloud</Link>
+                <Link to="/modernization-lab" className="footer-link">Modernization Lab</Link>
               </div>
             </div>
             <div>

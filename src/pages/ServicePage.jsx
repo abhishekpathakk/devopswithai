@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { servicesData } from '../data/servicesData';
 import NeuralBackground from '../components/NeuralBackground';
@@ -11,7 +11,10 @@ const ServicePage = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [serviceId]);
+    if (service) {
+      document.title = `${service.title} | Abhishek Pathak — DevOps with AI`;
+    }
+  }, [serviceId, service]);
 
   if (!service) {
     return (
@@ -31,7 +34,7 @@ const ServicePage = () => {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.2 }
+      transition: { staggerChildren: 0.15 }
     }
   };
 
@@ -41,24 +44,24 @@ const ServicePage = () => {
       <section className="section" style={{ position: 'relative', overflow: 'hidden', padding: '6rem 0', backgroundColor: 'var(--color-bg-secondary)' }}>
         <NeuralBackground />
         <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-          <motion.div initial="hidden" animate="visible" variants={staggerContainer} style={{ maxWidth: '800px' }}>
+          <motion.div initial="hidden" animate="visible" variants={staggerContainer} style={{ maxWidth: '820px' }}>
             <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '2rem', color: 'var(--color-text-secondary)', fontWeight: 500 }}>
               <ArrowLeft size={18} /> Back to Home
             </Link>
-            <motion.h1 variants={fadeInUp} style={{ fontSize: '3.5rem', marginBottom: '1.5rem' }}>{service.title}</motion.h1>
+            <motion.h1 variants={fadeInUp} className="text-display" style={{ marginBottom: '1.5rem' }}>{service.title}</motion.h1>
             <motion.p variants={fadeInUp} style={{ fontSize: '1.25rem' }}>{service.description}</motion.p>
           </motion.div>
         </div>
       </section>
 
-      {/* Features */}
+      {/* Capabilities / Features */}
       <section className="section">
         <div className="container">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="services-grid">
             {service.features.map((feature, idx) => (
               <motion.div key={idx} variants={fadeInUp} className="service-card" style={{ padding: '2.5rem 2rem' }}>
-                <CheckCircle2 size={36} color="var(--color-accent)" style={{ marginBottom: '1.5rem' }} />
-                <h3 style={{ fontSize: '1.25rem', marginBottom: '1rem' }}>{feature.title}</h3>
+                <CheckCircle2 size={32} color="var(--color-accent)" style={{ marginBottom: '1.25rem' }} />
+                <h3 style={{ fontSize: '1.25rem', marginBottom: '0.85rem' }}>{feature.title}</h3>
                 <p style={{ fontSize: '1rem', marginBottom: 0 }}>{feature.desc}</p>
               </motion.div>
             ))}
@@ -66,31 +69,66 @@ const ServicePage = () => {
         </div>
       </section>
 
-      {/* Service Specific Testimonial */}
-      <section className="section" style={{ backgroundColor: 'var(--color-bg-secondary)' }}>
-        <div className="container">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}>
-            <svg className="quote-icon" style={{ display: 'inline-block' }} width="45" height="36" viewBox="0 0 45 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M13.5 0C6.04416 0 0 6.04416 0 13.5V36H18V13.5H9C9 8.52942 13.0294 4.5 18 4.5V0H13.5ZM40.5 0C33.0442 0 27 6.04416 27 13.5V36H45V13.5H36C36 8.52942 40.0294 4.5 45 4.5V0H40.5Z" fill="currentColor" fillOpacity="0.1"/>
-            </svg>
-            <p style={{ fontSize: '1.5rem', fontStyle: 'italic', margin: '1.5rem 0 2rem', color: 'var(--color-text-primary)' }}>"{service.testimonial.quote}"</p>
-            <div>
-              <h4 style={{ fontSize: '1.1rem', marginBottom: '0.25rem' }}>{service.testimonial.author}</h4>
-              <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.9rem', marginBottom: 0 }}>{service.testimonial.role}</p>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-      
+      {/* Deliverables & Quality Standard */}
+      {service.deliverables && (
+        <section className="section" style={{ backgroundColor: 'var(--color-bg-secondary)' }}>
+          <div className="container">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeInUp}
+              style={{ maxWidth: '820px', margin: '0 auto' }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
+                <ShieldCheck size={28} color="var(--color-accent)" />
+                <h2 style={{ marginBottom: 0 }}>What You Receive</h2>
+              </div>
+              <p style={{ marginBottom: '2rem' }}>
+                Every engagement follows my production-grade engineering standard—combining AI-accelerated delivery with human architectural review, automated testing, security scanning, and deployment readiness.
+              </p>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
+                {service.deliverables.map((item, i) => (
+                  <div
+                    key={i}
+                    style={{
+                      padding: '1.25rem 1.5rem',
+                      borderRadius: '12px',
+                      background: 'rgba(10, 17, 32, 0.7)',
+                      border: '1px solid rgba(56, 189, 248, 0.2)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.75rem',
+                      color: 'var(--color-text-primary)',
+                      fontSize: '0.98rem'
+                    }}
+                  >
+                    <CheckCircle2 size={18} color="var(--color-accent)" style={{ flexShrink: 0 }} />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </section>
+      )}
+
       {/* CTA */}
       <section className="section cta-section">
         <div className="container">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
-            <h2>Ready to get started?</h2>
-            <p style={{ maxWidth: '600px', margin: '0 auto 2rem' }}>Let's discuss how we can implement {service.title} for your enterprise.</p>
-            <Link to="/" className="btn btn-primary" style={{ padding: '1.25rem 3rem', fontSize: '1.125rem' }}>
-              Book a Consultation
-            </Link>
+            <h2>Ready to Build or Modernize?</h2>
+            <p style={{ maxWidth: '620px', margin: '0 auto 2rem' }}>
+              Let&apos;s discuss how I can architect, build, and deliver {service.title} for your team.
+            </p>
+            <div className="hero-buttons" style={{ justifyContent: 'center' }}>
+              <a href="/#contact" className="btn btn-primary" style={{ padding: '1rem 2.25rem', fontSize: '1.05rem' }}>
+                Book a Consultation
+              </a>
+              <Link to="/modernization-lab" className="btn btn-outline" style={{ padding: '1rem 2.25rem', fontSize: '1.05rem' }}>
+                View Modernization Lab
+              </Link>
+            </div>
           </motion.div>
         </div>
       </section>
