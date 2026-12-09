@@ -216,9 +216,9 @@ const Home = () => {
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="hero-split-grid">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.45 }}
             >
               <div className="mono-eyebrow">
                 <span className="pulse-dot" />
@@ -253,9 +253,9 @@ const Home = () => {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.15 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.45 }}
             >
               <HeroArchitectureConsole />
             </motion.div>
