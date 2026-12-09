@@ -7,24 +7,27 @@ const NeuralBackground = () => {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
     let animationFrameId;
+    let isVisible = true;
 
     let particles = [];
-    const particleCount = 60;
+    const particleCount = 38;
     const connectionDistance = 150;
-    const mouse = { x: null, y: null, radius: 150 };
+    const connectionDistanceSq = connectionDistance * connectionDistance;
+    const mouse = { x: null, y: null, radius: 150, radiusSq: 150 * 150 };
 
     const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     };
 
-    window.addEventListener('resize', resize);
-    resize();
+    const onMouseMove = (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    };
 
-    window.addEventListener('mousemove', (e) => {
-      mouse.x = e.x;
-      mouse.y = e.y;
-    });
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    resize();
 
     class Particle {
       constructor() {
@@ -43,11 +46,11 @@ const NeuralBackground = () => {
         if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
 
         // Mouse interaction
-        if (mouse.x) {
+        if (mouse.x !== null) {
           const dx = mouse.x - this.x;
           const dy = mouse.y - this.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < mouse.radius) {
+          const distSq = dx * dx + dy * dy;
+          if (distSq < mouse.radiusSq) {
             this.x -= dx / 100;
             this.y -= dy / 100;
           }
@@ -57,11 +60,8 @@ const NeuralBackground = () => {
       draw() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(236, 233, 226, 0.8)'; // More intense cyan
+        ctx.fillStyle = 'rgba(236, 233, 226, 0.72)';
         ctx.fill();
-        // Add a small glow to the particle itself
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = 'rgba(236, 233, 226, 0.5)';
       }
     }
 
@@ -73,6 +73,7 @@ const NeuralBackground = () => {
     };
 
     const animate = () => {
+      if (!isVisible) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       
       for (let i = 0; i < particles.length; i++) {
@@ -82,12 +83,13 @@ const NeuralBackground = () => {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+          const distSq = dx * dx + dy * dy;
 
-          if (dist < connectionDistance) {
+          if (distSq < connectionDistanceSq) {
+            const dist = Math.sqrt(distSq);
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(236, 233, 226, ${(1 - dist / connectionDistance) * 0.8})`; // Higher opacity
-            ctx.lineWidth = 0.8; // Slightly thicker lines
+            ctx.strokeStyle = `rgba(236, 233, 226, ${(1 - dist / connectionDistance) * 0.65})`;
+            ctx.lineWidth = 0.8;
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
             ctx.stroke();
@@ -97,11 +99,25 @@ const NeuralBackground = () => {
       animationFrameId = requestAnimationFrame(animate);
     };
 
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) {
+          cancelAnimationFrame(animationFrameId);
+          animate();
+        }
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(canvas);
+
     init();
     animate();
 
     return () => {
+      observer.disconnect();
       window.removeEventListener('resize', resize);
+      window.removeEventListener('mousemove', onMouseMove);
       cancelAnimationFrame(animationFrameId);
     };
   }, []);

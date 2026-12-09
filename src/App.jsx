@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import { BrainCircuit, Moon, Sun, Search, Menu, X } from 'lucide-react';
-import CustomCursor from './components/CustomCursor';
 import Home from './pages/Home';
 import ServicePage from './pages/ServicePage';
 import IndustrialTrainingPage from './pages/IndustrialTrainingPage';
@@ -34,7 +33,6 @@ function App() {
 
   return (
     <div className="app">
-      <CustomCursor />
       <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
       
       {/* Navigation */}
