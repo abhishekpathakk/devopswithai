@@ -32,7 +32,7 @@ body {
   background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color var(--transition-speed), color var(--transition-speed);
   -webkit-font-smoothing: antialiased;
   width: 100%;
@@ -40,7 +40,7 @@ body {
 }
 
 .app {
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
 }
 
