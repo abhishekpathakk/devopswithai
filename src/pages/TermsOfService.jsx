@@ -69,10 +69,10 @@ const TermsOfService = () => {
             <p style={{ fontSize: '1rem', marginBottom: 0 }}>
               Questions regarding these terms can be directed to{' '}
               <a
-                href="mailto:contact@devopswithai.in"
+                href="mailto:mr.abhishekpathak@gmail.com"
                 style={{ color: 'var(--color-text-primary)', textDecoration: 'underline' }}
               >
-                contact@devopswithai.in
+                mr.abhishekpathak@gmail.com
               </a>
               .
             </p>

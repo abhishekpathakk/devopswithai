@@ -122,9 +122,9 @@ const ServicePage = () => {
               Let&apos;s discuss how I can architect, build, and deliver {service.title} for your team.
             </p>
             <div className="hero-buttons" style={{ justifyContent: 'center' }}>
-              <a href="/#contact" className="btn btn-primary" style={{ padding: '1rem 2.25rem', fontSize: '1.05rem' }}>
+              <Link to="/#contact" className="btn btn-primary" style={{ padding: '1rem 2.25rem', fontSize: '1.05rem' }}>
                 Book a Consultation
-              </a>
+              </Link>
               <Link to="/modernization-lab" className="btn btn-outline" style={{ padding: '1rem 2.25rem', fontSize: '1.05rem' }}>
                 View Modernization Lab
               </Link>
