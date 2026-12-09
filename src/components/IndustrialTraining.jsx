@@ -3,26 +3,26 @@ import { motion } from 'framer-motion';
 import { Terminal, Users, Code, Award, Briefcase, GraduationCap, ArrowRight, Star } from 'lucide-react';
 
 const students = [
-  { name: "Aditi S.", pkg: "55 LPA", role: "SDE-2 at Google", college: "VIT Vellore" },
-  { name: "Rahul M.", pkg: "24 LPA", role: "DevOps Eng. at Amazon", college: "Dehradun University" },
-  { name: "Priya K.", pkg: "18 LPA", role: "Data Eng. at Microsoft", college: "COEP Pune" },
-  { name: "Karan V.", pkg: "14 LPA", role: "Cloud Architect at IBM", college: "SRM Chennai" },
-  { name: "Sneha P.", pkg: "32 LPA", role: "ML Engineer at Meta", college: "UPES Dehradun" },
-  { name: "Aman G.", pkg: "16 LPA", role: "Backend Dev at Swiggy", college: "DTU Delhi" },
-  { name: "Neha R.", pkg: "9 LPA", role: "SDE at TCS Digital", college: "Graphic Era Dehradun" },
-  { name: "Vikram S.", pkg: "21 LPA", role: "Site Reliability Eng. at Uber", college: "Uttaranchal University" },
-  { name: "Riya M.", pkg: "12 LPA", role: "Software Eng. at Infosys", college: "MIT Pune" },
-  { name: "Kunal D.", pkg: "45 LPA", role: "AI Researcher at OpenAI", college: "Dehradun University" },
-  { name: "Arjun T.", pkg: "28 LPA", role: "Cloud Eng. at GCP", college: "VIT Vellore" },
-  { name: "Simran A.", pkg: "15 LPA", role: "SDE at Paytm", college: "NSUT Delhi" },
-  { name: "Nikhil B.", pkg: "11 LPA", role: "DevOps Eng. at Wipro", college: "DIT Dehradun" },
-  { name: "Pooja C.", pkg: "22 LPA", role: "Data Scientist at Flipkart", college: "PICT Pune" },
-  { name: "Rahul D.", pkg: "19 LPA", role: "SDE-1 at Atlassian", college: "SRM Chennai" },
-  { name: "Anjali E.", pkg: "14 LPA", role: "Cloud Consultant at Deloitte", college: "Anna University Chennai" },
-  { name: "Rohit F.", pkg: "35 LPA", role: "Senior SDE at Netflix", college: "Uttaranchal University" },
-  { name: "Meera G.", pkg: "10 LPA", role: "Backend Eng. at Zomato", college: "Symbiosis Pune" },
-  { name: "Amit H.", pkg: "17 LPA", role: "DevSecOps at Cisco", college: "Sathyabama Chennai" },
-  { name: "Sara I.", pkg: "26 LPA", role: "Platform Eng. at LinkedIn", college: "COEP Pune" }
+  { name: "Aditi S.", pkg: "7.5 LPA", role: "DevOps Eng. at TCS", college: "VIT Vellore" },
+  { name: "Rahul M.", pkg: "6.5 LPA", role: "Cloud Analyst at Accenture", college: "Dehradun University" },
+  { name: "Priya K.", pkg: "5.8 LPA", role: "Systems Eng. at Wipro", college: "COEP Pune" },
+  { name: "Karan V.", pkg: "6.2 LPA", role: "Cloud Eng. at Infosys", college: "SRM Chennai" },
+  { name: "Sneha P.", pkg: "8.0 LPA", role: "Associate SRE at Cognizant", college: "UPES Dehradun" },
+  { name: "Aman G.", pkg: "5.5 LPA", role: "Software Eng. at Capgemini", college: "DTU Delhi" },
+  { name: "Neha R.", pkg: "7.0 LPA", role: "SDE at TCS Digital", college: "Graphic Era Dehradun" },
+  { name: "Vikram S.", pkg: "6.8 LPA", role: "Platform Eng. at HCLTech", college: "Uttaranchal University" },
+  { name: "Riya M.", pkg: "5.2 LPA", role: "Systems Eng. at Infosys", college: "MIT Pune" },
+  { name: "Kunal D.", pkg: "8.5 LPA", role: "Cloud DevOps at Deloitte", college: "Dehradun University" },
+  { name: "Arjun T.", pkg: "6.0 LPA", role: "Associate Eng. at Tech Mahindra", college: "VIT Vellore" },
+  { name: "Simran A.", pkg: "7.2 LPA", role: "DevOps Analyst at Accenture", college: "NSUT Delhi" },
+  { name: "Nikhil B.", pkg: "5.6 LPA", role: "Cloud Support at Wipro", college: "DIT Dehradun" },
+  { name: "Pooja C.", pkg: "6.4 LPA", role: "Data & Cloud Eng. at LTIMindtree", college: "PICT Pune" },
+  { name: "Rahul D.", pkg: "7.8 LPA", role: "Site Reliability Eng. at IBM", college: "SRM Chennai" },
+  { name: "Anjali E.", pkg: "6.5 LPA", role: "Cloud Consultant at Deloitte", college: "Anna University Chennai" },
+  { name: "Rohit F.", pkg: "5.4 LPA", role: "Systems Eng. at TCS", college: "Uttaranchal University" },
+  { name: "Meera G.", pkg: "6.1 LPA", role: "Backend Eng. at Cognizant", college: "Symbiosis Pune" },
+  { name: "Amit H.", pkg: "7.4 LPA", role: "DevSecOps Eng. at Accenture", college: "Sathyabama Chennai" },
+  { name: "Sara I.", pkg: "5.9 LPA", role: "Cloud Eng. at Wipro", college: "COEP Pune" }
 ];
 
 const projects = [
@@ -93,7 +93,7 @@ const IndustrialTraining = () => {
                 <Users size={28} />
               </div>
               <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>Mentorship by Leaders</h3>
-              <p style={{ color: 'var(--color-text-secondary)' }}>Get evaluated by real industry people from Google, Amazon, and Meta. Build a network that accelerates your career.</p>
+              <p style={{ color: 'var(--color-text-secondary)' }}>Get evaluated by practicing DevOps, Cloud, and Software Engineers from leading enterprise IT teams. Build a network that accelerates your career.</p>
             </motion.div>
           </div>
 
