@@ -6,6 +6,10 @@ import ServicePage from './pages/ServicePage';
 import IndustrialTrainingPage from './pages/IndustrialTrainingPage';
 import About from './pages/About';
 import ModernizationLab from './pages/ModernizationLab';
+import Careers from './pages/Careers';
+import CaseStudies from './pages/CaseStudies';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsOfService from './pages/TermsOfService';
 import SearchModal from './components/SearchModal';
 import './index.css';
 
@@ -59,6 +63,7 @@ function App() {
               <>
             <Link to="/modernization-lab" className="nav-link" onClick={() => setIsMenuOpen(false)}>Modernization Lab</Link>
             <Link to="/about" className="nav-link" onClick={() => setIsMenuOpen(false)}>About Us</Link>
+            <Link to="/careers" className="nav-link" onClick={() => setIsMenuOpen(false)}>Careers</Link>
             <Link to="/industrial-training" className="nav-link" style={{ color: 'var(--color-accent)' }} onClick={() => setIsMenuOpen(false)}>Industrial Training</Link>
               </>
             ) : (
@@ -66,6 +71,7 @@ function App() {
                 <Link to="/" className="nav-link" onClick={() => setIsMenuOpen(false)}>Home</Link>
                 <Link to="/modernization-lab" className="nav-link" onClick={() => setIsMenuOpen(false)}>Modernization Lab</Link>
                 <Link to="/about" className="nav-link" onClick={() => setIsMenuOpen(false)}>About Us</Link>
+                <Link to="/careers" className="nav-link" onClick={() => setIsMenuOpen(false)}>Careers</Link>
                 <Link to="/industrial-training" className="nav-link" style={{ color: 'var(--color-accent)' }} onClick={() => setIsMenuOpen(false)}>Industrial Training</Link>
               </>
             )}
@@ -86,6 +92,10 @@ function App() {
           <Route path="/modernization-lab" element={<ModernizationLab />} />
           <Route path="/services/:serviceId" element={<ServicePage />} />
           <Route path="/industrial-training" element={<IndustrialTrainingPage />} />
+          <Route path="/careers" element={<Careers />} />
+          <Route path="/case-studies" element={<CaseStudies />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms-of-service" element={<TermsOfService />} />
         </Routes>
       </main>
 
@@ -113,16 +123,16 @@ function App() {
               <div className="footer-title">Company</div>
               <div className="footer-links">
                 <Link to="/about" className="footer-link">About Us</Link>
-                <a href="#" className="footer-link">Case Studies</a>
-                <a href="#" className="footer-link">Careers</a>
-                <Link to="/" className="footer-link">Contact</Link>
+                <Link to="/case-studies" className="footer-link">Case Studies</Link>
+                <Link to="/careers" className="footer-link">Careers</Link>
+                <a href={isHome ? "#contact" : "/#contact"} className="footer-link">Contact</a>
               </div>
             </div>
             <div>
               <div className="footer-title">Legal</div>
               <div className="footer-links">
-                <a href="#" className="footer-link">Privacy Policy</a>
-                <a href="#" className="footer-link">Terms of Service</a>
+                <Link to="/privacy-policy" className="footer-link">Privacy Policy</Link>
+                <Link to="/terms-of-service" className="footer-link">Terms of Service</Link>
               </div>
             </div>
           </div>
