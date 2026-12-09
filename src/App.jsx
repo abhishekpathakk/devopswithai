@@ -32,6 +32,19 @@ function App() {
     document.documentElement.setAttribute('data-theme', 'dark');
   }, []);
 
+  useEffect(() => {
+    if (location.hash) {
+      const targetId = location.hash.slice(1);
+      const timer = setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 80);
+      return () => clearTimeout(timer);
+    }
+  }, [location.pathname, location.hash]);
+
   // Check if we are on the home page for anchor links
   const isHome = location.pathname === '/';
 
@@ -125,7 +138,7 @@ function App() {
                 <Link to="/about" className="footer-link">About Us</Link>
                 <Link to="/case-studies" className="footer-link">Case Studies</Link>
                 <Link to="/careers" className="footer-link">Careers</Link>
-                <a href={isHome ? "#contact" : "/#contact"} className="footer-link">Contact</a>
+                <Link to="/#contact" className="footer-link">Contact</Link>
               </div>
             </div>
             <div>
