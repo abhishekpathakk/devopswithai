@@ -450,10 +450,10 @@ p {
 
 .footer-bottom {
   padding-top: 2rem;
-  border-top: 1px solid #1a1a1a;
+  border-top: 1px solid var(--color-border);
   display: flex;
   justify-content: space-between;
-  color: #666666;
+  color: var(--color-text-secondary);
   font-size: 0.875rem;
 }
 
