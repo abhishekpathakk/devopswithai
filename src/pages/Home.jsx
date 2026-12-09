@@ -202,6 +202,39 @@ const Home = () => {
   const [activeGateIdx, setActiveGateIdx] = useState(0);
   const [activePillarIdx, setActivePillarIdx] = useState(0);
   const activeGate = QUALITY_GATES[activeGateIdx];
+  const [contactData, setContactData] = useState({ name: '', email: '', topic: 'Consulting / Architecture', message: '' });
+  const [contactSubmitting, setContactSubmitting] = useState(false);
+  const [contactSubmitted, setContactSubmitted] = useState(false);
+  const [contactError, setContactError] = useState('');
+
+  const handleContactSubmit = async (e) => {
+    e.preventDefault();
+    setContactSubmitting(true);
+    setContactError('');
+    const webhookUrl =
+      import.meta.env.VITE_TRAINING_WEBHOOK_URL ||
+      'https://53ky6bcalhclxal32iwopxvqym0gaqyl.lambda-url.us-east-1.on.aws/';
+    try {
+      const res = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...contactData,
+          source: 'home-contact-form',
+          submittedAt: new Date().toISOString()
+        })
+      });
+      if (res.ok) {
+        setContactSubmitted(true);
+      } else {
+        setContactError('Unable to send right now. Please email mr.abhishekpathak@gmail.com directly.');
+      }
+    } catch {
+      setContactError('Network error. Please email mr.abhishekpathak@gmail.com directly.');
+    } finally {
+      setContactSubmitting(false);
+    }
+  };
 
   const fadeInUp = {
     hidden: { opacity: 0, y: 22 },
@@ -604,6 +637,125 @@ const Home = () => {
             <p style={{ maxWidth: '640px', margin: '0 auto 2rem' }}>
               Let&apos;s discuss your application roadmap, legacy bottlenecks, or MVP goals—and design a production-grade path forward.
             </p>
+
+            {contactSubmitted ? (
+              <div
+                style={{
+                  maxWidth: '580px',
+                  margin: '0 auto 2rem',
+                  padding: '2rem',
+                  background: 'var(--color-bg-primary)',
+                  border: '1px solid var(--color-border-strong)',
+                  borderRadius: '8px',
+                  textAlign: 'center',
+                }}
+              >
+                <CheckCircle2 size={28} color="var(--color-accent)" style={{ margin: '0 auto 0.75rem' }} />
+                <h3 style={{ marginBottom: '0.5rem' }}>Message Received</h3>
+                <p style={{ marginBottom: '1.25rem', fontSize: '0.95rem' }}>
+                  Thanks for reaching out. Abhishek will get back to you shortly.
+                </p>
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={() => {
+                    setContactSubmitted(false);
+                    setContactData({ name: '', email: '', topic: 'Consulting / Architecture', message: '' });
+                  }}
+                >
+                  Send Another Message
+                </button>
+              </div>
+            ) : (
+              <form
+                onSubmit={handleContactSubmit}
+                style={{
+                  maxWidth: '580px',
+                  margin: '0 auto 2rem',
+                  padding: '2rem',
+                  background: 'var(--color-bg-primary)',
+                  border: '1px solid var(--color-border)',
+                  borderRadius: '8px',
+                  textAlign: 'left',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '1rem',
+                }}
+              >
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
+                  <div>
+                    <label htmlFor="contact-name" style={{ display: 'block', fontSize: '0.82rem', fontFamily: 'var(--font-mono)', marginBottom: '0.4rem', color: 'var(--color-text-secondary)' }}>
+                      NAME
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      required
+                      value={contactData.name}
+                      onChange={(e) => setContactData({ ...contactData, name: e.target.value })}
+                      placeholder="Your name"
+                      style={{ width: '100%', padding: '0.8rem 0.9rem', borderRadius: '4px', border: '1px solid var(--color-border)', background: 'var(--color-bg-secondary)', color: 'var(--color-text-primary)', fontSize: '0.95rem' }}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="contact-email" style={{ display: 'block', fontSize: '0.82rem', fontFamily: 'var(--font-mono)', marginBottom: '0.4rem', color: 'var(--color-text-secondary)' }}>
+                      EMAIL
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      value={contactData.email}
+                      onChange={(e) => setContactData({ ...contactData, email: e.target.value })}
+                      placeholder="you@company.com"
+                      style={{ width: '100%', padding: '0.8rem 0.9rem', borderRadius: '4px', border: '1px solid var(--color-border)', background: 'var(--color-bg-secondary)', color: 'var(--color-text-primary)', fontSize: '0.95rem' }}
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label htmlFor="contact-topic" style={{ display: 'block', fontSize: '0.82rem', fontFamily: 'var(--font-mono)', marginBottom: '0.4rem', color: 'var(--color-text-secondary)' }}>
+                    TOPIC
+                  </label>
+                  <select
+                    id="contact-topic"
+                    value={contactData.topic}
+                    onChange={(e) => setContactData({ ...contactData, topic: e.target.value })}
+                    style={{ width: '100%', padding: '0.8rem 0.9rem', borderRadius: '4px', border: '1px solid var(--color-border)', background: 'var(--color-bg-secondary)', color: 'var(--color-text-primary)', fontSize: '0.95rem' }}
+                  >
+                    <option value="Consulting / Architecture">Consulting / Architecture</option>
+                    <option value="Legacy Modernization">Legacy Modernization</option>
+                    <option value="Careers / Role Application">Careers / Role Application</option>
+                    <option value="Industrial Training">Industrial Training</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="contact-message" style={{ display: 'block', fontSize: '0.82rem', fontFamily: 'var(--font-mono)', marginBottom: '0.4rem', color: 'var(--color-text-secondary)' }}>
+                    MESSAGE
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    required
+                    rows={3}
+                    value={contactData.message}
+                    onChange={(e) => setContactData({ ...contactData, message: e.target.value })}
+                    placeholder="Share your goals, timeline, or links..."
+                    style={{ width: '100%', padding: '0.8rem 0.9rem', borderRadius: '4px', border: '1px solid var(--color-border)', background: 'var(--color-bg-secondary)', color: 'var(--color-text-primary)', fontSize: '0.95rem', resize: 'vertical' }}
+                  />
+                </div>
+                {contactError && (
+                  <p style={{ color: '#f87171', fontSize: '0.9rem', marginBottom: 0 }}>{contactError}</p>
+                )}
+                <button
+                  type="submit"
+                  disabled={contactSubmitting}
+                  className="btn btn-primary"
+                  style={{ width: '100%', padding: '0.95rem', opacity: contactSubmitting ? 0.7 : 1 }}
+                >
+                  {contactSubmitting ? 'Sending...' : 'Send Message'}
+                </button>
+              </form>
+            )}
+
             <div className="hero-buttons" style={{ justifyContent: 'center' }}>
               <a
                 href="mailto:mr.abhishekpathak@gmail.com?subject=Project%20Consultation%20-%20DevOpsWithAI"

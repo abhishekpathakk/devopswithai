@@ -92,7 +92,19 @@ function App() {
             <button onClick={() => setIsSearchOpen(true)} className="btn btn-outline" style={{ padding: '0.5rem', borderRadius: '50%', border: 'none' }} aria-label="Search">
               <Search size={20} />
             </button>
-            <a href={isHome ? "#contact" : "/#contact"} className="btn btn-primary" style={{ padding: '0.5rem 1.25rem' }} onClick={() => setIsMenuOpen(false)}>Contact Us</a>
+            <Link
+              to="/#contact"
+              className="btn btn-primary"
+              style={{ padding: '0.5rem 1.25rem' }}
+              onClick={() => {
+                setIsMenuOpen(false);
+                if (isHome) {
+                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}
+            >
+              Contact Us
+            </Link>
           </div>
         </div>
       </nav>
@@ -138,7 +150,17 @@ function App() {
                 <Link to="/about" className="footer-link">About Us</Link>
                 <Link to="/case-studies" className="footer-link">Case Studies</Link>
                 <Link to="/careers" className="footer-link">Careers</Link>
-                <Link to="/#contact" className="footer-link">Contact</Link>
+                <Link
+                  to="/#contact"
+                  className="footer-link"
+                  onClick={() => {
+                    if (isHome) {
+                      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  }}
+                >
+                  Contact
+                </Link>
               </div>
             </div>
             <div>

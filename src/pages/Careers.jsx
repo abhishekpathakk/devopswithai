@@ -461,7 +461,7 @@ const Careers = () => {
 
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
                       <a
-                        href={`mailto:contact@devopswithai.in?subject=${mailSubject}&body=${mailBody}`}
+                        href={`mailto:mr.abhishekpathak@gmail.com?subject=${mailSubject}&body=${mailBody}`}
                         className="btn btn-primary"
                         style={{ padding: '0.75rem 1.5rem', gap: '0.5rem' }}
                       >

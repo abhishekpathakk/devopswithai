@@ -73,10 +73,10 @@ const PrivacyPolicy = () => {
               You may request access to, correction of, or deletion of your submitted information at
               any time by emailing{' '}
               <a
-                href="mailto:contact@devopswithai.in"
+                href="mailto:mr.abhishekpathak@gmail.com"
                 style={{ color: 'var(--color-text-primary)', textDecoration: 'underline' }}
               >
-                contact@devopswithai.in
+                mr.abhishekpathak@gmail.com
               </a>
               .
             </p>

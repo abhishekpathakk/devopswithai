@@ -330,9 +330,9 @@ const ModernizationLab = () => {
             Let&apos;s walk through your current architecture, bottlenecks, and how I can take your application from concept or legacy code into production.
           </p>
           <div className="hero-buttons" style={{ justifyContent: 'center' }}>
-            <a href="/#contact" className="btn btn-primary" style={{ padding: '1rem 2.25rem' }}>
+            <Link to="/#contact" className="btn btn-primary" style={{ padding: '1rem 2.25rem' }}>
               Schedule a Technical Discussion
-            </a>
+            </Link>
             <Link to="/about" className="btn btn-outline" style={{ padding: '1rem 2.25rem' }}>
               About Abhishek Pathak
             </Link>
