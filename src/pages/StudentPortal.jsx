@@ -4,7 +4,6 @@ import {
   CheckSquare,
   HelpCircle,
   LayoutGrid,
-  LogOut,
   Server,
   ShieldCheck,
   Trophy,
@@ -29,6 +28,7 @@ import {
   togglePracticedQuestion,
 } from '../utils/portalStorage';
 import PortalAuthPanel from '../components/portal/PortalAuthPanel';
+import PortalAccountBar from '../components/portal/PortalAccountBar';
 import PortalLeaderboard from '../components/portal/PortalLeaderboard';
 import PortalQuestionsBank from '../components/portal/PortalQuestionsBank';
 import PortalCrackPlan from '../components/portal/PortalCrackPlan';
@@ -285,20 +285,14 @@ export default function StudentPortal() {
                   </p>
                 </div>
 
-                <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-                  <Link to="/industrial-training" className="portal-btn portal-btn--ghost portal-btn--sm">
-                    Training Program
-                  </Link>
-                  <button
-                    type="button"
-                    className="portal-btn portal-btn--secondary portal-btn--sm"
-                    data-testid="portal-signout-btn"
-                    onClick={handleSignOut}
-                  >
-                    <LogOut size={15} />
-                    <span>Sign Out</span>
-                  </button>
-                </div>
+                <PortalAccountBar
+                  currentUser={currentUser}
+                  progress={progress}
+                  studentScore={studentScore}
+                  readinessPct={readiness.readinessPct}
+                  onNavigateTab={setActiveTab}
+                  onSignOut={handleSignOut}
+                />
               </div>
 
               <div className="portal-user-bar" data-testid="portal-user-bar">
