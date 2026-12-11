@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { Routes, Route, Link, useLocation } from 'react-router-dom';
+import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
 import { BrainCircuit, Search, Menu, X } from 'lucide-react';
 import Home from './pages/Home';
 import ServicePage from './pages/ServicePage';
@@ -14,16 +14,25 @@ import TermsOfService from './pages/TermsOfService';
 import NotFound from './pages/NotFound';
 import { LazyMotion, domAnimation } from 'framer-motion';
 import useRouteSeo from './seo/useRouteSeo';
+import {
+  computeCrackPlanReadiness,
+  computeStudentScore,
+  hydratePortalState,
+  signOutStudent,
+} from './utils/portalStorage';
 import './index.css';
 
 const SearchModal = lazy(() => import('./components/SearchModal'));
+const PortalAccountBar = lazy(() => import('./components/portal/PortalAccountBar'));
 const showStudentPortal = import.meta.env.VITE_HIDE_STUDENT_PORTAL !== 'true';
 
 function App() {
   const [scrolled, setScrolled] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [portalState, setPortalState] = useState({ currentUser: null, progress: null });
   const location = useLocation();
+  const navigate = useNavigate();
 
   useRouteSeo();
 
@@ -37,6 +46,20 @@ function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', 'dark');
+  }, []);
+
+  useEffect(() => {
+    const syncPortal = () => {
+      const next = hydratePortalState();
+      setPortalState({ currentUser: next.currentUser, progress: next.progress });
+    };
+    syncPortal();
+    window.addEventListener('dwai-portal-change', syncPortal);
+    window.addEventListener('storage', syncPortal);
+    return () => {
+      window.removeEventListener('dwai-portal-change', syncPortal);
+      window.removeEventListener('storage', syncPortal);
+    };
   }, []);
 
   useEffect(() => {
@@ -121,6 +144,24 @@ function App() {
             >
               <Search size={20} />
             </button>
+            {showStudentPortal && portalState.currentUser && (
+              <Suspense fallback={null}>
+                <PortalAccountBar
+                  currentUser={portalState.currentUser}
+                  progress={portalState.progress}
+                  studentScore={computeStudentScore(portalState.progress)}
+                  readinessPct={computeCrackPlanReadiness(portalState.progress).readinessPct}
+                  onNavigateTab={(tab) => {
+                    setIsMenuOpen(false);
+                    navigate(`/student-portal?tab=${encodeURIComponent(tab)}`);
+                  }}
+                  onSignOut={() => {
+                    setIsMenuOpen(false);
+                    signOutStudent();
+                  }}
+                />
+              </Suspense>
+            )}
             <Link
               to="/#contact"
               className="btn btn-primary"

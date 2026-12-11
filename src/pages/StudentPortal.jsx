@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   CheckSquare,
   HelpCircle,
@@ -22,13 +22,11 @@ import {
   defaultProgress,
   executeK8sCommand,
   hydratePortalState,
-  signOutStudent,
   toggleBookmarkedQuestion,
   togglePlanMilestone,
   togglePracticedQuestion,
 } from '../utils/portalStorage';
 import PortalAuthPanel from '../components/portal/PortalAuthPanel';
-import PortalAccountBar from '../components/portal/PortalAccountBar';
 import PortalLeaderboard from '../components/portal/PortalLeaderboard';
 import PortalQuestionsBank from '../components/portal/PortalQuestionsBank';
 import PortalCrackPlan from '../components/portal/PortalCrackPlan';
@@ -58,13 +56,31 @@ export default function StudentPortal() {
   const [activeTab, setActiveTab] = useState('all');
   const [selectedQuestionId, setSelectedQuestionId] = useState(INTERVIEW_QUESTIONS[0]?.id || '');
   const [activePhaseId, setActivePhaseId] = useState('all');
+  const location = useLocation();
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    const syncPortal = () => {
+      setPortalState(hydratePortalState());
+    };
     // Hydrate from browser localStorage only after mount so SSR and initial render match cleanly.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setPortalState(hydratePortalState());
+    syncPortal();
+    window.addEventListener('dwai-portal-change', syncPortal);
+    window.addEventListener('storage', syncPortal);
+    return () => {
+      window.removeEventListener('dwai-portal-change', syncPortal);
+      window.removeEventListener('storage', syncPortal);
+    };
   }, []);
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const requestedTab = params.get('tab');
+    if (requestedTab && FOCUS_TABS.some((t) => t.id === requestedTab)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setActiveTab(requestedTab);
+    }
+  }, [location.search]);
 
   const currentUser = portalState.currentUser;
   const progress = portalState.progress;
@@ -77,16 +93,6 @@ export default function StudentPortal() {
       hydrated: true,
       currentUser: result.user,
       progress: result.progress,
-    });
-    setActiveTab('all');
-  };
-
-  const handleSignOut = () => {
-    const res = signOutStudent();
-    setPortalState({
-      hydrated: true,
-      currentUser: res.currentUser,
-      progress: res.progress,
     });
     setActiveTab('all');
   };
@@ -285,14 +291,9 @@ export default function StudentPortal() {
                   </p>
                 </div>
 
-                <PortalAccountBar
-                  currentUser={currentUser}
-                  progress={progress}
-                  studentScore={studentScore}
-                  readinessPct={readiness.readinessPct}
-                  onNavigateTab={setActiveTab}
-                  onSignOut={handleSignOut}
-                />
+                <Link to="/industrial-training" className="portal-btn portal-btn--ghost portal-btn--sm">
+                  Training Program
+                </Link>
               </div>
 
               <div className="portal-user-bar" data-testid="portal-user-bar">

@@ -1,0 +1,405 @@
+.portal-account-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  position: relative;
+  z-index: 1600;
+}
+
+.portal-popover-anchor {
+  position: relative;
+}
+
+.portal-icon-trigger,
+.portal-avatar-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.portal-icon-trigger {
+  position: relative;
+  width: 36px;
+  padding: 0;
+}
+
+.portal-avatar-trigger {
+  padding: 0.2rem 0.55rem 0.2rem 0.28rem;
+  font-family: var(--font-main);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.portal-icon-trigger:hover,
+.portal-icon-trigger.is-open,
+.portal-avatar-trigger:hover,
+.portal-avatar-trigger.is-open {
+  border-color: var(--color-accent);
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+}
+
+.portal-badge-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #081018;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+  border: 2px solid var(--color-bg-primary);
+}
+
+.portal-badge-count--amber {
+  background: #d97706;
+  color: #ffffff;
+}
+
+.portal-avatar-circle {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-accent), #0ea5e9);
+  color: #081018;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.portal-avatar-circle--lg {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.portal-avatar-status {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #10b981;
+  border: 2px solid var(--color-bg-secondary);
+}
+
+.portal-avatar-label {
+  max-width: 88px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.portal-avatar-chevron {
+  color: var(--color-text-secondary);
+  transition: transform 0.16s ease;
+}
+
+.portal-avatar-trigger.is-open .portal-avatar-chevron {
+  transform: rotate(180deg);
+}
+
+.portal-popover-panel {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  width: min(340px, calc(100vw - 2rem));
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 10px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  z-index: 1650;
+  text-align: left;
+}
+
+[data-theme="light"] .portal-popover-panel {
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+}
+
+.portal-popover-panel--account {
+  width: min(296px, calc(100vw - 2rem));
+}
+
+.portal-popover-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-primary);
+}
+
+.portal-nav-tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.52rem;
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.portal-nav-tag--neutral {
+  color: var(--color-text-secondary);
+}
+
+.portal-popover-sub {
+  font-size: 0.76rem;
+  color: var(--color-text-secondary);
+  margin-top: 0.35rem;
+  margin-bottom: 0;
+}
+
+.portal-popover-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: transparent;
+  border: none;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.2rem 0;
+  white-space: nowrap;
+}
+
+.portal-popover-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.portal-popover-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.85rem 1rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.portal-popover-item:last-child {
+  border-bottom: none;
+}
+
+.portal-popover-item:hover {
+  background: var(--color-bg-primary);
+}
+
+.portal-popover-item.is-unread {
+  background: rgba(56, 189, 248, 0.06);
+}
+
+.portal-popover-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.portal-popover-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.portal-unread-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+.portal-popover-title {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.portal-popover-desc {
+  font-size: 0.79rem;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.portal-popover-cta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-top: 0.1rem;
+}
+
+.portal-account-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--color-bg-primary);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.portal-account-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.portal-account-name {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.portal-account-email {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.portal-account-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.portal-account-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.65rem 1rem;
+}
+
+.portal-account-stats > div:first-child {
+  border-right: 1px solid var(--color-border);
+}
+
+.portal-account-stats span {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.05em;
+}
+
+.portal-account-stats strong {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--color-text-primary);
+}
+
+.portal-account-actions,
+.portal-account-footer {
+  padding: 0.4rem;
+}
+
+.portal-account-footer {
+  border-top: 1px solid var(--color-border);
+}
+
+.portal-menu-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.portal-menu-row:hover {
+  background: var(--color-bg-primary);
+}
+
+.portal-menu-row--danger {
+  color: #fb7185;
+}
+
+[data-theme="light"] .portal-menu-row--danger {
+  color: #be123c;
+}
+
+.portal-menu-row--danger:hover {
+  background: rgba(244, 63, 94, 0.12);
+  color: #f43f5e;
+}
+
+@media (max-width: 1120px) {
+  .portal-avatar-label {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .portal-account-bar {
+    justify-content: center;
+  }
+
+  .portal-popover-panel {
+    position: fixed;
+    top: 74px;
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+  }
+}

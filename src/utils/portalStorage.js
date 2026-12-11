@@ -273,6 +273,12 @@ function readUserProgress(userId, customStorage) {
   return normalizeProgress(map[userId]);
 }
 
+function notifyPortalStateChange() {
+  if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+    window.dispatchEvent(new Event('dwai-portal-change'));
+  }
+}
+
 function saveUserProgress(userId, nextProgress, customStorage) {
   if (!userId) return normalizeProgress(nextProgress);
   const map = readProgressMap(customStorage);
@@ -282,6 +288,7 @@ function saveUserProgress(userId, nextProgress, customStorage) {
   };
   map[userId] = normalized;
   writeProgressMap(map, customStorage);
+  notifyPortalStateChange();
   return normalized;
 }
 
@@ -405,6 +412,7 @@ export function loginStudent(emailInput, passwordInput, customStorage) {
 
   writeSession(matchedUser, storage);
   const progress = readUserProgress(matchedUser.id, storage);
+  notifyPortalStateChange();
 
   return {
     ok: true,
@@ -416,6 +424,7 @@ export function loginStudent(emailInput, passwordInput, customStorage) {
 export function signOutStudent(customStorage) {
   const storage = resolveStorage(customStorage);
   safeRemoveItem(storage, STORAGE_KEYS.SESSION);
+  notifyPortalStateChange();
   return {
     ok: true,
     currentUser: null,
