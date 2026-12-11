@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import {
   Bell,
   CheckCheck,
@@ -10,6 +9,7 @@ import {
   Server,
   Sparkles,
 } from 'lucide-react';
+import './PortalAccountBar.css';
 
 function getInitials(name) {
   const parts = String(name || 'ST')
@@ -170,10 +170,7 @@ export default function PortalAccountBar({
   };
 
   return (
-    <div className="portal-account-bar" ref={containerRef}>
-      <Link to="/industrial-training" className="portal-btn portal-btn--ghost portal-btn--sm">
-        Training Program
-      </Link>
+    <div className="portal-account-bar" ref={containerRef} data-testid="portal-navbar-account-bar">
 
       {/* Message Center */}
       <div className="portal-popover-anchor">
@@ -203,7 +200,7 @@ export default function PortalAccountBar({
           >
             <div className="portal-popover-head">
               <div>
-                <span className="portal-mono-tag">MESSAGE CENTER</span>
+                <span className="portal-nav-tag">MESSAGE CENTER</span>
                 <p className="portal-popover-sub">Important cohort &amp; lab updates</p>
               </div>
               {unreadMessageCount > 0 && (
@@ -229,7 +226,7 @@ export default function PortalAccountBar({
                     onClick={() => handleItemAction(msg.id, msg.tab)}
                   >
                     <div className="portal-popover-item-top">
-                      <span className="portal-mono-tag portal-mono-tag--neutral">{msg.tag}</span>
+                      <span className="portal-nav-tag portal-nav-tag--neutral">{msg.tag}</span>
                       <span className="portal-popover-time">
                         {isUnread && <span className="portal-unread-dot" aria-hidden="true" />}
                         {msg.time}
@@ -277,7 +274,7 @@ export default function PortalAccountBar({
           >
             <div className="portal-popover-head">
               <div>
-                <span className="portal-mono-tag">NOTIFICATIONS</span>
+                <span className="portal-nav-tag">NOTIFICATIONS</span>
                 <p className="portal-popover-sub">Progress &amp; activity alerts</p>
               </div>
               {unreadNotificationCount > 0 && (
@@ -351,7 +348,7 @@ export default function PortalAccountBar({
               <div className="portal-account-meta">
                 <strong className="portal-account-name">{currentUser?.name}</strong>
                 <span className="portal-account-email">{currentUser?.email}</span>
-                <span className="portal-mono-tag" style={{ width: 'fit-content', marginTop: '0.3rem' }}>
+                <span className="portal-nav-tag" style={{ width: 'fit-content', marginTop: '0.3rem' }}>
                   {currentUser?.track}
                 </span>
               </div>
