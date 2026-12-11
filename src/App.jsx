@@ -83,10 +83,11 @@ function App() {
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
           {isMenuOpen && (
-            <div
+            <button
+              type="button"
               className="mobile-menu-backdrop"
               onClick={() => setIsMenuOpen(false)}
-              aria-hidden="true"
+              aria-label="Close navigation menu"
             />
           )}
           <div className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
