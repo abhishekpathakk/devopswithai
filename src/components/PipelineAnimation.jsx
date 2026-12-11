@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, ShieldCheck, Activity, Terminal, Rocket } from 'lucide-react';
 
 const STAGES = [
@@ -68,19 +68,19 @@ const PipelineAnimation = () => {
         {STAGES.map((stage, idx) => {
           const isActive = idx === activeIdx;
           return (
-            <motion.button
+            <m.button
               key={stage.id}
               type="button"
               onClick={() => setActiveIdx(idx)}
               className={`pipeline-label pipeline-label-btn ${isActive ? 'active' : ''}`}
               style={{ left: `${(stage.x / 1000) * 100}%`, translate: '-50% 0' }}
-              initial={{ opacity: 0, y: -16 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 + idx * 0.08 }}
             >
               {stage.label}
-            </motion.button>
+            </m.button>
           );
         })}
       </div>
@@ -114,7 +114,7 @@ const PipelineAnimation = () => {
           {STAGES.map((stage, i) => {
             const isActive = i === activeIdx;
             return (
-              <motion.path
+              <m.path
                 key={`path-${stage.id}`}
                 d={`M ${stage.x} 60 C ${stage.x} 145, 500 175, 500 225`}
                 fill="none"
@@ -130,7 +130,7 @@ const PipelineAnimation = () => {
             );
           })}
 
-          <motion.path
+          <m.path
             d="M 500 225 L 500 315"
             fill="none"
             stroke="url(#lineGradient)"
@@ -143,7 +143,7 @@ const PipelineAnimation = () => {
             variants={draw}
           />
 
-          <motion.circle
+          <m.circle
             cx="500"
             cy="312"
             r="5"
@@ -179,8 +179,8 @@ const PipelineAnimation = () => {
             </div>
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
+          <AnimatePresence mode="wait" initial={false}>
+            <m.div
               key={activeStage.id}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
@@ -206,7 +206,7 @@ const PipelineAnimation = () => {
                   </span>
                 ))}
               </div>
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </div>
       </div>

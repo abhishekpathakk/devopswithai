@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { m, AnimatePresence } from 'framer-motion';
 
 const testimonials = [
   {
@@ -54,7 +54,7 @@ const TestimonialSlider = () => {
     <div className="testimonial-slider">
       <div className="testimonial-container">
         <AnimatePresence mode="wait">
-          <motion.div
+          <m.div
             key={currentIndex}
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
@@ -70,7 +70,7 @@ const TestimonialSlider = () => {
               <h4>{testimonials[currentIndex].author}</h4>
               <p>{testimonials[currentIndex].role}</p>
             </div>
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
       

@@ -1,4 +1,4 @@
-export const searchData = [
+const allSearchData = [
   {
     id: "modernization-lab",
     title: "AI-Driven Modernization Lab",
@@ -7,6 +7,15 @@ export const searchData = [
     tags: ["Modernization Lab", "Blueprints", "Legacy", "MVP", "CI/CD", "IaC"],
     level: "Showcase",
     path: "/modernization-lab"
+  },
+  {
+    id: "case-studies",
+    title: "Architecture & Delivery Case Studies",
+    description: "Representative engineering engagements across zero-downtime retail legacy modernization, unified Kubernetes delivery platforms, and spec-driven AI MVPs.",
+    category: "Case Studies",
+    tags: ["Case Studies", "Strangler Fig", "Kubernetes", "ArgoCD", "GitOps", "Retail", "Logistics"],
+    level: "Architecture",
+    path: "/case-studies"
   },
   {
     id: "app-development",
@@ -63,6 +72,33 @@ export const searchData = [
     path: "/services/mlops"
   },
   {
+    id: "dataops",
+    title: "DataOps: Databricks & Airflow",
+    description: "Resilient data pipelines, lakehouse architectures, Kafka/Spark streaming, and Apache Airflow orchestration with automated data quality checks.",
+    category: "DataOps",
+    tags: ["DataOps", "Databricks", "Apache Airflow", "Lakehouse", "Kafka", "Spark"],
+    level: "Advanced",
+    path: "/services/dataops"
+  },
+  {
+    id: "db-migration",
+    title: "Database Migration & Modernization",
+    description: "Low-downtime database migrations to Cloud SQL, AWS RDS, and Cloud Spanner with CDC replication, schema refactoring, and integrity checks.",
+    category: "Database Engineering",
+    tags: ["Database Migration", "CDC", "Cloud SQL", "RDS", "Cloud Spanner", "Schema Modernization"],
+    level: "Enterprise",
+    path: "/services/db-migration"
+  },
+  {
+    id: "cloud-migration",
+    title: "Multi-Cloud & Workload Migration",
+    description: "Migrate and refactor workloads across AWS, Azure, and GCP with containerized architectures, Infrastructure as Code, cost optimization, and least-privilege IAM.",
+    category: "Cloud Migration",
+    tags: ["Multi-Cloud", "AWS", "Azure", "GCP", "Workload Refactoring", "IAM", "FinOps"],
+    level: "Enterprise",
+    path: "/services/cloud-migration"
+  },
+  {
     id: "industrial-training",
     title: "Full-Stack DevOps & AI Industrial Training",
     description: "Get industry-ready with live projects, real GCP/AWS infrastructure, and direct mentorship by Abhishek Pathak.",
@@ -70,6 +106,24 @@ export const searchData = [
     tags: ["Industrial Training", "Mentorship", "DevOps Course"],
     level: "All Levels",
     path: "/industrial-training"
+  },
+  {
+    id: "student-portal",
+    title: "DevOps & AI Student Portal",
+    description: "Interactive student showcase featuring cohort leaderboard, recent company interview questions, 4-phase interview crack plan, and a simulated Kubernetes lab sandbox.",
+    category: "Student Portal",
+    tags: ["Student Portal", "Leaderboard", "Company Interview Questions", "Interview Crack Plan", "Kubernetes Lab", "kubectl Sandbox"],
+    level: "Interactive Showcase",
+    path: "/student-portal"
+  },
+  {
+    id: "careers",
+    title: "Careers at DevOpsWithAI",
+    description: "Remote engineering roles across DevOps & Cloud Interns, Associate DevOps Engineers, Senior Platform Engineers, and Cloud & DevOps Architects.",
+    category: "Careers",
+    tags: ["Careers", "Jobs", "DevOps Intern", "DevOps Engineer", "Platform Engineer", "Cloud Architect", "Remote"],
+    level: "Hiring",
+    path: "/careers"
   },
   {
     id: "about",
@@ -81,3 +135,7 @@ export const searchData = [
     path: "/about"
   }
 ];
+
+export const searchData = import.meta.env.VITE_HIDE_STUDENT_PORTAL === 'true'
+  ? allSearchData.filter((item) => item.id !== 'student-portal')
+  : allSearchData;

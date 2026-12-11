@@ -1,15 +1,7 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 
 const PrivacyPolicy = () => {
   useEffect(() => {
-    document.title = 'Privacy Policy | DevOpsWithAI';
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute(
-        'content',
-        'Privacy Policy for DevOpsWithAI (devopswithai.in) — how contact, consultation, and training enrollment information is handled.'
-      );
-    }
     window.scrollTo(0, 0);
   }, []);
 

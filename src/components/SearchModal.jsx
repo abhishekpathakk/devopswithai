@@ -1,54 +1,50 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { Search, X, BookOpen } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import Fuse from 'fuse.js';
 import { searchData } from '../data/searchData';
 
 const SearchModal = ({ isOpen, onClose }) => {
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState([]);
-  const [hasSearched, setHasSearched] = useState(false);
   const navigate = useNavigate();
 
   // Initialize Fuse.js client-side fuzzy search
-  const fuse = useMemo(() => new Fuse(searchData, {
-    keys: ['title', 'description', 'category', 'tags'],
-    threshold: 0.35,
-    ignoreLocation: true,
-  }), []);
+  const fuse = useMemo(
+    () =>
+      new Fuse(searchData, {
+        keys: ['title', 'description', 'category', 'tags'],
+        threshold: 0.35,
+        ignoreLocation: true,
+      }),
+    []
+  );
 
-  useEffect(() => {
-    if (!isOpen) {
-      setQuery('');
-      setResults([]);
-      setHasSearched(false);
-      return;
-    }
+  const trimmedQuery = query.trim();
+  const hasSearched = isOpen && trimmedQuery.length > 0;
 
-    if (!query.trim()) {
-      // Display initial featured services when search opens
-      setResults(searchData.slice(0, 4));
-      setHasSearched(false);
-      return;
-    }
+  const results = useMemo(() => {
+    if (!isOpen) return [];
+    if (!trimmedQuery) return searchData.slice(0, 4);
+    return fuse.search(trimmedQuery).map((result) => result.item);
+  }, [isOpen, trimmedQuery, fuse]);
 
-    setHasSearched(true);
-    const searchResults = fuse.search(query).map(result => result.item);
-    setResults(searchResults);
-  }, [query, isOpen, fuse]);
+  const handleClose = useCallback(() => {
+    setQuery('');
+    onClose();
+  }, [onClose]);
 
   // Handle escape key
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') handleClose();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+  }, [handleClose]);
 
   const handleResultClick = (item) => {
-    onClose();
+    handleClose();
     if (item.path) {
       navigate(item.path);
     } else {
@@ -66,8 +62,8 @@ const SearchModal = ({ isOpen, onClose }) => {
 
   return (
     <AnimatePresence>
-      <div className="search-modal-overlay" onClick={onClose}>
-        <motion.div 
+      <div className="search-modal-overlay" onClick={handleClose}>
+        <m.div
           className="search-modal-content"
           initial={{ opacity: 0, y: -50, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -76,28 +72,28 @@ const SearchModal = ({ isOpen, onClose }) => {
         >
           <div className="search-input-wrapper">
             <Search className="search-icon-inside" size={20} />
-            <input 
-              type="text" 
-              placeholder="Search services, AWS CDK, training, modernization..." 
+            <input
+              type="text"
+              placeholder="Search services, AWS CDK, training, modernization..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={handleKeyDown}
               autoFocus
             />
-            <button className="close-btn" onClick={onClose} aria-label="Close search">
+            <button className="close-btn" onClick={handleClose} aria-label="Close search">
               <X size={20} />
             </button>
           </div>
-          
+
           <div className="search-results">
             {results.length > 0 ? (
               <>
                 {!hasSearched && (
                   <div style={{ padding: '0.5rem 1rem', fontSize: '0.8rem', color: 'var(--color-text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                    Featured Services & Topics
+                    Featured Services &amp; Topics
                   </div>
                 )}
-                {results.map(item => (
+                {results.map((item) => (
                   <div key={item.id} className="search-result-item" onClick={() => handleResultClick(item)}>
                     <div className="search-result-icon">
                       <BookOpen size={18} />
@@ -111,10 +107,10 @@ const SearchModal = ({ isOpen, onClose }) => {
                 ))}
               </>
             ) : hasSearched && query !== '' ? (
-              <div className="search-empty">No results found for "{query}"</div>
+              <div className="search-empty">No results found for &ldquo;{query}&rdquo;</div>
             ) : null}
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </AnimatePresence>
   );

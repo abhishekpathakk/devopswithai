@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import {
   ArrowRight,
   Layers,
@@ -143,7 +143,6 @@ const ModernizationLab = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = 'AI-Driven Modernization Lab | Abhishek Pathak — DevOps with AI';
   }, []);
 
   const visibleBlueprints =
@@ -164,8 +163,8 @@ const ModernizationLab = () => {
       >
         <NeuralBackground />
         <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
+          <m.div
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55 }}
             style={{ maxWidth: '860px' }}
@@ -197,7 +196,7 @@ const ModernizationLab = () => {
                 <strong>Transparency Note:</strong> The blueprints below are <strong>illustrative engineering demonstrations</strong> showing my architecture, delivery workflow, and quality gates—distinct from private enterprise engagements. Learn more about my background on <Link to="/about" style={{ color: '#ece9e2', textDecoration: 'underline' }}>About</Link>.
               </span>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -232,9 +231,9 @@ const ModernizationLab = () => {
           {visibleBlueprints.map((bp, index) => {
             const Icon = bp.icon;
             return (
-              <motion.article
+              <m.article
                 key={bp.id}
-                initial={{ opacity: 0, y: 24 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.45, delay: index * 0.05 }}
@@ -282,19 +281,19 @@ const ModernizationLab = () => {
                 {/* 5-Part Engineering Breakdown */}
                 <div className="lab-breakdown-grid">
                   <div className="lab-detail-box">
-                    <h4>1. Business Problem</h4>
+                    <h3>1. Business Problem</h3>
                     <p>{bp.problem}</p>
                   </div>
                   <div className="lab-detail-box">
-                    <h4>2. Traditional Approach &amp; Effort</h4>
+                    <h3>2. Traditional Approach &amp; Effort</h3>
                     <p>{bp.traditional}</p>
                   </div>
                   <div className="lab-detail-box">
-                    <h4>3. AI-Driven Engineering Approach</h4>
+                    <h3>3. AI-Driven Engineering Approach</h3>
                     <p>{bp.aiApproach}</p>
                   </div>
                   <div className="lab-detail-box">
-                    <h4>4. Final Architecture &amp; Deliverables</h4>
+                    <h3>4. Final Architecture &amp; Deliverables</h3>
                     <ul className="lab-deliverables-list">
                       {bp.deliverables.map((item, i) => (
                         <li key={i}>
@@ -316,7 +315,7 @@ const ModernizationLab = () => {
                     <span style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem' }}>{bp.validation}</span>
                   </div>
                 </div>
-              </motion.article>
+              </m.article>
             );
           })}
         </div>

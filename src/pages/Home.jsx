@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -93,6 +93,14 @@ const CORE_SERVICES = [
       'Security automation, IAM hardening & observability'
     ]
   }
+];
+
+const SPECIALIZED_SERVICES = [
+  { path: '/services/ai', label: 'AI Integration & RAG' },
+  { path: '/services/mlops', label: 'End-to-End MLOps' },
+  { path: '/services/dataops', label: 'DataOps: Databricks & Airflow' },
+  { path: '/services/db-migration', label: 'Database Migration' },
+  { path: '/services/cloud-migration', label: 'Multi-Cloud Migration' }
 ];
 
 const TRADITIONAL_ITEMS = [
@@ -248,8 +256,8 @@ const Home = () => {
         <NeuralBackground />
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="hero-split-grid">
-            <motion.div
-              initial={{ opacity: 0 }}
+            <m.div
+              initial={false}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.45 }}
             >
@@ -283,15 +291,15 @@ const Home = () => {
                   Book a Consultation
                 </a>
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div
-              initial={{ opacity: 0 }}
+            <m.div
+              initial={false}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.45 }}
             >
               <HeroArchitectureConsole />
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -339,9 +347,9 @@ const Home = () => {
       {/* 3. AI-Driven Engineering Approach */}
       <section id="approach" className="section">
         <div className="container">
-          <motion.div
+          <m.div
             className="section-title"
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-80px' }}
             variants={fadeInUp}
@@ -352,7 +360,7 @@ const Home = () => {
             <p style={{ maxWidth: '720px', margin: '0 auto' }}>
               AI accelerates engineering execution across requirements, architecture, implementation, and testing—while human engineering judgment and accountability stay firmly in control.
             </p>
-          </motion.div>
+          </m.div>
         </div>
         <div id="pipeline-section">
           <PipelineAnimation />
@@ -373,6 +381,21 @@ const Home = () => {
                 <FlaskConical size={16} style={{ marginRight: '8px' }} />
                 See Blueprints in Action
               </Link>
+              <div style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid var(--color-border)' }}>
+                <span className="mono-label" style={{ marginBottom: '0.75rem', display: 'block' }}>SPECIALIZED ARCHITECTURE</span>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                  {SPECIALIZED_SERVICES.map((item) => (
+                    <Link
+                      key={item.path}
+                      to={item.path}
+                      className="cap-tag"
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', textDecoration: 'none' }}
+                    >
+                      {item.label} <ArrowUpRight size={13} />
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </div>
 
             <div className="service-rows-stack">
@@ -405,9 +428,9 @@ const Home = () => {
       {/* 5. Traditional vs AI-Driven Engineering Comparison */}
       <section id="comparison" className="section blueprint-grid">
         <div className="container">
-          <motion.div
+          <m.div
             className="section-title"
-            initial="hidden"
+            initial={false}
             whileInView="visible"
             viewport={{ once: true, margin: '-80px' }}
             variants={fadeInUp}
@@ -417,7 +440,7 @@ const Home = () => {
             <p style={{ maxWidth: '680px', margin: '0 auto' }}>
               How structured AI-driven engineering reshapes the software lifecycle—without sacrificing human accountability.
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="comparison-grid">
             <div className="comparison-card traditional">
@@ -492,9 +515,9 @@ const Home = () => {
             {/* Right Active Inspector Pane */}
             <div className="quality-detail-pane">
               <AnimatePresence mode="wait">
-                <motion.div
+                <m.div
                   key={activeGate.num}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.2 }}
@@ -517,7 +540,7 @@ const Home = () => {
                       ))}
                     </ul>
                   </div>
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </div>
           </div>
@@ -532,10 +555,15 @@ const Home = () => {
               <span className="mono-label">06 // REPRESENTATIVE USE CASES</span>
               <h2>Where AI-Driven Engineering Delivers Value</h2>
             </div>
-            <Link to="/modernization-lab" className="btn btn-primary">
-              <FlaskConical size={17} style={{ marginRight: '8px' }} />
-              Open Modernization Lab
-            </Link>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+              <Link to="/case-studies" className="btn btn-outline">
+                View Case Studies
+              </Link>
+              <Link to="/modernization-lab" className="btn btn-primary">
+                <FlaskConical size={17} style={{ marginRight: '8px' }} />
+                Open Modernization Lab
+              </Link>
+            </div>
           </div>
 
           <div className="use-cases-index">
@@ -593,8 +621,8 @@ const Home = () => {
       {/* 9. Why Choose Abhishek Pathak */}
       <section id="why-abhishek" className="section">
         <div className="container">
-          <motion.div
-            initial="hidden"
+          <m.div
+            initial={false}
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeInUp}
@@ -614,20 +642,26 @@ const Home = () => {
               <Link to="/about" className="btn btn-outline">
                 Meet Abhishek Pathak
               </Link>
+              <Link to="/case-studies" className="btn btn-outline">
+                Case Studies
+              </Link>
+              <Link to="/careers" className="btn btn-outline">
+                Careers
+              </Link>
               <Link to="/industrial-training" className="btn btn-outline" style={{ borderColor: 'rgba(236, 233, 226, 0.45)', color: '#ece9e2' }}>
                 <Activity size={17} style={{ marginRight: '8px' }} />
                 Industrial Training
               </Link>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
       {/* 10. Contact & Consultation CTA */}
       <section id="contact" className="section cta-section" style={{ backgroundColor: 'var(--color-bg-secondary)' }}>
         <div className="container">
-          <motion.div
-            initial="hidden"
+          <m.div
+            initial={false}
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeInUp}
@@ -776,7 +810,7 @@ const Home = () => {
                 Connect on LinkedIn
               </a>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
     </>

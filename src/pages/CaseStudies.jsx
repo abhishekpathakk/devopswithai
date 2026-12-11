@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Layers } from 'lucide-react';
 
@@ -59,14 +59,6 @@ const CASE_STUDIES = [
 
 const CaseStudies = () => {
   useEffect(() => {
-    document.title = 'Case Studies | DevOpsWithAI';
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute(
-        'content',
-        'Architecture case studies and modernization engagements by Abhishek Pathak at DevOpsWithAI across cloud-native platforms, Kubernetes, and AI-driven delivery.'
-      );
-    }
     window.scrollTo(0, 0);
   }, []);
 
@@ -224,7 +216,7 @@ const CaseStudies = () => {
           }}
         >
           <div>
-            <h3 style={{ marginBottom: '0.35rem' }}>Want to inspect interactive architecture blueprints?</h3>
+            <h2 style={{ fontSize: '1.35rem', marginBottom: '0.35rem' }}>Want to inspect interactive architecture blueprints?</h2>
             <p style={{ marginBottom: 0, fontSize: '0.95rem' }}>
               Explore live before-and-after system transformations in the Modernization Lab.
             </p>
