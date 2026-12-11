@@ -215,12 +215,12 @@ export default function PortalK8sLab({
                 }}
               >
                 <img
-                  src="/assets/upi-qr.svg"
+                  src="/assets/upi-qr.webp"
                   alt="UPI QR code for abhishekpathak1111@upi"
                   width="156"
-                  height="156"
+                  height="159"
                   loading="lazy"
-                  style={{ display: 'block', width: '156px', height: '156px' }}
+                  style={{ display: 'block', width: '156px', height: 'auto', borderRadius: '6px' }}
                 />
               </div>
 
