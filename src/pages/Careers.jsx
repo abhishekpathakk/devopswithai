@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, CheckCircle2, ChevronDown, ChevronUp, Mail, MapPin, Briefcase } from 'lucide-react';
 
@@ -143,14 +143,6 @@ const Careers = () => {
   const [expandedRoleId, setExpandedRoleId] = useState('devops-engineer-mid');
 
   useEffect(() => {
-    document.title = 'Careers | DevOpsWithAI — DevOps Engineer, Architect & Intern Roles';
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute(
-        'content',
-        'Open roles at DevOpsWithAI for DevOps & Cloud Interns, Freshers, DevOps Engineers (2-4 & 4-8 years), and Cloud & DevOps Architects (8-12 years).'
-      );
-    }
     window.scrollTo(0, 0);
   }, []);
 

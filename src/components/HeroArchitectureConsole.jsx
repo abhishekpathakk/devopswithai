@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Terminal, ShieldCheck, Layers, Rocket } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -91,8 +91,8 @@ const HeroArchitectureConsole = () => {
       </div>
 
       {/* Animated Body */}
-      <AnimatePresence mode="wait">
-        <motion.div
+      <AnimatePresence mode="wait" initial={false}>
+        <m.div
           key={activeTab.id}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -147,7 +147,7 @@ const HeroArchitectureConsole = () => {
               Inspect 5 Full Blueprints <ArrowRight size={14} />
             </Link>
           </div>
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </div>
   );

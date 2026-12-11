@@ -1,24 +1,31 @@
-import React, { useState, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
-import { BrainCircuit, Moon, Sun, Search, Menu, X } from 'lucide-react';
+import { BrainCircuit, Search, Menu, X } from 'lucide-react';
 import Home from './pages/Home';
 import ServicePage from './pages/ServicePage';
 import IndustrialTrainingPage from './pages/IndustrialTrainingPage';
+import StudentPortal from './pages/StudentPortal';
 import About from './pages/About';
 import ModernizationLab from './pages/ModernizationLab';
 import Careers from './pages/Careers';
 import CaseStudies from './pages/CaseStudies';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfService from './pages/TermsOfService';
-import SearchModal from './components/SearchModal';
+import NotFound from './pages/NotFound';
+import { LazyMotion, domAnimation } from 'framer-motion';
+import useRouteSeo from './seo/useRouteSeo';
 import './index.css';
 
+const SearchModal = lazy(() => import('./components/SearchModal'));
+const showStudentPortal = import.meta.env.VITE_HIDE_STUDENT_PORTAL !== 'true';
+
 function App() {
-  const [theme, setTheme] = useState('dark'); // Default to dark
   const [scrolled, setScrolled] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false); // Mobile menu state
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
+
+  useRouteSeo();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,24 +52,28 @@ function App() {
     }
   }, [location.pathname, location.hash]);
 
-  // Check if we are on the home page for anchor links
   const isHome = location.pathname === '/';
 
   return (
+    <LazyMotion features={domAnimation}>
     <div className="app">
-      <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
-      
+      {isSearchOpen && (
+        <Suspense fallback={null}>
+          <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+        </Suspense>
+      )}
+
       {/* Navigation */}
-      <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+      <nav aria-label="Primary" className={`navbar ${scrolled ? 'scrolled' : ''}`}>
         <div className="container nav-container">
           <Link to="/" className="logo" onClick={() => setIsMenuOpen(false)}>
             <BrainCircuit size={28} />
             <span style={{ display: 'flex', flexDirection: 'column', lineHeight: '1.1' }}>
               <span>Abhishek Pathak</span>
-              <span style={{ fontSize: '0.7rem', fontWeight: '500', color: 'var(--color-text-secondary)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>DevOps & AI</span>
+              <span style={{ fontSize: '0.7rem', fontWeight: '500', color: 'var(--color-text-secondary)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>DevOps &amp; AI</span>
             </span>
           </Link>
-          
+
           <button
             className="mobile-menu-btn"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -71,13 +82,21 @@ function App() {
           >
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
+          {isMenuOpen && (
+            <div
+              className="mobile-menu-backdrop"
+              onClick={() => setIsMenuOpen(false)}
+              aria-hidden="true"
+            />
+          )}
           <div className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
             {isHome ? (
               <>
-            <Link to="/modernization-lab" className="nav-link" onClick={() => setIsMenuOpen(false)}>Modernization Lab</Link>
-            <Link to="/about" className="nav-link" onClick={() => setIsMenuOpen(false)}>About Us</Link>
-            <Link to="/careers" className="nav-link" onClick={() => setIsMenuOpen(false)}>Careers</Link>
-            <Link to="/industrial-training" className="nav-link" style={{ color: 'var(--color-accent)' }} onClick={() => setIsMenuOpen(false)}>Industrial Training</Link>
+                <Link to="/modernization-lab" className="nav-link" onClick={() => setIsMenuOpen(false)}>Modernization Lab</Link>
+                <Link to="/about" className="nav-link" onClick={() => setIsMenuOpen(false)}>About Us</Link>
+                <Link to="/careers" className="nav-link" onClick={() => setIsMenuOpen(false)}>Careers</Link>
+                <Link to="/industrial-training" className="nav-link" style={{ color: 'var(--color-accent)' }} onClick={() => setIsMenuOpen(false)}>Industrial Training</Link>
+                {showStudentPortal && <Link to="/student-portal" className="nav-link" onClick={() => setIsMenuOpen(false)}>Student Portal</Link>}
               </>
             ) : (
               <>
@@ -86,10 +105,19 @@ function App() {
                 <Link to="/about" className="nav-link" onClick={() => setIsMenuOpen(false)}>About Us</Link>
                 <Link to="/careers" className="nav-link" onClick={() => setIsMenuOpen(false)}>Careers</Link>
                 <Link to="/industrial-training" className="nav-link" style={{ color: 'var(--color-accent)' }} onClick={() => setIsMenuOpen(false)}>Industrial Training</Link>
+                {showStudentPortal && <Link to="/student-portal" className="nav-link" onClick={() => setIsMenuOpen(false)}>Student Portal</Link>}
               </>
             )}
-            
-            <button onClick={() => setIsSearchOpen(true)} className="btn btn-outline" style={{ padding: '0.5rem', borderRadius: '50%', border: 'none' }} aria-label="Search">
+
+            <button
+              onClick={() => {
+                setIsMenuOpen(false);
+                setIsSearchOpen(true);
+              }}
+              className="btn btn-outline"
+              style={{ padding: '0.5rem', borderRadius: '50%', border: 'none' }}
+              aria-label="Search"
+            >
               <Search size={20} />
             </button>
             <Link
@@ -117,10 +145,12 @@ function App() {
           <Route path="/modernization-lab" element={<ModernizationLab />} />
           <Route path="/services/:serviceId" element={<ServicePage />} />
           <Route path="/industrial-training" element={<IndustrialTrainingPage />} />
+          {showStudentPortal && <Route path="/student-portal" element={<StudentPortal />} />}
           <Route path="/careers" element={<Careers />} />
           <Route path="/case-studies" element={<CaseStudies />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
 
@@ -129,8 +159,8 @@ function App() {
         <div className="container">
           <div className="footer-grid">
             <div>
-              <div className="footer-logo">Abhishek Pathak<br/><span style={{fontSize: '1rem', color: 'var(--color-text-secondary)'}}>DevOps & AI</span></div>
-              <p style={{ color: '#a0a0a0', fontSize: '0.95rem' }}>
+              <div className="footer-logo">Abhishek Pathak<br /><span style={{ fontSize: '1rem', color: 'var(--color-text-secondary)' }}>DevOps &amp; AI</span></div>
+              <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem' }}>
                 Build Faster. Modernize Smarter. Engineer Better. AI-driven application development, legacy modernization, and cloud engineering by Abhishek Pathak.
               </p>
             </div>
@@ -148,6 +178,7 @@ function App() {
               <div className="footer-title">Company</div>
               <div className="footer-links">
                 <Link to="/about" className="footer-link">About Us</Link>
+                {showStudentPortal && <Link to="/student-portal" className="footer-link">Student Portal</Link>}
                 <Link to="/case-studies" className="footer-link">Case Studies</Link>
                 <Link to="/careers" className="footer-link">Careers</Link>
                 <Link
@@ -172,12 +203,13 @@ function App() {
             </div>
           </div>
           <div className="footer-bottom">
-            <div>&copy; {new Date().getFullYear()} Abhishek Pathak. All rights reserved.</div>
+            <div>&copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> Abhishek Pathak. All rights reserved.</div>
             <div>Remote • Global</div>
           </div>
         </div>
       </footer>
     </div>
+    </LazyMotion>
   );
 }
 

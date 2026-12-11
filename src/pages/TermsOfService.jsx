@@ -1,15 +1,7 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 
 const TermsOfService = () => {
   useEffect(() => {
-    document.title = 'Terms of Service | DevOpsWithAI';
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute(
-        'content',
-        'Terms of Service for DevOpsWithAI (devopswithai.in) covering consulting, architecture blueprints, and industrial training.'
-      );
-    }
     window.scrollTo(0, 0);
   }, []);
 

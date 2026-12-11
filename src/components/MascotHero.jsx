@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { m, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { ExternalLink, Mail, Sparkles } from 'lucide-react';
 
@@ -107,7 +107,7 @@ const MascotHero = () => {
     >
       {/* Twinkling Starfield */}
       {STARS.map((star, idx) => (
-        <motion.span
+        <m.span
           key={idx}
           animate={{ opacity: [0.2, 0.9, 0.2], scale: [1, 1.3, 1] }}
           transition={{ duration: 3 + idx * 0.4, repeat: Infinity, delay: star.delay }}
@@ -143,9 +143,9 @@ const MascotHero = () => {
       />
 
       {/* Giant Translucent Background Text */}
-      <motion.div className="mascot-bg-text" style={{ x: bgTextX }}>
+      <m.div className="mascot-bg-text" style={{ x: bgTextX }}>
         ABHISHEK
-      </motion.div>
+      </m.div>
 
       {/* Center Mascot Stage + Hand-Drawn SVG Arrows */}
       <div className="mascot-stage">
@@ -174,7 +174,7 @@ const MascotHero = () => {
                 filter={isHovered ? 'url(#cyan-glow)' : undefined}
                 style={{ transition: 'all 0.25s ease' }}
               >
-                <motion.path
+                <m.path
                   d={node.path}
                   stroke={isHovered ? '#ece9e2' : 'rgba(236, 233, 226, 0.85)'}
                   strokeWidth={isHovered ? 3.5 : 2.6}
@@ -183,7 +183,7 @@ const MascotHero = () => {
                   animate={{ pathLength: 1, opacity: 1 }}
                   transition={{ duration: 0.85, delay: node.delay, ease: 'easeOut' }}
                 />
-                <motion.path
+                <m.path
                   d={node.arrowHead}
                   stroke={isHovered ? '#ece9e2' : 'rgba(236, 233, 226, 0.9)'}
                   strokeWidth={isHovered ? 3.5 : 2.6}
@@ -200,12 +200,12 @@ const MascotHero = () => {
 
         {/* Interactive Handwritten Node Labels */}
         {NODES.map((node) => (
-          <motion.button
+          <m.button
             key={node.id}
             type="button"
             className={`mascot-node-btn ${hoveredId === node.id ? 'active' : ''}`}
             style={node.posStyle}
-            initial={{ opacity: 0, scale: 0.85 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4, delay: node.delay + 0.55 }}
             onMouseEnter={() => setHoveredId(node.id)}
@@ -213,11 +213,11 @@ const MascotHero = () => {
             onClick={() => handleNodeClick(node.id)}
           >
             {node.label}
-          </motion.button>
+          </m.button>
         ))}
 
         {/* Pulsing Cyan Aura Behind Mascot */}
-        <motion.div
+        <m.div
           animate={{ scale: [1, 1.08, 1], opacity: [0.35, 0.55, 0.35] }}
           transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
           style={{
@@ -234,7 +234,7 @@ const MascotHero = () => {
         />
 
         {/* Animated Mascot Portrait */}
-        <motion.div
+        <m.div
           style={{
             x: mascotX,
             y: mascotY,
@@ -245,7 +245,7 @@ const MascotHero = () => {
             alignItems: 'flex-end',
           }}
         >
-          <motion.div
+          <m.div
             animate={{
               y: [0, -10, 0],
               scale: [1, 1.018, 1],
@@ -267,28 +267,39 @@ const MascotHero = () => {
               filter: 'drop-shadow(0 0 24px rgba(236, 233, 226, 0.22))',
             }}
           >
-            <img
-              src="/assets/abhishek.png"
-              alt="Abhishek Pathak Mascot"
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                objectPosition: 'top center',
-                borderRadius: '46% 46% 36% 36% / 42% 42% 28% 28%',
-                filter: 'grayscale(100%) contrast(1.24) brightness(1.04)',
-                WebkitMaskImage:
-                  'radial-gradient(ellipse 74% 80% at 50% 45%, #000 58%, rgba(0,0,0,0.6) 76%, transparent 98%)',
-                maskImage:
-                  'radial-gradient(ellipse 74% 80% at 50% 45%, #000 58%, rgba(0,0,0,0.6) 76%, transparent 98%)',
-              }}
-            />
-          </motion.div>
-        </motion.div>
+            <picture style={{ width: '100%', height: '100%', display: 'block' }}>
+              <source
+                type="image/webp"
+                srcSet="/assets/abhishek-360.webp 360w, /assets/abhishek-636.webp 800w"
+                sizes="(max-width: 768px) 220px, 330px"
+              />
+              <img
+                src="/assets/abhishek.png"
+                alt="Abhishek Pathak — Founder and Principal DevOps & AI Architect at DevOpsWithAI"
+                width="330"
+                height="390"
+                fetchPriority="high"
+                decoding="sync"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  objectPosition: 'top center',
+                  borderRadius: '46% 46% 36% 36% / 42% 42% 28% 28%',
+                  filter: 'grayscale(100%) contrast(1.24) brightness(1.04)',
+                  WebkitMaskImage:
+                    'radial-gradient(ellipse 74% 80% at 50% 45%, #000 58%, rgba(0,0,0,0.6) 76%, transparent 98%)',
+                  maskImage:
+                    'radial-gradient(ellipse 74% 80% at 50% 45%, #000 58%, rgba(0,0,0,0.6) 76%, transparent 98%)',
+                }}
+              />
+            </picture>
+          </m.div>
+        </m.div>
 
         {/* Quick Socials Popover when Socials node is clicked */}
         {showSocials && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             style={{
@@ -322,7 +333,7 @@ const MascotHero = () => {
             >
               <Mail size={16} /> Email
             </a>
-          </motion.div>
+          </m.div>
         )}
       </div>
 

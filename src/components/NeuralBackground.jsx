@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 const NeuralBackground = () => {
   const canvasRef = useRef(null);
@@ -58,9 +58,10 @@ const NeuralBackground = () => {
       }
 
       draw() {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(236, 233, 226, 0.72)';
+        ctx.fillStyle = isLight ? 'rgba(19, 19, 18, 0.35)' : 'rgba(236, 233, 226, 0.72)';
         ctx.fill();
       }
     }
@@ -87,8 +88,11 @@ const NeuralBackground = () => {
 
           if (distSq < connectionDistanceSq) {
             const dist = Math.sqrt(distSq);
+            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            const rgb = isLight ? '19, 19, 18' : '236, 233, 226';
+            const maxAlpha = isLight ? 0.25 : 0.65;
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(236, 233, 226, ${(1 - dist / connectionDistance) * 0.65})`;
+            ctx.strokeStyle = `rgba(${rgb}, ${(1 - dist / connectionDistance) * maxAlpha})`;
             ctx.lineWidth = 0.8;
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);

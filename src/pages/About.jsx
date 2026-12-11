@@ -1,51 +1,23 @@
-import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect } from 'react';
+import { m } from 'framer-motion';
 import { Mail, ExternalLink, Award, ShieldCheck, Zap } from 'lucide-react';
 import MascotHero from '../components/MascotHero';
 
 const About = () => {
   useEffect(() => {
-    // Dynamic Title for SEO
-    document.title = "Abhishek Pathak | Founder of DevOpsWithAI";
-    
-    // Update Meta Description
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute("content", "Meet Abhishek Pathak, the visionary behind DevOpsWithAI. Expert in GCP, Kubernetes, and AI-driven infrastructure optimization.");
-    }
+    window.scrollTo(0, 0);
   }, []);
-
-  // Structured Data (JSON-LD) for Google
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Abhishek Pathak",
-    "jobTitle": "DevOps & AI Architect",
-    "url": "https://devopswithai.in/about",
-    "sameAs": [
-      "https://www.linkedin.com/in/abhishekpathakk9/"
-    ],
-    "worksFor": {
-      "@type": "Organization",
-      "name": "DevOpsWithAI"
-    }
-  };
 
   return (
     <div className="about-page">
-      {/* Structured Data for SEO */}
-      <script type="application/ld+json">
-        {JSON.stringify(structuredData)}
-      </script>
-
       {/* Interactive Animated Mascot Hero */}
       <MascotHero />
 
       <section id="about-bio" className="section">
         <div className="container">
           <div className="about-content" style={{ maxWidth: '860px', margin: '0 auto', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <motion.div
-              initial={{ opacity: 0 }}
+            <m.div
+              initial={false}
               whileInView={{ opacity: 1 }}
               style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}
             >
@@ -55,31 +27,31 @@ const About = () => {
               <span className="hero-badge" style={{ marginBottom: 0, borderColor: 'rgba(236, 233, 226, 0.4)', color: 'var(--color-accent)' }}>
                 8+ Years Experience • Principal Architect
               </span>
-            </motion.div>
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
+            </m.div>
+            <m.h1
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
               className="text-display"
               style={{ marginBottom: '1.5rem' }}
             >
               Abhishek Pathak
-            </motion.h1>
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
+            </m.h1>
+            <m.p
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
               style={{ fontSize: 'min(1.2rem, 4.5vw)', color: 'var(--color-text-secondary)', marginBottom: '2rem' }}
             >
-              DevOps Architect, Cloud Infrastructure Specialist, and AI Integration Expert. 
+              DevOps Architect, Cloud Infrastructure Specialist, and AI Integration Expert.
               Experienced in modernizing large-scale enterprise platforms across <strong>global retail, logistics, and automotive</strong> sectors—utilizing modern IaC like AWS CDK, multi-cloud architectures, and production MLOps.
-            </motion.p>
+            </m.p>
 
             <div className="expertise-tags" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.75rem', marginBottom: '2rem' }}>
               {['Enterprise Modernization', 'AWS CDK', 'AWS & Cloud Architecture', 'Kubernetes (GKE/EKS)', 'Google Cloud Platform', 'Cloud Spanner', 'BigQuery', 'MLOps', 'Industrial Training'].map((skill, i) => (
-                <span key={i} style={{ 
-                  padding: '0.4rem 1rem', 
-                  background: 'rgba(255,255,255,0.05)', 
+                <span key={i} style={{
+                  padding: '0.4rem 1rem',
+                  background: 'rgba(255,255,255,0.05)',
                   border: '1px solid var(--color-border)',
                   borderRadius: '100px',
                   fontSize: '0.85rem'
@@ -106,9 +78,9 @@ const About = () => {
         <div className="container">
           <div className="section-title">
             <h2>About DevOpsWithAI</h2>
-            <p>More than just a consultancy—it's a paradigm shift in engineering.</p>
+            <p>More than just a consultancy—it&apos;s a paradigm shift in engineering.</p>
           </div>
-          
+
           <div className="services-grid">
             <div className="service-card">
               <Zap className="service-icon" />
@@ -118,7 +90,7 @@ const About = () => {
             <div className="service-card">
               <ShieldCheck className="service-icon" />
               <h3>The Standard</h3>
-              <p>Enterprise-grade security, global scalability, and 99.99% reliability aren't goals—they are our starting point.</p>
+              <p>Enterprise-grade security, global scalability, and 99.99% reliability aren&apos;t goals—they are our starting point.</p>
             </div>
             <div className="service-card">
               <Award className="service-icon" />

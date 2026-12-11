@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import IndustrialTraining from '../components/IndustrialTraining';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 const IndustrialTrainingPage = () => {
   const [formData, setFormData] = useState({
@@ -65,7 +65,7 @@ const IndustrialTrainingPage = () => {
             </div>
 
             {submitted ? (
-              <motion.div 
+              <m.div 
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 className="glass-panel" 
@@ -73,38 +73,38 @@ const IndustrialTrainingPage = () => {
               >
                 <h3 style={{ color: 'var(--color-accent)', marginBottom: '1rem', fontSize: '2rem' }}>Application Received!</h3>
                 <p>We've received your enrollment details. Our team will contact you shortly.</p>
-              </motion.div>
+              </m.div>
             ) : (
-              <motion.form 
-                initial={{ opacity: 0, y: 20 }}
+              <m.form 
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 onSubmit={handleSubmit}
                 className="glass-panel" 
                 style={{ padding: '3rem', borderRadius: '16px', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}
               >
                 <div>
-                  <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>Full Name</label>
-                  <input type="text" name="name" required value={formData.name} onChange={handleChange} className="form-input" style={{ width: '100%', padding: '1rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-primary)', color: 'var(--color-text-primary)' }} placeholder="John Doe" />
+                  <label htmlFor="training-name" style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>Full Name</label>
+                  <input id="training-name" type="text" name="name" required value={formData.name} onChange={handleChange} className="form-input" style={{ width: '100%', padding: '1rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-primary)', color: 'var(--color-text-primary)' }} placeholder="John Doe" />
                 </div>
                 
                 <div>
-                  <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>Email Address</label>
-                  <input type="email" name="email" required value={formData.email} onChange={handleChange} className="form-input" style={{ width: '100%', padding: '1rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-primary)', color: 'var(--color-text-primary)' }} placeholder="john@example.com" />
+                  <label htmlFor="training-email" style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>Email Address</label>
+                  <input id="training-email" type="email" name="email" required value={formData.email} onChange={handleChange} className="form-input" style={{ width: '100%', padding: '1rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-primary)', color: 'var(--color-text-primary)' }} placeholder="john@example.com" />
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>Phone Number</label>
-                  <input type="tel" name="phone" required value={formData.phone} onChange={handleChange} className="form-input" style={{ width: '100%', padding: '1rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-primary)', color: 'var(--color-text-primary)' }} placeholder="+91 9876543210" />
+                  <label htmlFor="training-phone" style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>Phone Number</label>
+                  <input id="training-phone" type="tel" name="phone" required value={formData.phone} onChange={handleChange} className="form-input" style={{ width: '100%', padding: '1rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-primary)', color: 'var(--color-text-primary)' }} placeholder="+91 9876543210" />
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>College / University</label>
-                  <input type="text" name="college" required value={formData.college} onChange={handleChange} className="form-input" style={{ width: '100%', padding: '1rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-primary)', color: 'var(--color-text-primary)' }} placeholder="e.g. Graphic Era Dehradun" />
+                  <label htmlFor="training-college" style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>College / University</label>
+                  <input id="training-college" type="text" name="college" required value={formData.college} onChange={handleChange} className="form-input" style={{ width: '100%', padding: '1rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-primary)', color: 'var(--color-text-primary)' }} placeholder="e.g. Graphic Era Dehradun" />
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>Current Year</label>
-                  <select name="year" value={formData.year} onChange={handleChange} className="form-input" style={{ width: '100%', padding: '1rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-primary)', color: 'var(--color-text-primary)' }}>
+                  <label htmlFor="training-year" style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>Current Year</label>
+                  <select id="training-year" name="year" value={formData.year} onChange={handleChange} className="form-input" style={{ width: '100%', padding: '1rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-primary)', color: 'var(--color-text-primary)' }}>
                     <option value="1st Year">1st Year</option>
                     <option value="2nd Year">2nd Year</option>
                     <option value="3rd Year">3rd Year</option>
@@ -121,7 +121,7 @@ const IndustrialTrainingPage = () => {
                 >
                   {isSubmitting ? 'Submitting...' : 'Submit Application'}
                 </button>
-              </motion.form>
+              </m.form>
             )}
           </div>
         </div>

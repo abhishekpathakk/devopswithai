@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowLeft, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { m } from 'framer-motion';
+import { ArrowLeft, ArrowUpRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { servicesData } from '../data/servicesData';
 import NeuralBackground from '../components/NeuralBackground';
+import NotFound from './NotFound';
 
 const ServicePage = () => {
   const { serviceId } = useParams();
@@ -11,23 +12,17 @@ const ServicePage = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (service) {
-      document.title = `${service.title} | Abhishek Pathak — DevOps with AI`;
-    }
-  }, [serviceId, service]);
+  }, [serviceId]);
 
   if (!service) {
-    return (
-      <div className="section container" style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
-        <h2>Service Not Found</h2>
-        <Link to="/" className="btn btn-primary" style={{ marginTop: '2rem' }}>Return Home</Link>
-      </div>
-    );
+    return <NotFound />;
   }
+
+  const siblingServices = Object.entries(servicesData).filter(([id]) => id !== serviceId);
 
   const fadeInUp = {
     hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } }
   };
 
   const staggerContainer = {
@@ -44,28 +39,46 @@ const ServicePage = () => {
       <section className="section" style={{ position: 'relative', overflow: 'hidden', padding: '6rem 0', backgroundColor: 'var(--color-bg-secondary)' }}>
         <NeuralBackground />
         <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-          <motion.div initial="hidden" animate="visible" variants={staggerContainer} style={{ maxWidth: '820px' }}>
-            <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '2rem', color: 'var(--color-text-secondary)', fontWeight: 500 }}>
+          <m.div initial={false} animate="visible" variants={staggerContainer} style={{ maxWidth: '820px' }}>
+            <nav aria-label="Breadcrumb" style={{ marginBottom: '1.25rem', fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--color-text-secondary)' }}>
+              <ol style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem', listStyle: 'none', padding: 0, margin: 0 }}>
+                <li>
+                  <Link to="/" style={{ color: 'var(--color-text-secondary)', textDecoration: 'underline' }}>Home</Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li>
+                  <Link to="/#expertise" style={{ color: 'var(--color-text-secondary)', textDecoration: 'underline' }}>Services</Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" style={{ color: 'var(--color-text-primary)' }}>{service.title}</li>
+              </ol>
+            </nav>
+
+            <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.75rem', color: 'var(--color-text-secondary)', fontWeight: 500 }}>
               <ArrowLeft size={18} /> Back to Home
             </Link>
-            <motion.h1 variants={fadeInUp} className="text-display" style={{ marginBottom: '1.5rem' }}>{service.title}</motion.h1>
-            <motion.p variants={fadeInUp} style={{ fontSize: '1.25rem' }}>{service.description}</motion.p>
-          </motion.div>
+            <m.h1 variants={fadeInUp} className="text-display" style={{ marginBottom: '1.5rem' }}>{service.title}</m.h1>
+            <m.p variants={fadeInUp} style={{ fontSize: '1.25rem' }}>{service.description}</m.p>
+          </m.div>
         </div>
       </section>
 
       {/* Capabilities / Features */}
       <section className="section">
         <div className="container">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="services-grid">
+          <div style={{ marginBottom: '2rem' }}>
+            <span className="mono-label">ENGINEERING CAPABILITIES</span>
+            <h2 className="text-title" style={{ marginBottom: 0 }}>Core Architecture &amp; Delivery Scope</h2>
+          </div>
+          <m.div initial={false} whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="services-grid">
             {service.features.map((feature, idx) => (
-              <motion.div key={idx} variants={fadeInUp} className="service-card" style={{ padding: '2.5rem 2rem' }}>
+              <m.div key={idx} variants={fadeInUp} className="service-card" style={{ padding: '2.5rem 2rem' }}>
                 <CheckCircle2 size={32} color="var(--color-accent)" style={{ marginBottom: '1.25rem' }} />
                 <h3 style={{ fontSize: '1.25rem', marginBottom: '0.85rem' }}>{feature.title}</h3>
                 <p style={{ fontSize: '1rem', marginBottom: 0 }}>{feature.desc}</p>
-              </motion.div>
+              </m.div>
             ))}
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -73,8 +86,8 @@ const ServicePage = () => {
       {service.deliverables && (
         <section className="section" style={{ backgroundColor: 'var(--color-bg-secondary)' }}>
           <div className="container">
-            <motion.div
-              initial="hidden"
+            <m.div
+              initial={false}
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeInUp}
@@ -108,15 +121,42 @@ const ServicePage = () => {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </section>
       )}
 
-      {/* CTA */}
-      <section className="section cta-section">
+      {/* Related Engineering Services */}
+      <section className="section" style={{ borderTop: '1px solid var(--color-border)', padding: '3.5rem 0' }}>
         <div className="container">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
+            <div>
+              <span className="mono-label">EXPLORE FURTHER</span>
+              <h2 style={{ fontSize: '1.5rem', marginBottom: 0 }}>Related Engineering Services</h2>
+            </div>
+            <Link to="/case-studies" style={{ color: 'var(--color-accent)', fontFamily: 'var(--font-mono)', fontSize: '0.85rem', textDecoration: 'underline' }}>
+              View Architecture Case Studies
+            </Link>
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+            {siblingServices.map(([id, item]) => (
+              <Link
+                key={id}
+                to={`/services/${id}`}
+                className="cap-tag"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', textDecoration: 'none', padding: '0.55rem 0.95rem' }}
+              >
+                {item.title} <ArrowUpRight size={14} />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="section cta-section" style={{ backgroundColor: 'var(--color-bg-secondary)' }}>
+        <div className="container">
+          <m.div initial={false} whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
             <h2>Ready to Build or Modernize?</h2>
             <p style={{ maxWidth: '620px', margin: '0 auto 2rem' }}>
               Let&apos;s discuss how I can architect, build, and deliver {service.title} for your team.
@@ -129,7 +169,7 @@ const ServicePage = () => {
                 View Modernization Lab
               </Link>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
     </div>
