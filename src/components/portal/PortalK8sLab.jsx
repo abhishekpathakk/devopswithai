@@ -1,8 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Check,
   CheckCircle2,
+  Copy,
+  ExternalLink,
   Lock,
   Play,
+  QrCode,
   Server,
   ShieldAlert,
   Terminal,
@@ -20,13 +24,28 @@ const QUICK_COMMANDS = [
   'clear',
 ];
 
+const UPI_ID = 'abhishekpathak1111@upi';
+const UPI_PAY_URI =
+  'upi://pay?pa=abhishekpathak1111@upi&pn=Abhishek%20Pathak&am=1700&cu=INR&tn=DevOpsWithAI%20K8s%20Lab';
+
 export default function PortalK8sLab({
   currentUser,
   progress,
   onRunCommand,
 }) {
   const [commandInput, setCommandInput] = useState('');
+  const [upiCopied, setUpiCopied] = useState(false);
   const terminalOutputRef = useRef(null);
+
+  const handleCopyUpi = async () => {
+    try {
+      await navigator.clipboard.writeText(UPI_ID);
+      setUpiCopied(true);
+      setTimeout(() => setUpiCopied(false), 2000);
+    } catch {
+      setUpiCopied(false);
+    }
+  };
 
   const k8sLab = progress?.k8sLab || {
     activated: false,
@@ -163,30 +182,107 @@ export default function PortalK8sLab({
 
           <div className="portal-k8s-offer-box">
             <div>
-              <div className="portal-label">SANDBOX PROVISIONING PASS</div>
+              <div className="portal-label">SANDBOX PROVISIONING PASS · INDIA UPI</div>
               <div className="portal-k8s-price-line">
                 <span className="portal-k8s-price">$20</span>
                 <span style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.8rem', color: 'var(--sp-muted)' }}>
-                  USD · PAYMENT NOT AVAILABLE YET
+                  USD · ~₹1,700 INR VIA UPI
                 </span>
               </div>
-              <p style={{ fontSize: '0.86rem', color: 'var(--sp-muted)', marginTop: '0.65rem' }}>
-Payment setup is in progress. Lab access will stay locked until a real payment provider is configured.
+              <p style={{ fontSize: '0.85rem', color: 'var(--sp-muted)', marginTop: '0.5rem' }}>
+                Scan the QR code with any UPI app (GPay, PhonePe, Paytm) or tap Pay via UPI App.
               </p>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-              <button
-                type="button"
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '0.75rem',
+                padding: '0.85rem',
+                borderRadius: '12px',
+                background: 'rgba(255,255,255,0.03)',
+                border: '1px solid var(--sp-border)',
+              }}
+            >
+              <div
+                style={{
+                  background: '#ffffff',
+                  padding: '0.6rem',
+                  borderRadius: '10px',
+                  lineHeight: 0,
+                }}
+              >
+                <img
+                  src="/assets/upi-qr.svg"
+                  alt="UPI QR code for abhishekpathak1111@upi"
+                  width="156"
+                  height="156"
+                  loading="lazy"
+                  style={{ display: 'block', width: '156px', height: '156px' }}
+                />
+              </div>
+
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  flexWrap: 'wrap',
+                  justifyContent: 'center',
+                }}
+              >
+                <code
+                  style={{
+                    fontFamily: 'var(--sp-font-mono)',
+                    fontSize: '0.82rem',
+                    color: 'var(--sp-white)',
+                    padding: '0.25rem 0.55rem',
+                    borderRadius: '6px',
+                    background: 'rgba(255,255,255,0.06)',
+                  }}
+                >
+                  {UPI_ID}
+                </code>
+                <button
+                  type="button"
+                  onClick={handleCopyUpi}
+                  className="portal-btn portal-btn--ghost"
+                  style={{ padding: '0.3rem 0.6rem', fontSize: '0.76rem' }}
+                  aria-label="Copy UPI ID"
+                >
+                  {upiCopied ? <Check size={14} /> : <Copy size={14} />}
+                  <span>{upiCopied ? 'Copied' : 'Copy'}</span>
+                </button>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+              <a
+                href={UPI_PAY_URI}
                 className="portal-btn portal-btn--primary"
                 data-testid="k8s-activate-btn"
-                disabled
-                aria-describedby="k8s-payment-pending"
+                style={{ textDecoration: 'none', justifyContent: 'center' }}
               >
-                <Lock size={17} />
-                <span>Lab activation unavailable</span>
-              </button>
-              <div id="k8s-payment-pending" role="status" style={{ fontSize: '0.78rem', color: 'var(--sp-muted)', textAlign: 'center' }}>Payment integration pending — a payment provider has not been selected.</div>
+                <QrCode size={17} />
+                <span>Pay ₹1,700 via UPI App</span>
+                <ExternalLink size={14} />
+              </a>
+              <div
+                id="k8s-payment-pending"
+                role="status"
+                style={{ fontSize: '0.78rem', color: 'var(--sp-muted)', textAlign: 'center' }}
+              >
+                After payment, email your UTR to{' '}
+                <a
+                  href={`mailto:mr.abhishekpathak@gmail.com?subject=${encodeURIComponent('K8s Lab UPI Activation')}&body=${encodeURIComponent(`Hi Abhishek,\n\nI completed the ₹1,700 ($20) UPI payment to ${UPI_ID}.\nAccount email: ${currentUser?.email || ''}\nUTR / Transaction ID: `)}`}
+                  style={{ color: '#38bdf8', textDecoration: 'underline' }}
+                >
+                  mr.abhishekpathak@gmail.com
+                </a>{' '}
+                to activate.
+              </div>
             </div>
           </div>
         </div>
