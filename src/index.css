@@ -890,7 +890,15 @@ p {
   .mobile-menu-backdrop {
     position: fixed;
     inset: 0;
+    width: 100%;
+    height: 100dvh;
+    border: none;
+    padding: 0;
+    margin: 0;
     background: rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
     z-index: 1400;
   }
 
@@ -899,13 +907,15 @@ p {
     top: 0;
     right: -100%;
     width: 80%;
-    height: 100vh;
+    height: 100dvh;
+    padding: 5rem 1.5rem 2.5rem;
+    overflow-y: auto;
     background-color: var(--color-bg-primary);
     display: flex !important;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 3rem;
+    gap: 1.75rem;
     transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     z-index: 1500;
     box-shadow: -10px 0 30px rgba(0,0,0,0.5);
