@@ -202,7 +202,7 @@ function App() {
             <div>
               <div className="footer-logo">Abhishek Pathak<br /><span style={{ fontSize: '1rem', color: 'var(--color-text-secondary)' }}>DevOps &amp; AI</span></div>
               <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem' }}>
-                Build Faster. Modernize Smarter. Engineer Better. AI-driven application development, legacy modernization, and cloud engineering by Abhishek Pathak.
+                DevOps, cloud and software modernization work by Abhishek Pathak, plus hands-on industrial training for engineers starting out.
               </p>
             </div>
             <div>

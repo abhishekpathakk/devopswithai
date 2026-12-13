@@ -18,6 +18,7 @@ import {
 import { Link } from 'react-router-dom';
 import PipelineAnimation from '../components/PipelineAnimation';
 import LogoTicker from '../components/LogoTicker';
+import { PROFILE } from '../data/profile';
 
 const PILLARS = [
   {
@@ -257,8 +258,8 @@ const Home = () => {
               I help software teams ship to production often, and sleep through the night afterwards.
             </h1>
             <p className="hero-portrait-lead">
-              I&apos;m Abhishek Pathak, a DevOps and cloud engineer with 8+ years of modernizing
-              platforms for retail, logistics and automotive companies. I build the pipelines,
+              I&apos;m Abhishek Pathak, a {PROFILE.role} with {PROFILE.experience} of
+              modernizing platforms for {PROFILE.industries} companies. I build the pipelines,
               infrastructure and release checks that let your team move fast without breaking
               what customers depend on.
             </p>
@@ -288,7 +289,7 @@ const Home = () => {
             <img
               src="/assets/abhishek-636.webp"
               srcSet="/assets/abhishek-360.webp 360w, /assets/abhishek-636.webp 800w"
-              sizes="(max-width: 1024px) 80vw, 420px"
+              sizes="(max-width: 1024px) 112px, 420px"
               width="800"
               height="800"
               alt="Abhishek Pathak"
@@ -296,8 +297,8 @@ const Home = () => {
             />
             <figcaption>
               <span>Abhishek Pathak</span>
-              <span className="hero-portrait-role">Lead DevOps &amp; software modernization engineer</span>
-              <a href="https://www.linkedin.com/in/abhishekpathakk9/" target="_blank" rel="noopener noreferrer">
+              <span className="hero-portrait-role">{PROFILE.title}</span>
+              <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">
                 LinkedIn profile
               </a>
             </figcaption>
@@ -625,7 +626,7 @@ const Home = () => {
               From Code Generation to Production Architecture
             </h2>
             <p style={{ fontSize: 'min(1.15rem, 4.2vw)', maxWidth: '800px', margin: '0 auto 1.5rem' }}>
-              With a Lead DevOps background modernizing mission-critical platforms across <strong>global retail, logistics, and automotive</strong> enterprises, I don&apos;t stop at generating application code. I take your software all the way through architecture, security, Infrastructure as Code, CI/CD, testing, and production reliability.
+              As a tech lead who has modernized mission-critical platforms across <strong>global retail, logistics, and automotive</strong> enterprises, I don&apos;t stop at generating application code. I take your software all the way through architecture, security, Infrastructure as Code, CI/CD, testing, and production reliability.
             </p>
             <p style={{ fontSize: '1.05rem', color: '#e2e8f0', maxWidth: '760px', margin: '0 auto 2rem', fontStyle: 'italic' }}>
               &ldquo;I don&apos;t just use AI to write code. I use AI-driven engineering to rethink how software is designed, built, modernized, tested, secured, and delivered.&rdquo;

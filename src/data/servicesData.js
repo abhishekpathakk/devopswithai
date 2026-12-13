@@ -31,7 +31,7 @@ export const servicesData = {
   "modernization": {
     title: "Legacy Application Modernization",
     description:
-      "I transform monolithic, slow, and hard-to-maintain legacy systems into modular, cloud-native applications—bringing Lead DevOps rigor from enterprise environments to every refactoring engagement.",
+      "I transform monolithic, slow, and hard-to-maintain legacy systems into modular, cloud-native applications—bringing the engineering rigor of enterprise platforms to every refactoring engagement.",
     features: [
       {
         title: "Monolith Refactoring & Modularization",

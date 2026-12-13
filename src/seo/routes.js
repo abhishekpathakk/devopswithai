@@ -1,3 +1,4 @@
+import { PROFILE } from '../data/profile.js';
 import { servicesData } from '../data/servicesData.js';
 
 export const SITE_URL = 'https://www.devopswithai.in';
@@ -8,13 +9,13 @@ export const DEFAULT_OG_IMAGE_ALT = 'DevOpsWithAI — Abhishek Pathak | AI-Drive
 const FOUNDER_PERSON = {
   '@type': 'Person',
   '@id': `${SITE_URL}/#person`,
-  name: 'Abhishek Pathak',
+  name: PROFILE.name,
   url: `${SITE_URL}/about`,
-  jobTitle: 'Founder & Principal DevOps & AI Architect',
+  jobTitle: PROFILE.title,
   description:
-    'Lead DevOps & Software Modernization Engineer with 8+ years experience across global retail, logistics, and automotive enterprise platforms—specializing in AWS CDK, Kubernetes, multi-cloud architectures, and production MLOps.',
-  email: 'mailto:mr.abhishekpathak@gmail.com',
-  sameAs: ['https://www.linkedin.com/in/abhishekpathakk9/'],
+    `${PROFILE.role} with ${PROFILE.experience} of experience modernizing ${PROFILE.industries} platforms, specializing in AWS CDK, Kubernetes, multi-cloud and production MLOps.`,
+  email: `mailto:${PROFILE.email}`,
+  sameAs: [PROFILE.linkedin],
   worksFor: {
     '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
@@ -146,7 +147,7 @@ const CAREER_ROLES = [
 const STATIC_ROUTES = [
   {
     path: '/',
-    title: 'Abhishek Pathak | DevOps with AI — Build Faster. Modernize Smarter. Engineer Better.',
+    title: `Abhishek Pathak | ${PROFILE.title} — DevOps with AI`,
     description:
       'AI-driven software engineering, legacy application modernization, rapid MVP development, and production DevOps & cloud architecture by Abhishek Pathak.',
     keywords:
@@ -158,11 +159,11 @@ const STATIC_ROUTES = [
   },
   {
     path: '/about',
-    title: 'Abhishek Pathak | Founder & Principal DevOps & AI Architect — DevOpsWithAI',
+    title: `About Abhishek Pathak | ${PROFILE.title} — DevOpsWithAI`,
     description:
-      'Meet Abhishek Pathak, Principal DevOps & AI Architect behind DevOpsWithAI, with 8+ years modernizing global retail, logistics, and automotive platforms across AWS, GCP, and Kubernetes.',
+      `Abhishek Pathak, ${PROFILE.role} and founder of DevOpsWithAI, with ${PROFILE.experience} modernizing ${PROFILE.industries} platforms across AWS, GCP and Kubernetes.`,
     keywords:
-      'Abhishek Pathak, DevOps Architect, Principal Cloud Engineer, AWS CDK, Kubernetes GKE EKS, Google Cloud Platform, Cloud Spanner, MLOps, DevOpsWithAI',
+      'Abhishek Pathak, DevOps engineer, software modernization, AWS CDK, Kubernetes GKE EKS, Google Cloud Platform, Cloud Spanner, MLOps, DevOpsWithAI',
     ogType: 'profile',
     changefreq: 'monthly',
     priority: '0.85',

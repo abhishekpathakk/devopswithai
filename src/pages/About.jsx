@@ -1,7 +1,5 @@
 import { useEffect } from 'react';
-import { m } from 'framer-motion';
-import { Mail, ExternalLink, Award, ShieldCheck, Zap } from 'lucide-react';
-import MascotHero from '../components/MascotHero';
+import { PROFILE } from '../data/profile';
 
 const About = () => {
   useEffect(() => {
@@ -10,94 +8,63 @@ const About = () => {
 
   return (
     <div className="about-page">
-      {/* Interactive Animated Mascot Hero */}
-      <MascotHero />
+      <section className="hero-portrait about-intro">
+        <div className="container hero-portrait-grid">
+          <div className="hero-portrait-copy">
+            <h1 className="hero-portrait-title">Abhishek Pathak</h1>
+            <p className="about-role">{PROFILE.title}</p>
 
-      <section id="about-bio" className="section">
-        <div className="container">
-          <div className="about-content" style={{ maxWidth: '860px', margin: '0 auto', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <m.div
-              initial={false}
-              whileInView={{ opacity: 1 }}
-              style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}
-            >
-              <span className="hero-badge" style={{ marginBottom: 0 }}>
-                The Mind Behind DevOpsWithAI
-              </span>
-              <span className="hero-badge" style={{ marginBottom: 0, borderColor: 'rgba(236, 233, 226, 0.4)', color: 'var(--color-accent)' }}>
-                8+ Years Experience • Principal Architect
-              </span>
-            </m.div>
-            <m.h1
-              initial={false}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-display"
-              style={{ marginBottom: '1.5rem' }}
-            >
-              Abhishek Pathak
-            </m.h1>
-            <m.p
-              initial={false}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              style={{ fontSize: 'min(1.2rem, 4.5vw)', color: 'var(--color-text-secondary)', marginBottom: '2rem' }}
-            >
-              DevOps Architect, Cloud Infrastructure Specialist, and AI Integration Expert.
-              Experienced in modernizing large-scale enterprise platforms across <strong>global retail, logistics, and automotive</strong> sectors—utilizing modern IaC like AWS CDK, multi-cloud architectures, and production MLOps.
-            </m.p>
-
-            <div className="expertise-tags" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.75rem', marginBottom: '2rem' }}>
-              {['Enterprise Modernization', 'AWS CDK', 'AWS & Cloud Architecture', 'Kubernetes (GKE/EKS)', 'Google Cloud Platform', 'Cloud Spanner', 'BigQuery', 'MLOps', 'Industrial Training'].map((skill, i) => (
-                <span key={i} style={{
-                  padding: '0.4rem 1rem',
-                  background: 'rgba(255,255,255,0.05)',
-                  border: '1px solid var(--color-border)',
-                  borderRadius: '100px',
-                  fontSize: '0.85rem'
-                }}>
-                  {skill}
-                </span>
-              ))}
+            <div className="about-story">
+              <p>
+                I&apos;ve spent {PROFILE.experience} building and modernizing platforms for{' '}
+                {PROFILE.industries} companies: moving legacy systems to the cloud, writing
+                infrastructure as code, running Kubernetes in production, and setting up the
+                pipelines and security checks that let teams release with confidence.
+              </p>
+              <p>
+                I started DevOpsWithAI to do that work directly for teams that need it, and to
+                train engineers who are starting out through hands-on industrial training.
+              </p>
+              <p>
+                I use AI to move faster, but every change still goes through review, tests and a
+                staged release before it reaches production.
+              </p>
             </div>
 
-            <div className="social-links" style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem' }}>
-              <a href="https://www.linkedin.com/in/abhishekpathakk9/" target="_blank" rel="noopener noreferrer" className="nav-link" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <ExternalLink size={20} /> LinkedIn
-              </a>
-              <a href="mailto:mr.abhishekpathak@gmail.com" className="nav-link" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Mail size={20} /> Email
+            <dl className="hero-portrait-facts about-facts">
+              <div>
+                <dt>Cloud</dt>
+                <dd>AWS, GCP and Azure, including AWS CDK, BigQuery and Cloud Spanner</dd>
+              </div>
+              <div>
+                <dt>Platform &amp; delivery</dt>
+                <dd>Kubernetes, Terraform, GitLab CI, ArgoCD and platform engineering</dd>
+              </div>
+              <div>
+                <dt>Security &amp; AI</dt>
+                <dd>DevSecOps, MLOps and AI-driven engineering with human review</dd>
+              </div>
+            </dl>
+
+            <div className="hero-portrait-actions about-actions">
+              <a href={`mailto:${PROFILE.email}`} className="btn btn-primary">Email me</a>
+              <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="hero-text-link">
+                LinkedIn profile
               </a>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* About DevOpsWithAI Section */}
-      <section id="about-impact" className="section" style={{ background: 'var(--color-bg-secondary)' }}>
-        <div className="container">
-          <div className="section-title">
-            <h2>About DevOpsWithAI</h2>
-            <p>More than just a consultancy—it&apos;s a paradigm shift in engineering.</p>
-          </div>
-
-          <div className="services-grid">
-            <div className="service-card">
-              <Zap className="service-icon" />
-              <h3>The Vision</h3>
-              <p>We believe that DevOps is the backbone of AI. Our mission is to automate the complex, so you can innovate the extraordinary.</p>
-            </div>
-            <div className="service-card">
-              <ShieldCheck className="service-icon" />
-              <h3>The Standard</h3>
-              <p>Enterprise-grade security, global scalability, and 99.99% reliability aren&apos;t goals—they are our starting point.</p>
-            </div>
-            <div className="service-card">
-              <Award className="service-icon" />
-              <h3>The Impact</h3>
-              <p>From modernizing mission-critical legacy platforms across global retail, logistics, and automotive enterprises to architecting automated AWS CDK pipelines and multi-region clusters, I deliver results that scale reliably.</p>
-            </div>
-          </div>
+          <figure className="hero-portrait-figure">
+            <img
+              src="/assets/abhishek-636.webp"
+              srcSet="/assets/abhishek-360.webp 360w, /assets/abhishek-636.webp 800w"
+              sizes="(max-width: 1024px) 112px, 420px"
+              width="800"
+              height="800"
+              alt="Abhishek Pathak"
+              fetchPriority="high"
+            />
+          </figure>
         </div>
       </section>
     </div>

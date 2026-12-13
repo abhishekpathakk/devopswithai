@@ -1,3 +1,4 @@
+import { PROFILE } from './profile.js';
 const allSearchData = [
   {
     id: "modernization-lab",
@@ -128,7 +129,7 @@ const allSearchData = [
   {
     id: "about",
     title: "About Abhishek Pathak",
-    description: "Meet Abhishek Pathak, Lead DevOps & Software Modernization Engineer with 8+ years experience across global retail, logistics, and automotive enterprise platforms.",
+    description: `Meet Abhishek Pathak, ${PROFILE.role}, with ${PROFILE.experience} of experience across ${PROFILE.industries} platforms.`,
     category: "About",
     tags: ["Abhishek Pathak", "Founder", "Experience", "Profile"],
     level: "Profile",
