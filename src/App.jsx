@@ -4,7 +4,6 @@ import { BrainCircuit, Search, Menu, X } from 'lucide-react';
 import Home from './pages/Home';
 import ServicePage from './pages/ServicePage';
 import IndustrialTrainingPage from './pages/IndustrialTrainingPage';
-import StudentPortal from './pages/StudentPortal';
 import About from './pages/About';
 import ModernizationLab from './pages/ModernizationLab';
 import Careers from './pages/Careers';
@@ -24,6 +23,7 @@ import './index.css';
 
 const SearchModal = lazy(() => import('./components/SearchModal'));
 const PortalAccountBar = lazy(() => import('./components/portal/PortalAccountBar'));
+const StudentPortal = lazy(() => import('./pages/StudentPortal'));
 const showStudentPortal = import.meta.env.VITE_HIDE_STUDENT_PORTAL !== 'true';
 
 function App() {
@@ -138,15 +138,15 @@ function App() {
                 setIsMenuOpen(false);
                 setIsSearchOpen(true);
               }}
-              className="btn btn-outline"
-              style={{ padding: '0.5rem', borderRadius: '50%', border: 'none' }}
+              className="btn btn-outline nav-search-btn"
               aria-label="Search"
             >
-              <Search size={20} />
+              <Search size={18} />
             </button>
             {showStudentPortal && portalState.currentUser && (
               <Suspense fallback={null}>
                 <PortalAccountBar
+                  key={portalState.currentUser.id}
                   currentUser={portalState.currentUser}
                   progress={portalState.progress}
                   studentScore={computeStudentScore(portalState.progress)}
@@ -164,8 +164,7 @@ function App() {
             )}
             <Link
               to="/#contact"
-              className="btn btn-primary"
-              style={{ padding: '0.5rem 1.25rem' }}
+              className="btn btn-primary nav-cta-btn"
               onClick={() => {
                 setIsMenuOpen(false);
                 if (isHome) {
@@ -187,7 +186,7 @@ function App() {
           <Route path="/modernization-lab" element={<ModernizationLab />} />
           <Route path="/services/:serviceId" element={<ServicePage />} />
           <Route path="/industrial-training" element={<IndustrialTrainingPage />} />
-          {showStudentPortal && <Route path="/student-portal" element={<StudentPortal />} />}
+          {showStudentPortal && <Route path="/student-portal" element={<Suspense fallback={null}><StudentPortal /></Suspense>} />}
           <Route path="/careers" element={<Careers />} />
           <Route path="/case-studies" element={<CaseStudies />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />

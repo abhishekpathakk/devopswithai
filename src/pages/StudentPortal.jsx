@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   CheckSquare,
   HelpCircle,
   LayoutGrid,
   Server,
-  ShieldCheck,
   Trophy,
 } from 'lucide-react';
 import '../styles/student-portal.css';
@@ -53,10 +52,23 @@ export default function StudentPortal() {
     currentUser: null,
     progress: defaultProgress(),
   });
-  const [activeTab, setActiveTab] = useState('all');
   const [selectedQuestionId, setSelectedQuestionId] = useState(INTERVIEW_QUESTIONS[0]?.id || '');
   const [activePhaseId, setActivePhaseId] = useState('all');
-  const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const requestedTab = searchParams.get('tab');
+  const activeTab =
+    requestedTab && FOCUS_TABS.some((t) => t.id === requestedTab) ? requestedTab : 'all';
+
+  const handleSelectTab = (tabId) => {
+    const next = new URLSearchParams(searchParams);
+    if (!tabId || tabId === 'all') {
+      next.delete('tab');
+    } else {
+      next.set('tab', tabId);
+    }
+    setSearchParams(next, { replace: true });
+  };
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -73,15 +85,6 @@ export default function StudentPortal() {
     };
   }, []);
 
-  useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    const requestedTab = params.get('tab');
-    if (requestedTab && FOCUS_TABS.some((t) => t.id === requestedTab)) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setActiveTab(requestedTab);
-    }
-  }, [location.search]);
-
   const currentUser = portalState.currentUser;
   const progress = portalState.progress;
 
@@ -94,7 +97,10 @@ export default function StudentPortal() {
       currentUser: result.user,
       progress: result.progress,
     });
-    setActiveTab('all');
+    handleSelectTab('all');
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new Event('dwai-portal-change'));
+    }
   };
 
   const handleToggleMilestone = (milestoneId) => {
@@ -137,7 +143,7 @@ export default function StudentPortal() {
   const handleOpenQuestionFromPlan = (questionId) => {
     setSelectedQuestionId(questionId);
     if (activeTab !== 'all' && activeTab !== 'questions') {
-      setActiveTab('questions');
+      handleSelectTab('questions');
     }
     if (typeof document !== 'undefined') {
       setTimeout(() => {
@@ -149,7 +155,7 @@ export default function StudentPortal() {
   const handleJumpToPhaseFromQuestion = (phaseId) => {
     setActivePhaseId(phaseId);
     if (activeTab !== 'all' && activeTab !== 'crack-plan') {
-      setActiveTab('crack-plan');
+      handleSelectTab('crack-plan');
     }
     if (typeof document !== 'undefined') {
       setTimeout(() => {
@@ -166,11 +172,11 @@ export default function StudentPortal() {
             <div className="portal-auth-split">
               {/* Left Editorial Briefing */}
               <section className="portal-hero-briefing" aria-labelledby="portal-hero-title">
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                  <span className="portal-mono-tag">CAPABILITY SHOWCASE · V1.0</span>
-                  <span className="portal-mono-tag portal-mono-tag--neutral">
-                    SANDBOX · BROWSER-LOCAL PERSISTENCE
-                  </span>
+                <div className="portal-eyebrow">
+                  <span className="portal-eyebrow-dot" aria-hidden="true" />
+                  <span>CAPABILITY SHOWCASE · V1.0</span>
+                  <span className="portal-eyebrow-sep" aria-hidden="true">//</span>
+                  <span className="portal-eyebrow-muted">BROWSER-LOCAL PERSISTENCE</span>
                 </div>
 
                 <h1 id="portal-hero-title" className="portal-h1">
@@ -219,22 +225,20 @@ export default function StudentPortal() {
             <section className="portal-preview-strip" aria-labelledby="portal-preview-heading">
               <div className="portal-preview-header">
                 <div>
-                  <span className="portal-mono-tag" style={{ marginBottom: '0.45rem' }}>
-                    PORTAL ARCHITECTURE PREVIEW
-                  </span>
+                  <div className="portal-eyebrow">
+                    <span>PORTAL ARCHITECTURE PREVIEW</span>
+                  </div>
                   <h2 id="portal-preview-heading">Four Integrated Modules Unlocked on Sign-In</h2>
                 </div>
-                <span className="portal-mono-tag portal-mono-tag--amber">
-                  <ShieldCheck size={13} />
+                <span className="portal-status-inline portal-status-inline--amber">
+                  <span className="portal-status-dot" aria-hidden="true" />
                   {portalState.hydrated ? 'AUTHENTICATE ABOVE TO ENTER' : 'INITIALIZING SANDBOX'}
                 </span>
               </div>
 
               <div className="portal-preview-rows">
                 <article className="portal-preview-row">
-                  <span className="portal-mono-tag" style={{ width: 'fit-content' }}>
-                    01 // LEADERBOARD
-                  </span>
+                  <div className="portal-eyebrow">01 // LEADERBOARD</div>
                   <h3>Dynamic Cohort Readiness Ledger</h3>
                   <p>
                     Filter by engineering track, sort by labs or streak, and watch your live &ldquo;YOU&rdquo; rank climb as you complete milestones and K8s incidents.
@@ -242,9 +246,7 @@ export default function StudentPortal() {
                 </article>
 
                 <article className="portal-preview-row">
-                  <span className="portal-mono-tag" style={{ width: 'fit-content' }}>
-                    02 // QUESTION BANK
-                  </span>
+                  <div className="portal-eyebrow">02 // QUESTION BANK</div>
                   <h3>Company SRE, Cloud &amp; MLOps Bank</h3>
                   <p>
                     Inspect {INTERVIEW_QUESTIONS.length} curated production questions from AWS, Google Cloud, Flipkart, Razorpay, Atlassian, and CRED with evaluator rubrics.
@@ -252,9 +254,7 @@ export default function StudentPortal() {
                 </article>
 
                 <article className="portal-preview-row">
-                  <span className="portal-mono-tag" style={{ width: 'fit-content' }}>
-                    03 // CRACK PLAN
-                  </span>
+                  <div className="portal-eyebrow">03 // CRACK PLAN</div>
                   <h3>4-Phase, 6-Week Interview Roadmap</h3>
                   <p>
                     Check off {TOTAL_MILESTONES} technical milestones across Linux/Networking, Kubernetes, IaC/GitOps, and Incident Triage with live readiness tracking.
@@ -262,9 +262,7 @@ export default function StudentPortal() {
                 </article>
 
                 <article className="portal-preview-row">
-                  <span className="portal-mono-tag" style={{ width: 'fit-content' }}>
-                    04 // KUBERNETES LAB SERVER
-                  </span>
+                  <div className="portal-eyebrow">04 // KUBERNETES LAB SERVER</div>
                   <h3>$20 Simulated 3-Node K8s Sandbox</h3>
                   <p>
                     Complete the simulated $20 sandbox activation flow (no real billing) to unlock live kubectl diagnostics and 3 cluster troubleshooting missions.
@@ -279,14 +277,14 @@ export default function StudentPortal() {
             <header className="portal-command-header">
               <div className="portal-command-top">
                 <div className="portal-command-title-wrap">
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-                    <span className="portal-mono-tag">STUDENT COMMAND DECK</span>
-                    <span className="portal-mono-tag portal-mono-tag--neutral">
-                      BROWSER-LOCAL PERSISTENCE
-                    </span>
+                  <div className="portal-eyebrow">
+                    <span className="portal-eyebrow-dot" aria-hidden="true" />
+                    <span>STUDENT COMMAND DECK</span>
+                    <span className="portal-eyebrow-sep" aria-hidden="true">//</span>
+                    <span className="portal-eyebrow-muted">BROWSER-LOCAL PERSISTENCE</span>
                   </div>
                   <h1 className="portal-h1">DevOps &amp; AI Student Portal</h1>
-                  <p style={{ color: '#94a3b8', fontSize: '0.94rem' }}>
+                  <p className="portal-command-lead">
                     Track your cohort score, drill production interview prompts, execute your crack plan, and manage your Kubernetes lab server.
                   </p>
                 </div>
@@ -299,23 +297,36 @@ export default function StudentPortal() {
               <div className="portal-user-bar" data-testid="portal-user-bar">
                 <div className="portal-user-identity">
                   <span className="portal-user-name">{currentUser.name}</span>
-                  <span className="portal-mono-tag">{currentUser.track}</span>
-                  <span style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.78rem', color: '#94a3b8' }}>
-                    {currentUser.email}
+                  <div className="portal-user-subline">
+                    <span className="portal-user-track">{currentUser.track}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{currentUser.email}</span>
+                  </div>
+                </div>
+
+                <div className="portal-telemetry-cell">
+                  <span className="portal-telemetry-key">COHORT SCORE</span>
+                  <span className="portal-telemetry-value">{studentScore} PTS</span>
+                </div>
+
+                <div className="portal-telemetry-cell">
+                  <span className="portal-telemetry-key">READINESS</span>
+                  <span className="portal-telemetry-value portal-telemetry-value--emerald">
+                    {readiness.readinessPct}%
                   </span>
                 </div>
 
-                <div className="portal-user-metrics">
-                  <span className="portal-mono-tag">SCORE: {studentScore} PTS</span>
-                  <span className="portal-mono-tag portal-mono-tag--emerald">
-                    READINESS: {readiness.readinessPct}%
-                  </span>
+                <div className="portal-telemetry-cell">
+                  <span className="portal-telemetry-key">K8S LAB</span>
                   <span
-                    className={`portal-mono-tag ${
-                      progress.k8sLab?.activated ? 'portal-mono-tag--emerald' : 'portal-mono-tag--amber'
+                    className={`portal-status-inline ${
+                      progress.k8sLab?.activated
+                        ? 'portal-status-inline--emerald'
+                        : 'portal-status-inline--amber'
                     }`}
                   >
-                    {progress.k8sLab?.activated ? 'K8S LAB: ACTIVATED' : 'K8S LAB: LOCKED ($20)'}
+                    <span className="portal-status-dot" aria-hidden="true" />
+                    {progress.k8sLab?.activated ? 'ACTIVATED' : 'LOCKED ($20)'}
                   </span>
                 </div>
               </div>
@@ -333,7 +344,7 @@ export default function StudentPortal() {
                     data-testid={tab.testId}
                     aria-pressed={isActive}
                     className={`portal-tab-btn ${isActive ? 'is-active' : ''}`}
-                    onClick={() => setActiveTab(tab.id)}
+                    onClick={() => handleSelectTab(tab.id)}
                   >
                     <Icon size={15} />
                     <span>{tab.label}</span>

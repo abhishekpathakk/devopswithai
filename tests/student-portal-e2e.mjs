@@ -911,17 +911,17 @@ async function run() {
       `Practiced state on ${firstQuestionTestId} must persist after reload`
     );
 
-    // 5. Payment remains unavailable until a provider is configured.
+    // 5. Payment is a manual UPI link; the lab stays locked in-app.
     const activateButton = '[data-testid="k8s-activate-btn"]';
     await page.waitForSelector(activateButton);
     assert.equal(
-      await page.evaluate(`document.querySelector(${JSON.stringify(activateButton)})?.disabled === true`),
+      await page.evaluate(`document.querySelector(${JSON.stringify(activateButton)})?.getAttribute('href')?.startsWith('upi://pay?') === true`),
       true,
-      'K8s activation must stay disabled'
+      'K8s activation must be a UPI payment link, not an in-app unlock'
     );
     assert.equal(await page.getAttribute('[data-testid="k8s-lab-section"]', 'data-k8s-state'), 'locked');
     const paymentNotice = await page.textContent('[data-testid="k8s-lab-section"]');
-    assert.ok(paymentNotice?.includes('Payment integration pending'));
+    assert.ok(paymentNotice?.includes('email your UTR'));
     await page.assertNoHorizontalOverflow('/student-portal k8s locked desktop');
     screenshots.push(await page.captureScreenshot('portal-k8s-payment-pending.png', { fullPage: true }));
 
@@ -939,7 +939,8 @@ async function run() {
       'K8s lab must stay locked after reload until payment is integrated'
     );
 
-    // 8. Sign Out, Invalid Login Rejection, and Returning Login Restoration
+    // 8. Sign Out (now inside the navbar avatar menu), Invalid Login Rejection, and Returning Login Restoration
+    await page.click('[data-testid="portal-avatar-btn"]');
     await page.click('[data-testid="portal-signout-btn"]');
     await page.waitForSelector('[data-testid="portal-auth-gate"]');
 

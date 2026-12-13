@@ -1,11 +1,12 @@
 import { StrictMode } from 'react';
-import { renderToString } from 'react-dom/server';
+import { prerender } from 'react-dom/static';
 import { StaticRouter } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import App from './App.jsx';
 
-export function render(url) {
-  return renderToString(
+// prerender (not renderToString) waits for lazy() routes such as StudentPortal.
+export async function render(url) {
+  const { prelude } = await prerender(
     <StrictMode>
       <MotionConfig reducedMotion="user">
         <StaticRouter location={url}>
@@ -14,4 +15,5 @@ export function render(url) {
       </MotionConfig>
     </StrictMode>
   );
+  return new Response(prelude).text();
 }

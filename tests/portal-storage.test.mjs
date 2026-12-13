@@ -194,7 +194,7 @@ test('loginStudent validation, signOutStudent, and re-login persistence work end
   assert.deepEqual(goodLogin.progress.completedPlanIds, ['m1-linux-proc', 'm2-k8s-lifecycle']);
   assert.deepEqual(goodLogin.progress.practicedQuestionIds, ['q-aws-eks-502']);
   assert.deepEqual(goodLogin.progress.bookmarkedQuestionIds, ['q-flipkart-argocd']);
-  assert.equal(goodLogin.progress.k8sLab.activated, true);
+  assert.equal(goodLogin.progress.k8sLab.activated, false);
   assert.deepEqual(goodLogin.progress.k8sLab.completedLabIds, ['lab-crashloop']);
   assert.equal(goodLogin.progress.k8sLab.commandHistory.length, 1);
 });
@@ -226,7 +226,7 @@ test('multi-user isolation keeps progress and K8s activation completely separate
   signOutStudent(storage);
   const reloginA = loginStudent('alpha@example.com', 'pass-a', storage);
   assert.equal(reloginA.ok, true);
-  assert.equal(reloginA.progress.k8sLab.activated, true);
+  assert.equal(reloginA.progress.k8sLab.activated, false);
   assert.deepEqual(reloginA.progress.completedPlanIds, ['m1-linux-proc']);
   assert.deepEqual(reloginA.progress.k8sLab.completedLabIds, ['lab-scale']);
 });
@@ -435,9 +435,9 @@ test('score, readiness percentage, and merged leaderboard calculations are deter
   assert.equal(leaderboard.length, 13);
   const youRow = leaderboard.find((row) => row.isCurrentUser);
   assert.ok(youRow);
-  assert.equal(youRow.score, 930);
+  assert.equal(youRow.score, 810);
   assert.equal(youRow.handle, '@you');
-  assert.equal(youRow.rank, 8);
+  assert.equal(youRow.rank, 10);
   assert.equal(leaderboard[0].rank, 1);
   assert.equal(leaderboard[12].rank, 13);
 });

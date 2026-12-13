@@ -49,8 +49,8 @@ function replaceOrThrow(html, pattern, replacement, label, routePath) {
   return html.replace(pattern, () => replacement);
 }
 
-function buildPageHtml(template, routePath, seo) {
-  const appHtml = render(routePath);
+async function buildPageHtml(template, routePath, seo) {
+  const appHtml = await render(routePath);
   const canonicalUrl =
     seo.path === '/404'
       ? `${SITE_URL}/404`
@@ -296,7 +296,7 @@ function inlineMainStylesheet(templateHtml) {
   );
 }
 
-function main() {
+async function main() {
   if (!fs.existsSync(TEMPLATE_PATH)) {
     throw new Error(`[prerender] Missing client build template at ${TEMPLATE_PATH}`);
   }
@@ -316,7 +316,7 @@ function main() {
   ];
 
   for (const target of targets) {
-    const html = buildPageHtml(template, target.routePath, target.seo);
+    const html = await buildPageHtml(template, target.routePath, target.seo);
     validateRenderedHtml(html, target.routePath, seenTitles);
     const outPath = getOutputPath(target.routePath);
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
@@ -335,4 +335,7 @@ function main() {
   );
 }
 
-main();
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

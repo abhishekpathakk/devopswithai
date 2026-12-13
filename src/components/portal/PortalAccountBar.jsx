@@ -42,6 +42,9 @@ export default function PortalAccountBar({
   });
 
   const containerRef = useRef(null);
+  const messagesBtnRef = useRef(null);
+  const notificationsBtnRef = useRef(null);
+  const accountBtnRef = useRef(null);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !currentUser?.id) return;
@@ -63,14 +66,21 @@ export default function PortalAccountBar({
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
+        const triggerMap = {
+          messages: messagesBtnRef.current,
+          notifications: notificationsBtnRef.current,
+          account: accountBtnRef.current,
+        };
+        const activeTrigger = triggerMap[openMenu];
         setOpenMenu(null);
+        activeTrigger?.focus();
       }
     };
 
-    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('pointerdown', handlePointerDown);
     document.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [openMenu]);
@@ -175,6 +185,7 @@ export default function PortalAccountBar({
       {/* Message Center */}
       <div className="portal-popover-anchor">
         <button
+          ref={messagesBtnRef}
           type="button"
           className={`portal-icon-trigger ${openMenu === 'messages' ? 'is-open' : ''}`}
           aria-label="Message Center"
@@ -246,6 +257,7 @@ export default function PortalAccountBar({
       {/* Notifications */}
       <div className="portal-popover-anchor">
         <button
+          ref={notificationsBtnRef}
           type="button"
           className={`portal-icon-trigger ${openMenu === 'notifications' ? 'is-open' : ''}`}
           aria-label="Notifications"
@@ -318,6 +330,7 @@ export default function PortalAccountBar({
       {/* Initials Avatar & Account Menu (with Logout inside) */}
       <div className="portal-popover-anchor">
         <button
+          ref={accountBtnRef}
           type="button"
           className={`portal-avatar-trigger ${openMenu === 'account' ? 'is-open' : ''}`}
           aria-label={`Account menu for ${currentUser?.name || 'Student'}`}

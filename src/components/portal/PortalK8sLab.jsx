@@ -1,14 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
-  CheckCircle2,
   Copy,
   ExternalLink,
   Lock,
   Play,
   QrCode,
   Server,
-  ShieldAlert,
   Terminal,
   Unlock,
 } from 'lucide-react';
@@ -99,22 +97,10 @@ export default function PortalK8sLab({
     >
       <div className="portal-section-head">
         <div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-            <span className="portal-mono-tag">04 // KUBERNETES SANDBOX SERVER</span>
-            {isActivated ? (
-              <span className="portal-mono-tag portal-mono-tag--emerald">
-                <Unlock size={12} />
-                CLUSTER ONLINE · SANDBOX ACTIVATED
-              </span>
-            ) : (
-              <span className="portal-mono-tag portal-mono-tag--amber">
-                <Lock size={12} />
-                LOCKED · $20 ACTIVATION REQUIRED
-              </span>
-            )}
-            <span className="portal-mono-tag portal-mono-tag--neutral">
-              SIMULATED SHOWCASE · NO REAL PAYMENT PROCESSED
-            </span>
+          <div className="portal-eyebrow">
+            <span>04 // KUBERNETES SANDBOX SERVER</span>
+            <span className="portal-eyebrow-sep" aria-hidden="true">·</span>
+            <span className="portal-eyebrow-muted">SIMULATED SHOWCASE</span>
           </div>
           <h2 id="k8s-lab-heading">Dedicated Kubernetes Lab Server</h2>
           <p className="portal-section-sub">
@@ -122,58 +108,66 @@ export default function PortalK8sLab({
           </p>
         </div>
 
-        {isActivated && (
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-            <span className="portal-mono-tag">
-              Labs Solved: {completedLabSet.size} / {K8S_LAB_SCENARIOS.length}
-            </span>
-            {k8sLab.receiptId && (
+        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
+          {isActivated ? (
+            <>
               <span className="portal-mono-tag portal-mono-tag--emerald">
-                Receipt: {k8sLab.receiptId}
+                <Unlock size={12} />
+                CLUSTER ONLINE · SANDBOX ACTIVATED
               </span>
-            )}
-          </div>
-        )}
+              <span
+                style={{
+                  fontFamily: 'var(--sp-font-mono)',
+                  fontSize: '0.74rem',
+                  color: 'var(--sp-muted)',
+                }}
+              >
+                Labs Solved: {completedLabSet.size} / {K8S_LAB_SCENARIOS.length}
+                {k8sLab.receiptId ? ` · Receipt: ${k8sLab.receiptId}` : ''}
+              </span>
+            </>
+          ) : (
+            <span className="portal-mono-tag portal-mono-tag--amber">
+              <Lock size={12} />
+              LOCKED · $20 ACTIVATION REQUIRED
+            </span>
+          )}
+        </div>
       </div>
 
       {!isActivated ? (
         <div className="portal-k8s-locked-blueprint">
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <span className="portal-mono-tag" style={{ width: 'fit-content' }}>
-              CLUSTER SPECIFICATION · DWAI-SANDBOX-01
-            </span>
+            <div className="portal-eyebrow">
+              <span>CLUSTER SPECIFICATION</span>
+              <span className="portal-eyebrow-sep" aria-hidden="true">·</span>
+              <span className="portal-eyebrow-muted">DWAI-SANDBOX-01</span>
+            </div>
             <h3 style={{ fontSize: '1.35rem' }}>
               Test Kubernetes Workflows in an Isolated 3-Node Sandbox
             </h3>
             <p style={{ color: 'var(--sp-text)' }}>
               Pay $20 to activate your dedicated Kubernetes lab server so you can test Kubernetes, run{' '}
-              <code style={{ fontFamily: 'var(--sp-font-mono)', color: '#38bdf8' }}>kubectl</code>{' '}
+              <code style={{ fontFamily: 'var(--sp-font-mono)', color: 'var(--sp-sky)' }}>kubectl</code>{' '}
               diagnostics, and complete cluster labs.
             </p>
 
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-                gap: '0.75rem',
-                marginTop: '0.25rem',
-              }}
-            >
+            <div className="portal-k8s-spec-grid">
               <div className="portal-k8s-node-cell">
                 <div className="portal-label" style={{ marginBottom: '0.2rem' }}>CONTROL PLANE</div>
-                <div style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.84rem', color: 'var(--sp-white)' }}>
+                <div style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.82rem', color: 'var(--sp-white)' }}>
                   1× control-plane-01 (v1.31.2)
                 </div>
               </div>
               <div className="portal-k8s-node-cell">
                 <div className="portal-label" style={{ marginBottom: '0.2rem' }}>WORKER NODES</div>
-                <div style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.84rem', color: 'var(--sp-white)' }}>
+                <div style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.82rem', color: 'var(--sp-white)' }}>
                   2× worker-spot (01 &amp; 02)
                 </div>
               </div>
               <div className="portal-k8s-node-cell">
                 <div className="portal-label" style={{ marginBottom: '0.2rem' }}>INCIDENT MISSIONS</div>
-                <div style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.84rem', color: 'var(--sp-white)' }}>
+                <div style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.82rem', color: 'var(--sp-white)' }}>
                   CrashLoop, Scale, OOMKilled
                 </div>
               </div>
@@ -315,7 +309,8 @@ export default function PortalK8sLab({
                   <strong style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.82rem', color: 'var(--sp-white)' }}>
                     {node.name}
                   </strong>
-                  <span className="portal-mono-tag portal-mono-tag--emerald" style={{ padding: '0.12rem 0.42rem' }}>
+                  <span className="portal-status-inline portal-status-inline--emerald" style={{ fontSize: '0.7rem' }}>
+                    <span className="portal-status-dot" aria-hidden="true" />
                     {node.status}
                   </span>
                 </div>
@@ -323,7 +318,7 @@ export default function PortalK8sLab({
                   style={{
                     fontFamily: 'var(--sp-font-mono)',
                     fontSize: '0.73rem',
-                    color: '#94a3b8',
+                    color: 'var(--sp-muted)',
                     marginTop: '0.4rem',
                     display: 'flex',
                     justifyContent: 'space-between',
@@ -354,17 +349,19 @@ export default function PortalK8sLab({
                       className={`portal-k8s-mission-card ${solved ? 'is-solved' : ''}`}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.35rem' }}>
-                        <span className="portal-mono-tag" style={{ padding: '0.15rem 0.45rem' }}>
-                          {lab.code} · {lab.namespace}
+                        <span className="portal-meta-inline">
+                          <span className="portal-meta-primary">{lab.code}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>{lab.namespace}</span>
                         </span>
                         {solved ? (
-                          <span className="portal-mono-tag portal-mono-tag--emerald" style={{ padding: '0.15rem 0.45rem' }}>
-                            <CheckCircle2 size={11} />
+                          <span className="portal-status-inline portal-status-inline--emerald" style={{ fontSize: '0.7rem' }}>
+                            <span className="portal-status-dot" aria-hidden="true" />
                             SOLVED
                           </span>
                         ) : (
-                          <span className="portal-mono-tag portal-mono-tag--rose" style={{ padding: '0.15rem 0.45rem' }}>
-                            <ShieldAlert size={11} />
+                          <span className="portal-status-inline portal-status-inline--rose" style={{ fontSize: '0.7rem' }}>
+                            <span className="portal-status-dot" aria-hidden="true" />
                             INCIDENT ACTIVE
                           </span>
                         )}
@@ -373,7 +370,7 @@ export default function PortalK8sLab({
                       <div style={{ fontFamily: 'var(--sp-font-display)', fontWeight: 600, color: 'var(--sp-white)', fontSize: '0.96rem' }}>
                         {lab.title}
                       </div>
-                      <p style={{ fontSize: '0.84rem', color: '#94a3b8', marginTop: '0.2rem' }}>
+                      <p style={{ fontSize: '0.84rem', color: 'var(--sp-muted)', marginTop: '0.2rem' }}>
                         {lab.symptom}
                       </p>
 
@@ -417,21 +414,22 @@ export default function PortalK8sLab({
                           <td style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.78rem', color: 'var(--sp-white)' }}>
                             {pod.name}
                           </td>
-                          <td style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.76rem', color: '#94a3b8' }}>
+                          <td style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.76rem', color: 'var(--sp-muted)' }}>
                             {pod.namespace}
                           </td>
                           <td style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.78rem' }}>{pod.ready}</td>
                           <td>
                             <span
-                              className={`portal-mono-tag ${
-                                healthy ? 'portal-mono-tag--emerald' : 'portal-mono-tag--rose'
+                              className={`portal-status-inline ${
+                                healthy ? 'portal-status-inline--emerald' : 'portal-status-inline--rose'
                               }`}
-                              style={{ padding: '0.14rem 0.42rem' }}
+                              style={{ fontSize: '0.74rem' }}
                             >
+                              <span className="portal-status-dot" aria-hidden="true" />
                               {pod.status}
                             </span>
                           </td>
-                          <td style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.76rem', color: '#94a3b8' }}>
+                          <td style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.76rem', color: 'var(--sp-muted)' }}>
                             {pod.cpu} / {pod.memory}
                           </td>
                         </tr>

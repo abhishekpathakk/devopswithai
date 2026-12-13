@@ -1,0 +1,191 @@
+{
+  "appId": "ddyd5lw40rjro",
+  "customRules": [
+    {
+      "source": "/about/",
+      "target": "/about",
+      "status": "301"
+    },
+    {
+      "source": "/modernization-lab/",
+      "target": "/modernization-lab",
+      "status": "301"
+    },
+    {
+      "source": "/industrial-training/",
+      "target": "/industrial-training",
+      "status": "301"
+    },
+    {
+      "source": "/student-portal/",
+      "target": "/student-portal",
+      "status": "301"
+    },
+    {
+      "source": "/careers/",
+      "target": "/careers",
+      "status": "301"
+    },
+    {
+      "source": "/case-studies/",
+      "target": "/case-studies",
+      "status": "301"
+    },
+    {
+      "source": "/privacy-policy/",
+      "target": "/privacy-policy",
+      "status": "301"
+    },
+    {
+      "source": "/terms-of-service/",
+      "target": "/terms-of-service",
+      "status": "301"
+    },
+    {
+      "source": "/services/app-development/",
+      "target": "/services/app-development",
+      "status": "301"
+    },
+    {
+      "source": "/services/modernization/",
+      "target": "/services/modernization",
+      "status": "301"
+    },
+    {
+      "source": "/services/rapid-mvp/",
+      "target": "/services/rapid-mvp",
+      "status": "301"
+    },
+    {
+      "source": "/services/devops-cloud/",
+      "target": "/services/devops-cloud",
+      "status": "301"
+    },
+    {
+      "source": "/services/ai/",
+      "target": "/services/ai",
+      "status": "301"
+    },
+    {
+      "source": "/services/mlops/",
+      "target": "/services/mlops",
+      "status": "301"
+    },
+    {
+      "source": "/services/dataops/",
+      "target": "/services/dataops",
+      "status": "301"
+    },
+    {
+      "source": "/services/db-migration/",
+      "target": "/services/db-migration",
+      "status": "301"
+    },
+    {
+      "source": "/services/cloud-migration/",
+      "target": "/services/cloud-migration",
+      "status": "301"
+    },
+    {
+      "source": "/",
+      "target": "/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/about",
+      "target": "/about/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/modernization-lab",
+      "target": "/modernization-lab/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/industrial-training",
+      "target": "/industrial-training/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/student-portal",
+      "target": "/student-portal/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/careers",
+      "target": "/careers/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/case-studies",
+      "target": "/case-studies/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/privacy-policy",
+      "target": "/privacy-policy/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/terms-of-service",
+      "target": "/terms-of-service/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/services/app-development",
+      "target": "/services/app-development/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/services/modernization",
+      "target": "/services/modernization/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/services/rapid-mvp",
+      "target": "/services/rapid-mvp/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/services/devops-cloud",
+      "target": "/services/devops-cloud/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/services/ai",
+      "target": "/services/ai/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/services/mlops",
+      "target": "/services/mlops/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/services/dataops",
+      "target": "/services/dataops/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/services/db-migration",
+      "target": "/services/db-migration/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/services/cloud-migration",
+      "target": "/services/cloud-migration/index.html",
+      "status": "200"
+    },
+    {
+      "source": "</^[^.]+$|\\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json|xml|html|webp|avif)$)([^.]+$)/>",
+      "target": "/__amplify_404__.txt",
+      "status": "200"
+    },
+    {
+      "source": "/<*>",
+      "target": "/404.html",
+      "status": "404-200"
+    }
+  ],
+  "customHeaders": "customHeaders:\n  - pattern: '**/*'\n    headers:\n      - key: 'Strict-Transport-Security'\n        value: 'max-age=31536000; includeSubDomains'\n      - key: 'X-Content-Type-Options'\n        value: 'nosniff'\n      - key: 'X-Frame-Options'\n        value: 'SAMEORIGIN'\n      - key: 'Referrer-Policy'\n        value: 'strict-origin-when-cross-origin'\n      - key: 'Permissions-Policy'\n        value: 'camera=(), microphone=(), geolocation=()'\n      - key: 'Cache-Control'\n        value: 'public, max-age=0, must-revalidate'\n  - pattern: 'assets/**/*'\n    headers:\n      - key: 'Cache-Control'\n        value: 'public, max-age=31536000, immutable'\n  - pattern: 'sitemap.xml'\n    headers:\n      - key: 'Cache-Control'\n        value: 'public, max-age=3600'\n  - pattern: 'robots.txt'\n    headers:\n      - key: 'Cache-Control'\n        value: 'public, max-age=3600'\n"
+}

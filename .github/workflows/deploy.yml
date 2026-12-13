@@ -1,11 +1,9 @@
 name: Build and Deploy to GKE
 
+# Reference only: production runs on AWS Amplify (npm run deploy).
+# Kept for a future GKE setup; run it by hand from the Actions tab.
 on:
-  push:
-    branches:
-      - main
-    tags:
-      - 'v*'
+  workflow_dispatch:
 
 env:
   PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}

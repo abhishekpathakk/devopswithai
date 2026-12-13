@@ -84,9 +84,10 @@ export default function PortalQuestionsBank({
     >
       <div className="portal-section-head">
         <div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-            <span className="portal-mono-tag">02 // INTERVIEW QUESTION LEDGER</span>
-            <span className="portal-mono-tag portal-mono-tag--neutral">CURATED SAMPLE QUESTIONS</span>
+          <div className="portal-eyebrow">
+            <span>02 // INTERVIEW QUESTION LEDGER</span>
+            <span className="portal-eyebrow-sep" aria-hidden="true">·</span>
+            <span className="portal-eyebrow-muted">CURATED SAMPLE QUESTIONS</span>
           </div>
           <h2 id="questions-bank-heading">Company DevOps, SRE &amp; MLOps Questions</h2>
           <p className="portal-section-sub">
@@ -94,13 +95,17 @@ export default function PortalQuestionsBank({
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
-          <span className="portal-mono-tag portal-mono-tag--emerald">
-            Practiced: {practicedSet.size} / {INTERVIEW_QUESTIONS.length}
-          </span>
-          <span className="portal-mono-tag">
-            Bookmarked: {bookmarkedSet.size}
-          </span>
+        <div className="portal-counter-strip">
+          <div className="portal-counter-cell">
+            <span className="portal-counter-key">PRACTICED</span>
+            <span className="portal-counter-val portal-counter-val--emerald">
+              {practicedSet.size} / {INTERVIEW_QUESTIONS.length}
+            </span>
+          </div>
+          <div className="portal-counter-cell">
+            <span className="portal-counter-key">BOOKMARKED</span>
+            <span className="portal-counter-val">{bookmarkedSet.size}</span>
+          </div>
         </div>
       </div>
 
@@ -209,18 +214,16 @@ export default function PortalQuestionsBank({
                     onClick={() => handleSelectRow(question.id)}
                   >
                     <div className="portal-question-row-top">
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
-                        <span className="portal-mono-tag" style={{ padding: '0.16rem 0.45rem' }}>
-                          {question.company}
-                        </span>
-                        <span className="portal-mono-tag portal-mono-tag--neutral" style={{ padding: '0.16rem 0.45rem' }}>
-                          {question.topic}
-                        </span>
+                      <div className="portal-meta-inline">
+                        <span className="portal-meta-primary">{question.company}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{question.topic}</span>
                       </div>
 
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
                         {practiced && (
-                          <span className="portal-mono-tag portal-mono-tag--emerald" style={{ padding: '0.14rem 0.42rem' }}>
+                          <span className="portal-status-inline portal-status-inline--emerald" style={{ fontSize: '0.68rem' }}>
+                            <span className="portal-status-dot" aria-hidden="true" />
                             PRACTICED
                           </span>
                         )}
@@ -239,7 +242,7 @@ export default function PortalQuestionsBank({
                         gap: '0.5rem',
                         fontFamily: 'var(--sp-font-mono)',
                         fontSize: '0.72rem',
-                        color: '#94a3b8',
+                        color: 'var(--sp-muted)',
                       }}
                     >
                       <span>{question.role}</span>
@@ -255,31 +258,34 @@ export default function PortalQuestionsBank({
         {/* Right Pane: Sticky Question Inspector */}
         {activeQuestion ? (
           <aside className="portal-question-inspector" aria-label="Selected question inspector">
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center', justifyContent: 'space-between' }}>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-                <span className="portal-mono-tag">{activeQuestion.company}</span>
-                <span className="portal-mono-tag portal-mono-tag--neutral">{activeQuestion.topic}</span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div className="portal-meta-inline">
+                <span className="portal-meta-primary">{activeQuestion.company}</span>
+                <span aria-hidden="true">·</span>
+                <span>{activeQuestion.topic}</span>
+                <span aria-hidden="true">·</span>
                 <span
-                  className={`portal-mono-tag ${
-                    activeQuestion.difficulty === 'Production-Hard'
-                      ? 'portal-mono-tag--amber'
-                      : 'portal-mono-tag--neutral'
-                  }`}
+                  style={{
+                    color:
+                      activeQuestion.difficulty === 'Production-Hard'
+                        ? '#fbbf24'
+                        : 'var(--sp-text)',
+                  }}
                 >
                   {activeQuestion.difficulty}
                 </span>
               </div>
-              <span style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.72rem', color: '#94a3b8' }}>
+              <span style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.72rem', color: 'var(--sp-muted)' }}>
                 Asked {activeQuestion.askedDate}
               </span>
             </div>
 
             <h3>{activeQuestion.title}</h3>
-            <p style={{ fontSize: '0.84rem', color: '#38bdf8', fontFamily: 'var(--sp-font-mono)', marginBottom: '0.85rem' }}>
+            <p style={{ fontSize: '0.82rem', color: 'var(--sp-sky)', fontFamily: 'var(--sp-font-mono)', marginBottom: '0.85rem' }}>
               Role: {activeQuestion.role}
             </p>
 
-            <p style={{ color: '#e2e8f0', fontSize: '0.96rem', lineHeight: 1.65 }}>
+            <p style={{ color: 'var(--sp-text)', fontSize: '0.96rem', lineHeight: 1.65 }}>
               {activeQuestion.prompt}
             </p>
 
@@ -368,9 +374,11 @@ export default function PortalQuestionsBank({
           </aside>
         ) : (
           <aside className="portal-question-inspector" aria-label="No matching question">
-            <span className="portal-mono-tag portal-mono-tag--neutral">INSPECTOR EMPTY</span>
+            <div className="portal-eyebrow">
+              <span className="portal-eyebrow-muted">INSPECTOR EMPTY</span>
+            </div>
             <h3>No interview question matches your current filters.</h3>
-            <p style={{ color: '#94a3b8', marginBottom: '1.15rem' }}>
+            <p style={{ color: 'var(--sp-muted)', marginBottom: '1.15rem' }}>
               Clear your search query or reset topic, difficulty, and status filters to inspect the full 15-question ledger.
             </p>
             <button

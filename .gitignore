@@ -23,4 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 *.json
+!aws/amplify-config.json
 CONTEXT_SUMMARY.md
+
+# Local Amplify deploy bundles
+work/

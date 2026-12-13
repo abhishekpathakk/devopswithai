@@ -32,9 +32,10 @@ export default function PortalCrackPlan({
     >
       <div className="portal-section-head">
         <div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-            <span className="portal-mono-tag">03 // INTERVIEW EXECUTION ROADMAP</span>
-            <span className="portal-mono-tag portal-mono-tag--neutral">4 PHASES · 16 MILESTONES</span>
+          <div className="portal-eyebrow">
+            <span>03 // INTERVIEW EXECUTION ROADMAP</span>
+            <span className="portal-eyebrow-sep" aria-hidden="true">·</span>
+            <span className="portal-eyebrow-muted">4 PHASES · 16 MILESTONES</span>
           </div>
           <h2 id="crack-plan-heading">6-Week DevOps &amp; AI Interview Crack Plan</h2>
           <p className="portal-section-sub">
@@ -50,8 +51,8 @@ export default function PortalCrackPlan({
           <div
             style={{
               fontFamily: 'var(--sp-font-mono)',
-              fontSize: '0.76rem',
-              color: '#94a3b8',
+              fontSize: '0.74rem',
+              color: 'var(--sp-muted)',
               marginTop: '0.25rem',
             }}
           >
@@ -117,19 +118,20 @@ export default function PortalCrackPlan({
               <div key={phase.id} className="portal-phase-group">
                 <div className="portal-phase-group-head">
                   <div>
-                    <span className="portal-mono-tag" style={{ marginBottom: '0.4rem' }}>
+                    <div className="portal-eyebrow">
                       PHASE {phase.phaseNumber} · {phase.timeframe}
-                    </span>
+                    </div>
                     <h3>{phase.title}</h3>
-                    <p style={{ fontSize: '0.86rem', color: '#94a3b8', marginTop: '0.25rem' }}>
+                    <p style={{ fontSize: '0.86rem', color: 'var(--sp-muted)', marginTop: '0.25rem' }}>
                       {phase.summary}
                     </p>
                   </div>
                   <span
-                    className={`portal-mono-tag ${
-                      stats.completed === stats.total ? 'portal-mono-tag--emerald' : ''
+                    className={`portal-status-inline ${
+                      stats.completed === stats.total ? 'portal-status-inline--emerald' : 'portal-status-inline--cyan'
                     }`}
                   >
+                    <span className="portal-status-dot" aria-hidden="true" />
                     {stats.completed} / {stats.total} Done
                   </span>
                 </div>
@@ -156,18 +158,17 @@ export default function PortalCrackPlan({
                           <div className={`portal-milestone-title ${isCompleted ? 'is-done' : ''}`}>
                             {milestone.title}
                           </div>
-                          <p style={{ fontSize: '0.86rem', color: '#94a3b8', marginTop: '0.25rem' }}>
+                          <p style={{ fontSize: '0.86rem', color: 'var(--sp-muted)', marginTop: '0.25rem' }}>
                             {milestone.deliverable}
                           </p>
 
                           <div className="portal-milestone-meta">
-                            <span className="portal-mono-tag portal-mono-tag--neutral" style={{ padding: '0.16rem 0.45rem' }}>
-                              <Clock size={11} />
-                              {milestone.estimatedHours}h est.
-                            </span>
-                            <span className="portal-mono-tag portal-mono-tag--neutral" style={{ padding: '0.16rem 0.45rem' }}>
-                              <Layers size={11} />
-                              {milestone.linkedTopic}
+                            <span className="portal-meta-inline">
+                              <Clock size={12} aria-hidden="true" />
+                              <span>{milestone.estimatedHours}h est.</span>
+                              <span aria-hidden="true">·</span>
+                              <Layers size={12} aria-hidden="true" />
+                              <span>{milestone.linkedTopic}</span>
                             </span>
 
                             {milestone.linkedQuestionIds.map((qId) => {

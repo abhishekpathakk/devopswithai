@@ -69,9 +69,10 @@ export default function PortalLeaderboard({ currentUser, progress }) {
     >
       <div className="portal-section-head">
         <div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-            <span className="portal-mono-tag">01 // COHORT LEDGER</span>
-            <span className="portal-mono-tag portal-mono-tag--neutral">SAMPLE COHORT DATASET</span>
+          <div className="portal-eyebrow">
+            <span>01 // COHORT LEDGER</span>
+            <span className="portal-eyebrow-sep" aria-hidden="true">·</span>
+            <span className="portal-eyebrow-muted">SAMPLE COHORT DATASET</span>
           </div>
           <h2 id="leaderboard-heading">Cohort Readiness Leaderboard</h2>
           <p className="portal-section-sub">
@@ -80,36 +81,11 @@ export default function PortalLeaderboard({ currentUser, progress }) {
         </div>
 
         {youEntry && (
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.65rem',
-              padding: '0.65rem 0.95rem',
-              borderRadius: '8px',
-              background: 'var(--color-accent-glow)',
-              border: '1px solid var(--color-border-strong)',
-            }}
-          >
+          <div className="portal-rank-widget">
             <Trophy size={18} color="var(--sp-cyan)" />
             <div>
-              <div
-                style={{
-                  fontFamily: 'var(--sp-font-mono)',
-                  fontSize: '0.72rem',
-                  color: '#38bdf8',
-                }}
-              >
-                YOUR LIVE RANK
-              </div>
-              <div
-                style={{
-                  fontFamily: 'var(--sp-font-display)',
-                  fontWeight: 700,
-                  color: 'var(--sp-white)',
-                  fontSize: '1.05rem',
-                }}
-              >
+              <div className="portal-rank-widget-label">YOUR LIVE RANK</div>
+              <div className="portal-rank-widget-val">
                 #{youEntry.rank} · {youEntry.score} pts ({youEntry.readinessTier})
               </div>
             </div>
@@ -138,7 +114,7 @@ export default function PortalLeaderboard({ currentUser, progress }) {
           ))}
         </div>
 
-        <div style={{ position: 'relative', minWidth: '220px', flex: '0 1 280px' }}>
+        <div style={{ position: 'relative', minWidth: 0, flex: '1 1 220px', maxWidth: '280px' }}>
           <Search
             size={15}
             color="#94a3b8"
@@ -181,70 +157,88 @@ export default function PortalLeaderboard({ currentUser, progress }) {
           <tbody>
             {visibleRows.length === 0 ? (
               <tr>
-                <td colSpan={8} style={{ textAlign: 'center', color: '#94a3b8', padding: '2rem' }}>
+                <td colSpan={8} style={{ textAlign: 'center', color: 'var(--sp-muted)', padding: '2rem' }}>
                   No cohort entries match your current filter.
                 </td>
               </tr>
             ) : (
-              visibleRows.map((row) => (
-                <tr
-                  key={row.id}
-                  className={row.isCurrentUser ? 'portal-ledger-row--you' : ''}
-                  data-testid={row.isCurrentUser ? 'leaderboard-row-you' : undefined}
-                >
-                  <td>
-                    <span
-                      className={`portal-rank-num ${row.rank <= 3 || row.isCurrentUser ? 'portal-rank-num--top' : ''}`}
-                    >
-                      #{String(row.rank).padStart(2, '0')}
-                    </span>
-                  </td>
-                  <td>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                      <strong style={{ color: 'var(--sp-white)' }}>{row.name}</strong>
-                      {row.isCurrentUser && (
-                        <span className="portal-mono-tag" style={{ padding: '0.15rem 0.45rem' }}>
-                          YOU
-                        </span>
-                      )}
-                    </div>
-                    <div
+              visibleRows.map((row) => {
+                const tierClass =
+                  row.readinessTier === 'Principal-Ready' || row.readinessTier === 'Offer-Ready'
+                    ? 'portal-status-inline--emerald'
+                    : row.readinessTier === 'Interview-Ready'
+                      ? 'portal-status-inline--cyan'
+                      : '';
+
+                return (
+                  <tr
+                    key={row.id}
+                    className={row.isCurrentUser ? 'portal-ledger-row--you' : ''}
+                    data-testid={row.isCurrentUser ? 'leaderboard-row-you' : undefined}
+                  >
+                    <td>
+                      <span
+                        className={`portal-rank-num ${row.rank <= 3 || row.isCurrentUser ? 'portal-rank-num--top' : ''}`}
+                      >
+                        #{String(row.rank).padStart(2, '0')}
+                      </span>
+                    </td>
+                    <td>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                        <strong style={{ color: 'var(--sp-white)' }}>{row.name}</strong>
+                        {row.isCurrentUser && (
+                          <span className="portal-you-marker">YOU</span>
+                        )}
+                      </div>
+                      <div
+                        style={{
+                          fontFamily: 'var(--sp-font-mono)',
+                          fontSize: '0.73rem',
+                          color: 'var(--sp-muted)',
+                          marginTop: '0.15rem',
+                        }}
+                      >
+                        {row.handle} · {row.cohort}
+                      </div>
+                    </td>
+                    <td
                       style={{
                         fontFamily: 'var(--sp-font-mono)',
-                        fontSize: '0.74rem',
-                        color: '#94a3b8',
-                        marginTop: '0.15rem',
+                        fontSize: '0.77rem',
+                        color: 'var(--sp-muted)',
+                        whiteSpace: 'nowrap',
                       }}
                     >
-                      {row.handle} · {row.cohort}
-                    </div>
-                  </td>
-                  <td>
-                    <span className="portal-mono-tag portal-mono-tag--neutral">{row.track}</span>
-                  </td>
-                  <td>
-                    <strong style={{ fontFamily: 'var(--sp-font-mono)', color: row.isCurrentUser ? 'var(--sp-cyan)' : 'var(--sp-white)' }}>
-                      {row.score}
-                    </strong>
-                  </td>
-                  <td style={{ fontFamily: 'var(--sp-font-mono)' }}>{row.labsCompleted} / 3</td>
-                  <td style={{ fontFamily: 'var(--sp-font-mono)' }}>{row.questionsPracticed} / 15</td>
-                  <td style={{ fontFamily: 'var(--sp-font-mono)' }}>{row.streakDays}d</td>
-                  <td>
-                    <span
-                      className={`portal-mono-tag ${
-                        row.readinessTier === 'Principal-Ready' || row.readinessTier === 'Offer-Ready'
-                          ? 'portal-mono-tag--emerald'
-                          : row.readinessTier === 'Interview-Ready'
-                            ? ''
-                            : 'portal-mono-tag--neutral'
-                      }`}
-                    >
-                      {row.readinessTier}
-                    </span>
-                  </td>
-                </tr>
-              ))
+                      {row.track}
+                    </td>
+                    <td>
+                      <strong
+                        style={{
+                          fontFamily: 'var(--sp-font-mono)',
+                          color: row.isCurrentUser ? 'var(--sp-cyan)' : 'var(--sp-white)',
+                        }}
+                      >
+                        {row.score}
+                      </strong>
+                    </td>
+                    <td style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.82rem' }}>
+                      {row.labsCompleted} / 3
+                    </td>
+                    <td style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.82rem' }}>
+                      {row.questionsPracticed} / 15
+                    </td>
+                    <td style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.82rem' }}>
+                      {row.streakDays}d
+                    </td>
+                    <td>
+                      <span className={`portal-status-inline ${tierClass}`}>
+                        <span className="portal-status-dot" aria-hidden="true" />
+                        {row.readinessTier}
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })
             )}
           </tbody>
         </table>
