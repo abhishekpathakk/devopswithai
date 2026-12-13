@@ -1601,6 +1601,205 @@ p {
   margin-bottom: 1.5rem;
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Portrait hero: one real person, plain words, no decoration */
+.hero-portrait {
+  padding: clamp(112px, 14vh, 148px) 0 clamp(64px, 9vh, 104px);
+  background: var(--color-bg-primary);
+  border-bottom: 1px solid rgba(236, 233, 226, 0.08);
+}
+
+.hero-portrait-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.hero-portrait-copy {
+  min-width: 0;
+}
+
+.hero-portrait-title {
+  font-family: var(--font-display);
+  font-weight: 420;
+  font-size: clamp(2.3rem, 4.4vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  max-width: 17ch;
+  margin: 0 0 1.6rem;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.hero-portrait-lead {
+  font-size: clamp(1.05rem, 1.25vw, 1.18rem);
+  line-height: 1.7;
+  color: rgba(236, 233, 226, 0.74);
+  max-width: 58ch;
+  margin: 0 0 2.2rem;
+}
+
+.hero-portrait-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  margin-bottom: clamp(2.75rem, 5vh, 3.75rem);
+}
+
+.hero-text-link {
+  color: var(--color-text-primary);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(236, 233, 226, 0.35);
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.hero-text-link:hover,
+.hero-text-link:focus-visible {
+  text-decoration-color: var(--color-text-primary);
+}
+
+.hero-portrait-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(236, 233, 226, 0.12);
+}
+
+.hero-portrait-facts dt {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.hero-portrait-facts dd {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(236, 233, 226, 0.6);
+}
+
+.hero-portrait-figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.hero-portrait-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: 3px;
+  filter: contrast(1.04);
+}
+
+.hero-portrait-figure figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: rgba(236, 233, 226, 0.6);
+}
+
+.hero-portrait-figure figcaption > span:first-child {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--color-text-primary);
+}
+
+.hero-portrait-figure figcaption a {
+  margin-top: 0.35rem;
+  width: fit-content;
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-decoration-color: rgba(236, 233, 226, 0.35);
+  text-underline-offset: 0.25em;
+}
+
+@media (max-width: 1024px) {
+  .hero-portrait-grid {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .hero-portrait-figure {
+    order: -1;
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .hero-portrait-figure img {
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+  }
+
+  .hero-portrait-figure figcaption {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-portrait {
+    padding: 104px 0 56px;
+  }
+
+  .hero-portrait-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+
+  .hero-portrait-actions {
+    gap: 1.25rem;
+  }
+}
+
+.plain-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+  margin: 0 0 5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(236, 233, 226, 0.12);
+}
+
+.plain-facts dt {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--color-text-primary);
+  margin-bottom: 0.6rem;
+}
+
+.plain-facts dd {
+  margin: 0;
+  line-height: 1.65;
+  color: rgba(236, 233, 226, 0.66);
+  max-width: 38ch;
+}
+
+@media (max-width: 768px) {
+  .plain-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+}
+
 /* Hero Architecture Console */
 .hero-console {
   width: 100%;

@@ -156,7 +156,6 @@ const Careers = () => {
   return (
     <div style={{ paddingTop: '110px', paddingBottom: '6rem' }}>
       <section className="container" style={{ marginBottom: '3.5rem' }}>
-        <span className="mono-label">CAREERS // ROLLING APPLICATIONS</span>
         <h1 className="text-display" style={{ maxWidth: '820px', marginBottom: '1.25rem' }}>
           Build Production Systems With Us
         </h1>

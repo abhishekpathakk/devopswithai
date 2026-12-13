@@ -377,7 +377,7 @@ class PageDriver {
     });
     await this.cdp.send('Page.navigate', { url });
     await loadPromise;
-    await this.waitForSelector('#root > *');
+    await this.waitForSelector('#root > .app');
     await this.waitForFontsAndPaint();
   }
 
@@ -394,7 +394,7 @@ class PageDriver {
     });
     await this.cdp.send('Page.reload', { ignoreCache: false });
     await loadPromise;
-    await this.waitForSelector('#root > *');
+    await this.waitForSelector('#root > .app');
     await this.waitForFontsAndPaint();
   }
 

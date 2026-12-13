@@ -5,7 +5,6 @@ const NotFound = () => {
   return (
     <div style={{ paddingTop: '120px', paddingBottom: '6rem' }}>
       <section className="container" style={{ maxWidth: '760px', textAlign: 'center' }}>
-        <span className="mono-label">404 // ROUTE NOT FOUND</span>
         <h1 className="text-display" style={{ marginBottom: '1.25rem' }}>
           Page Not Found
         </h1>

@@ -65,7 +65,6 @@ const CaseStudies = () => {
   return (
     <div style={{ paddingTop: '110px', paddingBottom: '6rem' }}>
       <section className="container" style={{ marginBottom: '3.5rem' }}>
-        <span className="mono-label">CASE STUDIES // ARCHITECTURE &amp; DELIVERY</span>
         <h1 className="text-display" style={{ maxWidth: '820px', marginBottom: '1.25rem' }}>
           How Systems Move From Fragile to Production-Grade
         </h1>

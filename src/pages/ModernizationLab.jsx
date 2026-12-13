@@ -13,7 +13,6 @@ import {
   Info
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import NeuralBackground from '../components/NeuralBackground';
 
 const BLUEPRINTS = [
   {
@@ -161,7 +160,6 @@ const ModernizationLab = () => {
           borderBottom: '1px solid rgba(56, 189, 248, 0.15)'
         }}
       >
-        <NeuralBackground />
         <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <m.div
             initial={false}

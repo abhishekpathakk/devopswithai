@@ -3,7 +3,6 @@ import { m } from 'framer-motion';
 import { ArrowLeft, ArrowUpRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { servicesData } from '../data/servicesData';
-import NeuralBackground from '../components/NeuralBackground';
 import NotFound from './NotFound';
 
 const ServicePage = () => {
@@ -37,10 +36,9 @@ const ServicePage = () => {
     <div style={{ paddingTop: '80px' }}>
       {/* Service Hero */}
       <section className="section" style={{ position: 'relative', overflow: 'hidden', padding: '6rem 0', backgroundColor: 'var(--color-bg-secondary)' }}>
-        <NeuralBackground />
         <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <m.div initial={false} animate="visible" variants={staggerContainer} style={{ maxWidth: '820px' }}>
-            <nav aria-label="Breadcrumb" style={{ marginBottom: '1.25rem', fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--color-text-secondary)' }}>
+            <nav aria-label="Breadcrumb" style={{ marginBottom: '1.25rem', fontSize: '0.88rem', color: 'var(--color-text-secondary)' }}>
               <ol style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem', listStyle: 'none', padding: 0, margin: 0 }}>
                 <li>
                   <Link to="/" style={{ color: 'var(--color-text-secondary)', textDecoration: 'underline' }}>Home</Link>
@@ -67,7 +65,6 @@ const ServicePage = () => {
       <section className="section">
         <div className="container">
           <div style={{ marginBottom: '2rem' }}>
-            <span className="mono-label">ENGINEERING CAPABILITIES</span>
             <h2 className="text-title" style={{ marginBottom: 0 }}>Core Architecture &amp; Delivery Scope</h2>
           </div>
           <m.div initial={false} whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="services-grid">
@@ -131,7 +128,6 @@ const ServicePage = () => {
         <div className="container">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
             <div>
-              <span className="mono-label">EXPLORE FURTHER</span>
               <h2 style={{ fontSize: '1.5rem', marginBottom: 0 }}>Related Engineering Services</h2>
             </div>
             <Link to="/case-studies" style={{ color: 'var(--color-accent)', fontFamily: 'var(--font-mono)', fontSize: '0.85rem', textDecoration: 'underline' }}>

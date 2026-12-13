@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { m } from 'framer-motion';
-import { Terminal, Users, Code, Briefcase, GraduationCap, ArrowRight } from 'lucide-react';
+import { Code, GraduationCap, ArrowRight } from 'lucide-react';
 
 const showStudentPortal = import.meta.env.VITE_HIDE_STUDENT_PORTAL !== 'true';
 
@@ -66,50 +66,38 @@ const IndustrialTraining = () => {
       <section id="training" className="section" style={{ position: 'relative', overflow: 'hidden', backgroundColor: 'var(--color-bg-primary)' }}>
         <div className="container">
           <div className="section-header" style={{ textAlign: 'center', marginBottom: '4rem' }}>
-            <div className="badge" style={{ marginBottom: '1rem' }}>Industrial Training</div>
-            <h1 className="text-display" style={{ marginBottom: '1rem' }}>Get Industrial Training Done From Us</h1>
+            <h1 className="text-display" style={{ marginBottom: '1rem' }}>Industrial training with engineers who ship real systems</h1>
             <p style={{ fontSize: 'min(1.25rem, 4.5vw)', color: 'var(--color-text-secondary)', maxWidth: '800px', margin: '0 auto' }}>
-              Transition from an academic environment to an elite engineering workflow. Learn directly from industry veterans through live coding sessions.
+              Live, hands-on sessions where you build and deploy the kind of systems companies like TCS and Accenture run, then get help with your resume, mock interviews and referrals.
             </p>
           </div>
 
-          {/* Highlights Grid */}
-          <h2 className="sr-only">Program Highlights</h2>
-          <div className="training-highlights" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginBottom: '5rem' }}>
-            <m.div whileHover={{ y: -5 }} className="feature-card glass-panel" style={{ padding: '2rem', borderRadius: '16px' }}>
-              <div className="feature-icon" style={{ backgroundColor: 'rgba(100, 150, 255, 0.1)', padding: '1rem', borderRadius: '50%', width: 'fit-content', marginBottom: '1.5rem', color: 'var(--color-accent)' }}>
-                <Terminal size={28} />
-              </div>
-              <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>Live Class, Live Code</h3>
-              <p style={{ color: 'var(--color-text-secondary)' }}>No recorded PPTs. Get your hands dirty in live sessions with elite engineers coding real architectures alongside you.</p>
-            </m.div>
-
-            <m.div whileHover={{ y: -5 }} className="feature-card glass-panel" style={{ padding: '2rem', borderRadius: '16px' }}>
-              <div className="feature-icon" style={{ backgroundColor: 'rgba(100, 150, 255, 0.1)', padding: '1rem', borderRadius: '50%', width: 'fit-content', marginBottom: '1.5rem', color: 'var(--color-accent)' }}>
-                <Briefcase size={28} />
-              </div>
-              <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>100% Placement Assistance</h3>
-              <p style={{ color: 'var(--color-text-secondary)' }}>Exclusive referrals to top-tier companies, mock interviews, and resume building to secure 10LPA to 50LPA+ packages.</p>
-            </m.div>
-
-            <m.div whileHover={{ y: -5 }} className="feature-card glass-panel" style={{ padding: '2rem', borderRadius: '16px' }}>
-              <div className="feature-icon" style={{ backgroundColor: 'rgba(100, 150, 255, 0.1)', padding: '1rem', borderRadius: '50%', width: 'fit-content', marginBottom: '1.5rem', color: 'var(--color-accent)' }}>
-                <Users size={28} />
-              </div>
-              <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>Mentorship by Leaders</h3>
-              <p style={{ color: 'var(--color-text-secondary)' }}>Get evaluated by practicing DevOps, Cloud, and Software Engineers from leading enterprise IT teams. Build a network that accelerates your career.</p>
-            </m.div>
-          </div>
+          {/* Highlights */}
+          <h2 className="text-title" style={{ marginBottom: '1.25rem' }}>Program highlights</h2>
+          <dl className="plain-facts training-highlights">
+            <div>
+              <dt>Live classes, live code</dt>
+              <dd>No recorded slides. You write and deploy code in every session, with an engineer working alongside you.</dd>
+            </div>
+            <div>
+              <dt>Help getting placed</dt>
+              <dd>Resume reviews, mock interviews and referrals to companies that hire DevOps and cloud freshers.</dd>
+            </div>
+            <div>
+              <dt>Feedback from working engineers</dt>
+              <dd>Practising DevOps, cloud and software engineers review your work and tell you exactly what to fix.</dd>
+            </div>
+          </dl>
 
           {/* Advanced Projects */}
           <div style={{ marginBottom: '6rem' }}>
-            <h2 className="text-title" style={{ textAlign: 'center', marginBottom: '3rem' }}>Build Extremely Advanced Projects</h2>
+            <h2 className="text-title" style={{ textAlign: 'center', marginBottom: '3rem' }}>Projects you’ll build</h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '2rem' }}>
               {projects.map((proj, idx) => (
                 <div key={idx} className="project-card" style={{ border: '1px solid var(--color-border)', borderRadius: '12px', padding: '2rem', transition: 'all 0.3s', backgroundColor: 'var(--color-bg-secondary)' }}>
                   <Code size={32} color="var(--color-accent)" style={{ marginBottom: '1rem' }} />
                   <h3 style={{ fontSize: '1.3rem', marginBottom: '0.5rem' }}>{proj.title}</h3>
-                  <div style={{ color: 'var(--color-accent)', fontSize: '0.9rem', fontWeight: 'bold', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{proj.tech}</div>
+                  <div style={{ color: 'var(--color-accent)', fontSize: '0.9rem', fontWeight: 'bold', marginBottom: '1rem' }}>{proj.tech}</div>
                   <p style={{ color: 'var(--color-text-secondary)', lineHeight: '1.6' }}>{proj.desc}</p>
                 </div>
               ))}
@@ -119,8 +107,8 @@ const IndustrialTraining = () => {
           {/* Student Testimonials & Packages */}
           <div className="student-wall" style={{ padding: '4rem 2rem', backgroundColor: 'rgba(100, 150, 255, 0.05)', borderRadius: '24px', border: '1px solid var(--color-border)' }}>
             <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-              <h2 className="text-title" style={{ marginBottom: '1rem' }}>Wall of Fame</h2>
-              <p style={{ color: 'var(--color-text-secondary)', fontSize: 'min(1.1rem, 4vw)' }}>Our students from top universities are securing massive packages across the globe.</p>
+              <h2 className="text-title" style={{ marginBottom: '1rem' }}>Where our students work now</h2>
+              <p style={{ color: 'var(--color-text-secondary)', fontSize: 'min(1.1rem, 4vw)' }}>Recent students and the roles they joined after the program.</p>
             </div>
             
             <div className="student-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem' }}>

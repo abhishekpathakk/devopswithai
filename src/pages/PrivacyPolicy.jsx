@@ -8,7 +8,6 @@ const PrivacyPolicy = () => {
   return (
     <div style={{ paddingTop: '110px', paddingBottom: '6rem' }}>
       <article className="container" style={{ maxWidth: '820px' }}>
-        <span className="mono-label">LEGAL // PRIVACY POLICY</span>
         <h1 className="text-display" style={{ marginBottom: '1.5rem' }}>
           Privacy Policy
         </h1>

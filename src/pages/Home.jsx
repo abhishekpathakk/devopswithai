@@ -16,8 +16,6 @@ import {
   Activity
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import NeuralBackground from '../components/NeuralBackground';
-import HeroArchitectureConsole from '../components/HeroArchitectureConsole';
 import PipelineAnimation from '../components/PipelineAnimation';
 import LogoTicker from '../components/LogoTicker';
 
@@ -251,56 +249,59 @@ const Home = () => {
 
   return (
     <>
-      {/* 1. Asymmetric Engineering Hero */}
-      <section className="hero-asymmetric blueprint-grid">
-        <NeuralBackground />
-        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <div className="hero-split-grid">
-            <m.div
-              initial={false}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.45 }}
-            >
-              <div className="mono-eyebrow">
-                <span className="pulse-dot" />
-                ABHISHEK PATHAK · DEVOPS WITH AI
-              </div>
-              <h1 className="hero-display-title">
-                Build Faster.<br />
-                Modernize Smarter.<br />
-                <span className="text-accent-gradient">Engineer Better.</span>
-              </h1>
-              <p className="hero-lead">
-                I combine AI-driven engineering practices with proven software architecture, DevOps automation, cloud engineering, and quality assurance—so you ship faster, lower engineering costs, and maintain production-grade reliability.
-              </p>
+      {/* 1. Hero: who I am, what I do, one real face */}
+      <section className="hero-portrait">
+        <div className="container hero-portrait-grid">
+          <div className="hero-portrait-copy">
+            <h1 className="hero-portrait-title">
+              I help software teams ship to production often, and sleep through the night afterwards.
+            </h1>
+            <p className="hero-portrait-lead">
+              I&apos;m Abhishek Pathak, a DevOps and cloud engineer with 8+ years of modernizing
+              platforms for retail, logistics and automotive companies. I build the pipelines,
+              infrastructure and release checks that let your team move fast without breaking
+              what customers depend on.
+            </p>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', marginBottom: '2rem' }}>
-                {['Faster Time to Market', 'Lower Engineering Costs', 'Production-Grade Quality'].map((outcome) => (
-                  <span key={outcome} className="outcome-pill">
-                    <CheckCircle2 size={14} color="#ece9e2" />
-                    {outcome}
-                  </span>
-                ))}
-              </div>
+            <div className="hero-portrait-actions">
+              <a href="#contact" className="btn btn-primary">Book a call</a>
+              <Link to="/modernization-lab" className="hero-text-link">See how I work</Link>
+            </div>
 
-              <div className="hero-buttons">
-                <Link to="/modernization-lab" className="btn btn-primary">
-                  Explore Modernization Lab <ArrowRight size={18} style={{ marginLeft: '8px' }} />
-                </Link>
-                <a href="#contact" className="btn btn-outline">
-                  Book a Consultation
-                </a>
+            <dl className="hero-portrait-facts">
+              <div>
+                <dt>Infrastructure</dt>
+                <dd>AWS CDK, Terraform, multi-cloud on AWS, Azure and GCP</dd>
               </div>
-            </m.div>
-
-            <m.div
-              initial={false}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.45 }}
-            >
-              <HeroArchitectureConsole />
-            </m.div>
+              <div>
+                <dt>Delivery</dt>
+                <dd>Kubernetes on EKS and GKE, GitHub Actions, canary releases</dd>
+              </div>
+              <div>
+                <dt>AI in production</dt>
+                <dd>MLOps pipelines and AI-assisted engineering with human review</dd>
+              </div>
+            </dl>
           </div>
+
+          <figure className="hero-portrait-figure">
+            <img
+              src="/assets/abhishek-636.webp"
+              srcSet="/assets/abhishek-360.webp 360w, /assets/abhishek-636.webp 800w"
+              sizes="(max-width: 1024px) 80vw, 420px"
+              width="800"
+              height="800"
+              alt="Abhishek Pathak"
+              fetchPriority="high"
+            />
+            <figcaption>
+              <span>Abhishek Pathak</span>
+              <span className="hero-portrait-role">Lead DevOps &amp; software modernization engineer</span>
+              <a href="https://www.linkedin.com/in/abhishekpathakk9/" target="_blank" rel="noopener noreferrer">
+                LinkedIn profile
+              </a>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -309,7 +310,6 @@ const Home = () => {
         <div className="container">
           <div className="challenges-asymmetric">
             <div>
-              <span className="mono-label">01 // WHAT I ACTUALLY SOLVE</span>
               <h2 className="text-title" style={{ marginBottom: '1.25rem' }}>
                 Most teams don&apos;t struggle to write code anymore. They struggle to ship software that survives production.
               </h2>
@@ -355,7 +355,6 @@ const Home = () => {
             variants={fadeInUp}
             style={{ marginBottom: '1.5rem' }}
           >
-            <span className="mono-label">02 // ENGINEERING APPROACH</span>
             <h2>From Specification to Production</h2>
             <p style={{ maxWidth: '720px', margin: '0 auto' }}>
               AI accelerates engineering execution across requirements, architecture, implementation, and testing—while human engineering judgment and accountability stay firmly in control.
@@ -372,7 +371,6 @@ const Home = () => {
         <div className="container">
           <div className="sticky-split-layout">
             <div className="sticky-left">
-              <span className="mono-label">03 // CORE SERVICE OFFERINGS</span>
               <h2 className="text-title" style={{ marginBottom: '1rem' }}>How I Build &amp; Modernize Systems</h2>
               <p style={{ fontSize: '1.05rem', marginBottom: '1.75rem' }}>
                 Technology-agnostic, production-first engineering tailored to startups and enterprises—from initial specs and MVPs to cloud-native modernization.
@@ -382,7 +380,6 @@ const Home = () => {
                 See Blueprints in Action
               </Link>
               <div style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid var(--color-border)' }}>
-                <span className="mono-label" style={{ marginBottom: '0.75rem', display: 'block' }}>SPECIALIZED ARCHITECTURE</span>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                   {SPECIALIZED_SERVICES.map((item) => (
                     <Link
@@ -435,7 +432,6 @@ const Home = () => {
             viewport={{ once: true, margin: '-80px' }}
             variants={fadeInUp}
           >
-            <span className="mono-label">04 // SDLC TRANSFORMATION</span>
             <h2>Traditional vs. AI-Driven Engineering</h2>
             <p style={{ maxWidth: '680px', margin: '0 auto' }}>
               How structured AI-driven engineering reshapes the software lifecycle—without sacrificing human accountability.
@@ -484,7 +480,6 @@ const Home = () => {
         <div className="container">
           <div className="section-header-inline" style={{ marginBottom: '2.5rem' }}>
             <div>
-              <span className="mono-label">05 // QUALITY WITHOUT COMPROMISE</span>
               <h2>Speed Should Never Come at the Cost of Quality.</h2>
             </div>
             <p style={{ maxWidth: '500px', marginBottom: 0, fontSize: '0.98rem' }}>
@@ -552,7 +547,6 @@ const Home = () => {
         <div className="container">
           <div className="section-header-inline" style={{ marginBottom: '2.5rem' }}>
             <div>
-              <span className="mono-label">06 // REPRESENTATIVE USE CASES</span>
               <h2>Where AI-Driven Engineering Delivers Value</h2>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
@@ -586,7 +580,6 @@ const Home = () => {
         <div className="container">
           <div className="section-header-inline" style={{ marginBottom: '2.5rem' }}>
             <div>
-              <span className="mono-label">07 // TECHNOLOGY CAPABILITIES</span>
               <h2>Technology-Agnostic Stack Mastery</h2>
             </div>
             <p style={{ maxWidth: '480px', marginBottom: 0, fontSize: '0.98rem' }}>
@@ -628,7 +621,6 @@ const Home = () => {
             variants={fadeInUp}
             className="founder-banner"
           >
-            <span className="mono-label" style={{ display: 'block', marginBottom: '0.85rem' }}>08 // WHY WORK WITH ABHISHEK PATHAK</span>
             <h2 className="text-title" style={{ marginBottom: '1.25rem' }}>
               From Code Generation to Production Architecture
             </h2>
@@ -666,7 +658,6 @@ const Home = () => {
             viewport={{ once: true }}
             variants={fadeInUp}
           >
-            <span className="mono-label" style={{ display: 'block', marginBottom: '0.75rem' }}>09 // START A CONVERSATION</span>
             <h2>Ready to Build or Modernize Faster?</h2>
             <p style={{ maxWidth: '640px', margin: '0 auto 2rem' }}>
               Let&apos;s discuss your application roadmap, legacy bottlenecks, or MVP goals—and design a production-grade path forward.
