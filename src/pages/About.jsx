@@ -61,7 +61,7 @@ const About = () => {
               sizes="(max-width: 1024px) 112px, 420px"
               width="800"
               height="800"
-              alt="Abhishek Pathak"
+              alt="Portrait of Abhishek Pathak"
               fetchPriority="high"
             />
           </figure>

@@ -501,14 +501,14 @@ function assertValidRouteHtml(html, routeSpec, collectors) {
   }
 
   if (routePath === '/about') {
-    const abhishekImg = bodyHtml.match(/<img\b[^>]*src=["']\/assets\/abhishek\.png["'][^>]*>/i);
-    assert.ok(abhishekImg, '/about: expected /assets/abhishek.png image');
+    const abhishekImg = bodyHtml.match(/<img\b[^>]*src=["']\/assets\/abhishek(?:-\d+)?\.(?:png|webp)["'][^>]*>/i);
+    assert.ok(abhishekImg, '/about: expected founder portrait (/assets/abhishek*.png|webp)');
     const imgAttrs = parseAttributes(abhishekImg[0]);
-    assert.ok(imgAttrs.width, '/about: abhishek.png missing width attribute');
-    assert.ok(imgAttrs.height, '/about: abhishek.png missing height attribute');
+    assert.ok(imgAttrs.width, '/about: founder portrait missing width attribute');
+    assert.ok(imgAttrs.height, '/about: founder portrait missing height attribute');
     assert.ok(
       imgAttrs.alt && imgAttrs.alt.trim().length > 10,
-      '/about: abhishek.png needs descriptive alt text'
+      '/about: founder portrait needs descriptive alt text'
     );
   }
 

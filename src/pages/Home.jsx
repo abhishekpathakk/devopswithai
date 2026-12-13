@@ -250,59 +250,63 @@ const Home = () => {
 
   return (
     <>
-      {/* 1. Hero: who I am, what I do, one real face */}
-      <section className="hero-portrait">
-        <div className="container hero-portrait-grid">
-          <div className="hero-portrait-copy">
-            <h1 className="hero-portrait-title">
-              I help software teams ship to production often, and sleep through the night afterwards.
-            </h1>
-            <p className="hero-portrait-lead">
-              I&apos;m Abhishek Pathak, a {PROFILE.role} with {PROFILE.experience} of
-              modernizing platforms for {PROFILE.industries} companies. I build the pipelines,
-              infrastructure and release checks that let your team move fast without breaking
-              what customers depend on.
-            </p>
+      {/* 1. Hero: the visitor's problem first, then who will solve it */}
+      <section className="hero-portrait home-hero">
+        <div className="container">
+          <h1 className="hero-portrait-title home-hero-title">
+            I help software teams ship to production often, and sleep through the night afterwards.
+          </h1>
 
-            <div className="hero-portrait-actions">
-              <a href="#contact" className="btn btn-primary">Book a call</a>
-              <Link to="/modernization-lab" className="hero-text-link">See how I work</Link>
+          <div className="home-hero-row">
+            <div>
+              <p className="hero-portrait-lead">
+                I build the pipelines, infrastructure and release checks that let your team move
+                fast without breaking what customers depend on, drawing on {PROFILE.experience} of
+                modernizing platforms for {PROFILE.industries} companies.
+              </p>
+              <div className="hero-portrait-actions">
+                <a href="#contact" className="btn btn-primary">Book a call</a>
+                <Link to="/modernization-lab" className="hero-text-link">See how I work</Link>
+              </div>
             </div>
 
-            <dl className="hero-portrait-facts">
-              <div>
-                <dt>Infrastructure</dt>
-                <dd>AWS CDK, Terraform, multi-cloud on AWS, Azure and GCP</dd>
-              </div>
-              <div>
-                <dt>Delivery</dt>
-                <dd>Kubernetes on EKS and GKE, GitHub Actions, canary releases</dd>
-              </div>
-              <div>
-                <dt>AI in production</dt>
-                <dd>MLOps pipelines and AI-assisted engineering with human review</dd>
-              </div>
-            </dl>
+            <Link to="/about" className="home-byline">
+              <img
+                src="/assets/abhishek-360.webp"
+                width="360"
+                height="360"
+                alt=""
+                fetchPriority="high"
+              />
+              <span>
+                <span className="home-byline-name">{PROFILE.name}</span>
+                <span className="home-byline-role">{PROFILE.title}</span>
+                <span className="home-byline-more">About me</span>
+              </span>
+            </Link>
           </div>
 
-          <figure className="hero-portrait-figure">
-            <img
-              src="/assets/abhishek-636.webp"
-              srcSet="/assets/abhishek-360.webp 360w, /assets/abhishek-636.webp 800w"
-              sizes="(max-width: 1024px) 112px, 420px"
-              width="800"
-              height="800"
-              alt="Abhishek Pathak"
-              fetchPriority="high"
-            />
-            <figcaption>
-              <span>Abhishek Pathak</span>
-              <span className="hero-portrait-role">{PROFILE.title}</span>
-              <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">
-                LinkedIn profile
-              </a>
-            </figcaption>
-          </figure>
+          <div className="home-help">
+            <h2 className="home-help-title">What I can help with</h2>
+            <ul className="home-help-list">
+              <li>
+                <Link to="/services/devops-cloud">DevOps and cloud engineering</Link>
+                <p>CI/CD, infrastructure as code and Kubernetes set up so releases are routine.</p>
+              </li>
+              <li>
+                <Link to="/services/modernization">Legacy modernization</Link>
+                <p>Break an ageing monolith into services you can change without fear.</p>
+              </li>
+              <li>
+                <Link to="/services/cloud-migration">Cloud and workload migration</Link>
+                <p>Move workloads across AWS, Azure and GCP without a risky big-bang cutover.</p>
+              </li>
+              <li>
+                <Link to="/services/mlops">MLOps and AI in production</Link>
+                <p>Get models trained, deployed and monitored like any other service.</p>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
