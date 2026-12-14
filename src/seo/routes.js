@@ -183,9 +183,9 @@ const STATIC_ROUTES = [
   },
   {
     path: '/industrial-training',
-    title: 'Full-Stack DevOps & AI Industrial Training | Live Projects — DevOpsWithAI',
+    title: 'DevOps, Cloud, Data & AI Training Programs | Live Online, ₹6,999 — DevOpsWithAI',
     description:
-      'Hands-on DevOps, Cloud, Kubernetes, DataOps, and GenAI industrial training in India with live coding sessions, enterprise projects, and mentorship by Abhishek Pathak.',
+      'Seven live online programs in cloud DevOps, full stack, cloud certifications, data analytics, data science, generative AI and digital marketing. Flat fee of ₹6,999, new batches twice a month, placement help by Abhishek Pathak.',
     keywords:
       'DevOps and AI Industrial Training India, AWS GCP Kubernetes Live Project Training, MLOps DataOps Training, Placement Assistance, Abhishek Pathak, DevOpsWithAI',
     ogType: 'website',
@@ -215,6 +215,18 @@ const STATIC_ROUTES = [
     ogType: 'website',
     changefreq: 'weekly',
     priority: '0.8',
+    robots: 'index, follow',
+  },
+  {
+    path: '/services',
+    title: 'Services | DevOps, Cloud, Modernization, Data & AI — Abhishek Pathak',
+    description:
+      'Consulting and delivery by Abhishek Pathak: DevOps and cloud engineering, cloud and database migration, legacy app and website modernization, application and MVP development, AI integration, MLOps and DataOps.',
+    keywords:
+      'DevOps Consulting, Cloud Migration, Legacy Modernization, MVP Development, AI Integration, MLOps, DataOps, Abhishek Pathak, DevOpsWithAI',
+    ogType: 'website',
+    changefreq: 'monthly',
+    priority: '0.9',
     robots: 'index, follow',
   },
   {
@@ -449,6 +461,38 @@ export function getStructuredData(pathname = '/') {
         buildBreadcrumbs([
           { name: 'Home', path: '/' },
           { name: 'Modernization Lab', path: '/modernization-lab' },
+        ]),
+      ],
+    };
+  }
+
+  if (normalized === '/services') {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'CollectionPage',
+          '@id': `${SITE_URL}/services#page`,
+          name: 'Services',
+          description: matchedRoute.description,
+          url: `${SITE_URL}/services`,
+          mainEntity: { '@id': `${SITE_URL}/services#list` },
+        },
+        {
+          '@type': 'ItemList',
+          '@id': `${SITE_URL}/services#list`,
+          name: 'Services',
+          numberOfItems: Object.keys(servicesData).length,
+          itemListElement: Object.entries(servicesData).map(([id, service], index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: service.title,
+            url: `${SITE_URL}/services/${id}`,
+          })),
+        },
+        buildBreadcrumbs([
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
         ]),
       ],
     };

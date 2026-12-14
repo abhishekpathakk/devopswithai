@@ -3,6 +3,7 @@ import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom'
 import { BrainCircuit, Search, Menu, X } from 'lucide-react';
 import Home from './pages/Home';
 import ServicePage from './pages/ServicePage';
+import Services from './pages/Services';
 import IndustrialTrainingPage from './pages/IndustrialTrainingPage';
 import About from './pages/About';
 import ModernizationLab from './pages/ModernizationLab';
@@ -116,19 +117,21 @@ function App() {
           <div className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
             {isHome ? (
               <>
+                <Link to="/services" className="nav-link" onClick={() => setIsMenuOpen(false)}>Services</Link>
                 <Link to="/modernization-lab" className="nav-link" onClick={() => setIsMenuOpen(false)}>Modernization Lab</Link>
                 <Link to="/about" className="nav-link" onClick={() => setIsMenuOpen(false)}>About</Link>
                 <Link to="/careers" className="nav-link" onClick={() => setIsMenuOpen(false)}>Careers</Link>
-                <Link to="/industrial-training" className="nav-link" style={{ color: 'var(--color-accent)' }} onClick={() => setIsMenuOpen(false)}>Industrial Training</Link>
+                <Link to="/industrial-training" className="nav-link" style={{ color: 'var(--color-accent)' }} onClick={() => setIsMenuOpen(false)}>Training</Link>
                 {showStudentPortal && <Link to="/student-portal" className="nav-link" onClick={() => setIsMenuOpen(false)}>Student Portal</Link>}
               </>
             ) : (
               <>
                 <Link to="/" className="nav-link" onClick={() => setIsMenuOpen(false)}>Home</Link>
+                <Link to="/services" className="nav-link" onClick={() => setIsMenuOpen(false)}>Services</Link>
                 <Link to="/modernization-lab" className="nav-link" onClick={() => setIsMenuOpen(false)}>Modernization Lab</Link>
                 <Link to="/about" className="nav-link" onClick={() => setIsMenuOpen(false)}>About</Link>
                 <Link to="/careers" className="nav-link" onClick={() => setIsMenuOpen(false)}>Careers</Link>
-                <Link to="/industrial-training" className="nav-link" style={{ color: 'var(--color-accent)' }} onClick={() => setIsMenuOpen(false)}>Industrial Training</Link>
+                <Link to="/industrial-training" className="nav-link" style={{ color: 'var(--color-accent)' }} onClick={() => setIsMenuOpen(false)}>Training</Link>
                 {showStudentPortal && <Link to="/student-portal" className="nav-link" onClick={() => setIsMenuOpen(false)}>Student Portal</Link>}
               </>
             )}
@@ -184,6 +187,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/modernization-lab" element={<ModernizationLab />} />
+          <Route path="/services" element={<Services />} />
           <Route path="/services/:serviceId" element={<ServicePage />} />
           <Route path="/industrial-training" element={<IndustrialTrainingPage />} />
           {showStudentPortal && <Route path="/student-portal" element={<Suspense fallback={null}><StudentPortal /></Suspense>} />}
@@ -208,6 +212,7 @@ function App() {
             <div>
               <div className="footer-title">Capabilities</div>
               <div className="footer-links">
+                <Link to="/services" className="footer-link">All services</Link>
                 <Link to="/services/app-development" className="footer-link">App development</Link>
                 <Link to="/services/modernization" className="footer-link">Legacy Modernization</Link>
                 <Link to="/services/rapid-mvp" className="footer-link">Rapid MVP</Link>

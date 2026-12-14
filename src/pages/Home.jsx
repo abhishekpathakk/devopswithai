@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PROFILE } from '../data/profile';
 import { CASE_STUDIES } from '../data/caseStudies';
+import { PROGRAMS, PROGRAM_FEE, BATCH_SCHEDULE } from '../data/programs';
 
 const TOPICS = ['Consulting / Architecture', 'Legacy Modernization', 'Careers / Role Application', 'Industrial Training'];
 
@@ -85,8 +86,8 @@ const Home = () => {
                 <p>CI/CD, infrastructure as code and Kubernetes set up so releases are routine.</p>
               </li>
               <li>
-                <Link to="/services/modernization">Legacy modernization</Link>
-                <p>Break an ageing monolith into services you can change without fear.</p>
+                <Link to="/services/modernization">Legacy apps and websites</Link>
+                <p>Modernize an ageing application or an old, slow website into something you can change without fear.</p>
               </li>
               <li>
                 <Link to="/services/cloud-migration">Cloud and workload migration</Link>
@@ -113,9 +114,26 @@ const Home = () => {
               code nobody understands and a release process held together by one person&apos;s memory.
             </p>
             <p>
-              I use AI to move faster, but the engineering stays the same: a clear plan before code,
-              infrastructure defined in code, automated tests and security checks in every pipeline,
-              and releases that can be rolled back. A person reviews every change.
+              I set up delivery so that machines do the repetitive checking and people make the
+              decisions:
+            </p>
+            <ol className="home-flow">
+              <li>
+                <strong>Every pull request is checked by an AI agent.</strong> It runs the tests, reads
+                the change, flags bugs and security problems, and suggests fixes.
+              </li>
+              <li>
+                <strong>An engineer reviews it.</strong> The findings and suggested fixes are accepted
+                or rejected by a person. Nothing merges without that approval.
+              </li>
+              <li>
+                <strong>Then it ships on its own.</strong> The pipeline deploys in stages, watches
+                the health checks, and rolls back automatically if something looks wrong.
+              </li>
+            </ol>
+            <p>
+              Your team spends less time on manual checks and late-night releases, and keeps full
+              control over what reaches customers.
             </p>
             <p>
               <Link to="/modernization-lab" className="home-inline-link">See five worked examples in the Modernization Lab</Link>
@@ -151,12 +169,12 @@ const Home = () => {
           <h2 className="home-section-title">I also train engineers who are starting out.</h2>
           <div className="home-prose">
             <p>
-              The industrial training program is live and hands-on: students build and deploy the
-              kind of systems companies like TCS and Accenture run, and get help with resumes, mock
-              interviews and referrals. Enrolled students prepare in the student portal.
+              {PROGRAMS.length} live online programs in DevOps, cloud, data and AI, at one flat fee of{' '}
+              {PROGRAM_FEE}. Students build the kind of systems companies like TCS and Accenture run,
+              and get help with resumes, mock interviews and referrals. {BATCH_SCHEDULE}
             </p>
             <p className="home-link-row">
-              <Link to="/industrial-training" className="home-inline-link">About the training</Link>
+              <Link to="/industrial-training#programs-heading" className="home-inline-link">See the programs</Link>
               <Link to="/student-portal" className="home-inline-link">Student portal</Link>
             </p>
           </div>

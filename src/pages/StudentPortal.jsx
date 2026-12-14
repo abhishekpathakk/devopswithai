@@ -249,9 +249,9 @@ export default function StudentPortal() {
                 </article>
 
                 <article className="portal-preview-row">
-                                    <h3>Kubernetes practice lab</h3>
+                                    <h3>Kubernetes practice lab (beta)</h3>
                   <p>
-                    A simulated three-node cluster with {K8S_LAB_SCENARIOS.length} broken-cluster missions to debug with kubectl. Unlocked with a lab pass (₹2,000 by UPI).
+                    A simulated three-node cluster, running in your browser, with {K8S_LAB_SCENARIOS.length} broken-cluster missions to debug with kubectl. Unlocked with a lab pass (₹2,000 by UPI).
                   </p>
                 </article>
               </div>

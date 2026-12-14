@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { m } from 'framer-motion';
 import { Code, GraduationCap } from 'lucide-react';
+import { PROGRAMS, PROGRAM_FEE, BATCH_SCHEDULE, PLACEMENT_FACTS } from '../data/programs';
 
 const showStudentPortal = import.meta.env.VITE_HIDE_STUDENT_PORTAL !== 'true';
 
@@ -68,12 +69,82 @@ const IndustrialTraining = () => {
           <div className="section-header" style={{ textAlign: 'center', marginBottom: '4rem' }}>
             <h1 className="text-display" style={{ marginBottom: '1rem' }}>Industrial training with engineers who ship real systems</h1>
             <p style={{ fontSize: 'min(1.25rem, 4.5vw)', color: 'var(--color-text-secondary)', maxWidth: '800px', margin: '0 auto' }}>
-              Live, hands-on sessions where you build and deploy the kind of systems companies like TCS and Accenture run, then get help with your resume, mock interviews and referrals.
+              Live online programs in DevOps, cloud, data and AI, taught by engineers who run these
+              systems at work. One flat fee of {PROGRAM_FEE} for any program.
             </p>
           </div>
 
+          {/* Real numbers only */}
+          <dl className="training-facts">
+            <div><dt>{PROGRAM_FEE}</dt><dd>flat fee, any program</dd></div>
+            <div><dt>{PROGRAMS.length} programs</dt><dd>live online classes</dd></div>
+            <div><dt>2 batches</dt><dd>start every month</dd></div>
+            <div><dt>{PLACEMENT_FACTS.placedCount} students</dt><dd>placed recently, at an average of {PLACEMENT_FACTS.averagePackage}</dd></div>
+          </dl>
+
+          {/* Programs */}
+          <section className="training-programs" aria-labelledby="programs-heading">
+            <div className="training-programs-head">
+              <h2 id="programs-heading" className="text-title">Programs</h2>
+              <p>
+                {BATCH_SCHEDULE} Pick a program and send the form at the bottom of this page. I&apos;ll get back to you with
+                the exact dates, timings and full syllabus for the next batch.
+              </p>
+            </div>
+            <ul className="program-list">
+              {PROGRAMS.map((program) => (
+                <li key={program.id} id={program.id} className="program-card">
+                  <p className="program-track">{program.track}</p>
+                  <h3>{program.name}</h3>
+                  <p className="program-meta">
+                    {program.duration} · {program.level} · Live online · {PROGRAM_FEE}
+                  </p>
+                  <p className="program-summary">{program.summary}</p>
+                  <ul className="program-topics">
+                    {program.topics.map((topic) => (
+                      <li key={topic}>{topic}</li>
+                    ))}
+                  </ul>
+                  <a
+                    className="btn btn-outline program-contact-btn"
+                    href="#enroll"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      window.dispatchEvent(new CustomEvent('dwai-select-program', { detail: program.name }));
+                    }}
+                  >
+                    Contact for dates and syllabus
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* How it works */}
+          <section className="training-steps" aria-labelledby="steps-heading">
+            <h2 id="steps-heading" className="text-title">How it works</h2>
+            <ol>
+              <li>
+                <h3>Choose a program</h3>
+                <p>Fill in the form at the bottom of this page. I&apos;ll reply with the next batch date, timings and syllabus.</p>
+              </li>
+              <li>
+                <h3>Join a batch</h3>
+                <p>{BATCH_SCHEDULE} Pay the flat {PROGRAM_FEE} fee to confirm your seat.</p>
+              </li>
+              <li>
+                <h3>Learn by building</h3>
+                <p>Live classes, real projects, and practice in the student portal and the Kubernetes lab (beta).</p>
+              </li>
+              <li>
+                <h3>Get ready for jobs</h3>
+                <p>Resume reviews, mock interviews and referrals to companies that hire freshers.</p>
+              </li>
+            </ol>
+          </section>
+
           {/* Highlights */}
-          <h2 className="text-title" style={{ marginBottom: '1.25rem' }}>Program highlights</h2>
+          <h2 className="text-title" style={{ marginBottom: '1.25rem' }}>What every program includes</h2>
           <dl className="plain-facts training-highlights">
             <div>
               <dt>Live classes, live code</dt>
@@ -93,14 +164,25 @@ const IndustrialTraining = () => {
           <div style={{ marginBottom: '6rem' }}>
             <h2 className="text-title" style={{ textAlign: 'center', marginBottom: '3rem' }}>Projects you’ll build</h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '2rem' }}>
-              {projects.map((proj, idx) => (
-                <div key={idx} className="project-card" style={{ border: '1px solid var(--color-border)', borderRadius: '12px', padding: '2rem', transition: 'all 0.3s', backgroundColor: 'var(--color-bg-secondary)' }}>
-                  <Code size={32} color="var(--color-accent)" style={{ marginBottom: '1rem' }} />
-                  <h3 style={{ fontSize: '1.3rem', marginBottom: '0.5rem' }}>{proj.title}</h3>
-                  <div style={{ color: 'var(--color-accent)', fontSize: '0.9rem', fontWeight: 'bold', marginBottom: '1rem' }}>{proj.tech}</div>
-                  <p style={{ color: 'var(--color-text-secondary)', lineHeight: '1.6' }}>{proj.desc}</p>
-                </div>
-              ))}
+              {projects.map((proj, idx) => {
+                const isLocked = idx > 0;
+                const Title = isLocked ? 'p' : 'h3';
+                return (
+                  <div key={proj.title} className={`project-card${isLocked ? ' project-card-locked' : ''}`} style={{ border: '1px solid var(--color-border)', borderRadius: '12px', padding: '2rem', transition: 'all 0.3s', backgroundColor: 'var(--color-bg-secondary)' }}>
+                    <div className="project-card-body" aria-hidden={isLocked || undefined}>
+                      <Code size={32} color="var(--color-accent)" style={{ marginBottom: '1rem' }} />
+                      <Title style={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem', marginBottom: '0.5rem', color: 'var(--color-text-primary)' }}>{proj.title}</Title>
+                      <div style={{ color: 'var(--color-accent)', fontSize: '0.9rem', fontWeight: 'bold', marginBottom: '1rem' }}>{proj.tech}</div>
+                      <p style={{ color: 'var(--color-text-secondary)', lineHeight: '1.6' }}>{proj.desc}</p>
+                    </div>
+                    {isLocked && (
+                      <div className="project-card-veil">
+                        <span>Revealed when your batch starts</span>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
 

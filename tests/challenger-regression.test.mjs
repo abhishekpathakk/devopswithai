@@ -17,6 +17,7 @@ const SUB_ROUTES = [
   '/industrial-training',
   '/student-portal',
   '/careers',
+  '/services',
   '/case-studies',
   '/privacy-policy',
   '/terms-of-service',
@@ -40,7 +41,7 @@ const ALL_ROUTE_DIST_FILES = [
 ];
 
 describe('Challenger Regression Checks (SSR Visibility, Bundle Splitting & Amplify Config)', () => {
-  it('SSR HTML for all 18 routes must not hide visible HTML elements with inline opacity:0', () => {
+  it('SSR HTML for all 19 routes must not hide visible HTML elements with inline opacity:0', () => {
     const violations = [];
 
     for (const { route, file } of ALL_ROUTE_DIST_FILES) {
@@ -132,8 +133,6 @@ describe('Challenger Live HTTP Edge & Boundary Regression Checks', { skip: !LIVE
       '/nonexistent-page-xyz',
       '/nonexistent-page-xyz/',
       '/services/nonexistent-xyz',
-      '/services/',
-      '/services',
       '/about/extra',
       '/assets/nonexistent.js',
     ];

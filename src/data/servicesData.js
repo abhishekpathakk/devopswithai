@@ -1,6 +1,7 @@
 export const servicesData = {
   "app-development": {
     title: "Application development",
+    summary: "Web applications and platforms built from a clear spec, with tests and CI/CD from day one.",
     description:
       "I design and build full-stack web applications and business platforms using AI-assisted engineering paired with strict architectural oversight, automated testing, and production CI/CD.",
     features: [
@@ -30,8 +31,9 @@ export const servicesData = {
   },
   "modernization": {
     title: "Legacy application modernization",
+    summary: "Turn slow, hard-to-change legacy applications and websites into systems your team can work on safely.",
     description:
-      "I transform monolithic, slow, and hard-to-maintain legacy systems into modular, cloud-native applications—bringing the engineering rigor of enterprise platforms to every refactoring engagement.",
+      "I turn slow, hard-to-maintain legacy applications and websites into modular, cloud-native systems your team can change with confidence, one safe step at a time.",
     features: [
       {
         title: "Monolith refactoring and modularization",
@@ -48,6 +50,10 @@ export const servicesData = {
       {
         title: "Automated regression safety nets",
         desc: "Build characterization and integration tests around legacy behavior before refactoring so business logic stays intact."
+      },
+      {
+        title: "Legacy website modernization",
+        desc: "Move old PHP, WordPress or jQuery sites to a modern, fast front end with proper hosting, SEO and analytics, page by page and without losing search rankings."
       }
     ],
     deliverables: [
@@ -59,6 +65,7 @@ export const servicesData = {
   },
   "rapid-mvp": {
     title: "Rapid prototyping and MVP development",
+    summary: "Get from an idea to a working, tested product that real users can try, without throwaway code.",
     description:
       "I convert business ideas and product requirements into working, testable MVPs quickly—helping founders and teams validate real workflows without wasted engineering cycles.",
     features: [
@@ -88,6 +95,7 @@ export const servicesData = {
   },
   "devops-cloud": {
     title: "DevOps and cloud engineering",
+    summary: "CI/CD, infrastructure as code and Kubernetes, with AI-reviewed pull requests and human-approved releases.",
     description:
       "Writing application code is only half the job. I engineer the Infrastructure as Code, CI/CD pipelines, Kubernetes orchestration, security automation, and observability required to run reliably in production.",
     features: [
@@ -104,6 +112,10 @@ export const servicesData = {
         desc: "Architect and optimize workloads across AWS, Azure, and GCP (EKS, GKE, ECS, serverless) for resilience and cost efficiency."
       },
       {
+        title: "AI-reviewed pull requests, human-approved releases",
+        desc: "An AI agent tests and reviews every pull request and suggests fixes; an engineer approves; the pipeline then deploys in stages and rolls back on its own if health checks fail."
+      },
+      {
         title: "DevSecOps and observability",
         desc: "Embed vulnerability scanning, least-privilege IAM, structured logging, metrics, and alerting into every pipeline."
       }
@@ -111,12 +123,14 @@ export const servicesData = {
     deliverables: [
       "Modular IaC repository (AWS CDK / Terraform)",
       "Automated CI/CD & DevSecOps pipeline definitions",
+      "AI pull-request review with human approval before every release",
       "Container orchestration & autoscaling configuration",
       "Monitoring, alerting & rollback runbooks"
     ]
   },
   "ai": {
     title: "AI integration",
+    summary: "Add AI features to your product: retrieval, automation and guardrails, running reliably in production.",
     description:
       "I design and integrate practical AI capabilities—from RAG workflows to intelligent automation—directly into production applications with strict security, evaluation, and cost controls.",
     features: [
@@ -134,6 +148,7 @@ export const servicesData = {
   },
   "mlops": {
     title: "MLOps",
+    summary: "Train, deploy and monitor machine learning models like any other service.",
     description:
       "I architect automated MLOps pipelines for training, validation, deployment, and monitoring so machine learning systems run reliably in production.",
     features: [
@@ -151,6 +166,7 @@ export const servicesData = {
   },
   "dataops": {
     title: "DataOps with Databricks and Airflow",
+    summary: "Reliable data pipelines and lakehouses on Databricks and Airflow.",
     description:
       "I build resilient data pipelines and modern lakehouse architectures using Databricks and Apache Airflow so engineering and analytics teams have reliable data.",
     features: [
@@ -168,6 +184,7 @@ export const servicesData = {
   },
   "db-migration": {
     title: "Database migration and modernization",
+    summary: "Move and modernize databases with minimal downtime and verified data.",
     description:
       "I plan and execute database migrations to modern cloud-native engines with schema validation, CDC replication, and rollback safety.",
     features: [
@@ -185,6 +202,7 @@ export const servicesData = {
   },
   "cloud-migration": {
     title: "Cloud and workload migration",
+    summary: "Move workloads across AWS, Azure and GCP in safe stages, not a risky big-bang cutover.",
     description:
       "I migrate and refactor workloads across AWS, Azure, and GCP—replacing brittle manual setups with cloud-native containers, IaC, and least-privilege IAM.",
     features: [

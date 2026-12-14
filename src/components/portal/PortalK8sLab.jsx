@@ -100,11 +100,11 @@ export default function PortalK8sLab({
           <div className="portal-eyebrow">
             <span>Kubernetes practice lab</span>
             <span className="portal-eyebrow-sep" aria-hidden="true">·</span>
-            <span className="portal-eyebrow-muted">Simulated cluster</span>
+            <span className="portal-eyebrow-muted">Beta</span>
           </div>
-          <h2 id="k8s-lab-heading">Dedicated Kubernetes Lab Server</h2>
+          <h2 id="k8s-lab-heading">Kubernetes practice lab (beta)</h2>
           <p className="portal-section-sub">
-            Provision a simulated 3-node Kubernetes v1.31 sandbox to inspect cluster health, run kubectl diagnostics, and solve production incidents.
+            Practise debugging a broken cluster with real kubectl commands. In this beta, the cluster is simulated in your browser: it understands the commands each mission needs and gives realistic output. Real cloud clusters for each student are coming later.
           </p>
         </div>
 
@@ -141,15 +141,15 @@ export default function PortalK8sLab({
             <div className="portal-eyebrow">
               <span>What you get</span>
               <span className="portal-eyebrow-sep" aria-hidden="true">·</span>
-              <span className="portal-eyebrow-muted">dwai-sandbox-01</span>
+              <span className="portal-eyebrow-muted">Beta</span>
             </div>
             <h3 style={{ fontSize: '1.35rem' }}>
-              Test Kubernetes Workflows in an Isolated 3-Node Sandbox
+              Three incident missions on a simulated three-node cluster
             </h3>
             <p style={{ color: 'var(--sp-text)' }}>
-              Pay ₹2,000 to activate your dedicated Kubernetes lab server so you can test Kubernetes, run{' '}
+              Pay ₹2,000 to unlock the beta practice lab and work through the missions with{' '}
               <code style={{ fontFamily: 'var(--sp-font-mono)', color: 'var(--sp-sky)' }}>kubectl</code>{' '}
-              diagnostics, and complete cluster labs.
+              commands. The lab runs in your browser, so there is nothing to install.
             </p>
 
             <div className="portal-k8s-spec-grid">

@@ -6,7 +6,7 @@ React + Vite + SSG (`scripts/prerender.mjs`) site for **devopswithai.in**, hoste
 ## Commands
 - `npm run lint` — ESLint check (`eslint .`).
 - `npm test` — Node test runner (`node --test tests/*.test.mjs`).
-- `npm run build` — Client build, SSR build (`src/entry-server.jsx`), and SSG prerender (18 routes + `404.html` + `sitemap.xml`).
+- `npm run build` — Client build, SSR build (`src/entry-server.jsx`), and SSG prerender (19 routes + `404.html` + `sitemap.xml`).
 - `npm run deploy` — Runs `lint`, `build`, and deploys `dist/` to AWS Amplify (`scripts/deploy-amplify.mjs`).
 
 ## Deployment (AWS Amplify)

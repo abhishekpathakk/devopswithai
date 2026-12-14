@@ -27,6 +27,11 @@
       "status": "301"
     },
     {
+      "source": "/services/",
+      "target": "/services",
+      "status": "301"
+    },
+    {
       "source": "/case-studies/",
       "target": "/case-studies",
       "status": "301"
@@ -114,6 +119,11 @@
     {
       "source": "/careers",
       "target": "/careers/index.html",
+      "status": "200"
+    },
+    {
+      "source": "/services",
+      "target": "/services/index.html",
       "status": "200"
     },
     {

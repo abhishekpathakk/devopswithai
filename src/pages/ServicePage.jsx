@@ -24,7 +24,7 @@ const ServicePage = () => {
           <ol>
             <li><Link to="/">Home</Link></li>
             <li aria-hidden="true">/</li>
-            <li><Link to="/#services">Services</Link></li>
+            <li><Link to="/services">Services</Link></li>
             <li aria-hidden="true">/</li>
             <li aria-current="page">{service.title}</li>
           </ol>
@@ -54,8 +54,8 @@ const ServicePage = () => {
             ))}
           </ul>
           <p className="service-note">
-            Every change is reviewed by me, tested automatically and scanned for security issues
-            before it is released.
+            Every change is tested and reviewed by an AI agent, approved by an engineer, and only then
+            released automatically.
           </p>
         </section>
       )}

@@ -93,10 +93,10 @@ export default function PortalAccountBar({
       {
         id: 'msg-k8s-status',
         tag: 'Important',
-        title: labActivated ? 'K8s 3-Node Sandbox Ready' : 'Activate Your K8s Lab Server',
+        title: labActivated ? 'K8s practice lab unlocked' : 'Unlock the K8s practice lab (beta)',
         body: labActivated
           ? 'Your simulated cluster dwai-k8s-dev is online. Launch kubectl diagnostics in the K8s Lab tab.'
-          : 'Unlock the 3-node Kubernetes troubleshooting sandbox via UPI (₹2,000) to run live drills.',
+          : 'Unlock the Kubernetes practice lab (beta) via UPI (₹2,000) to work through the incident missions.',
         time: 'Pinned',
         tab: 'k8s-lab',
         cta: labActivated ? 'Open K8s Lab' : 'View Activation',
@@ -395,7 +395,7 @@ export default function PortalAccountBar({
                 onClick={() => handleItemAction('nav-lab', 'k8s-lab')}
               >
                 <Server size={15} />
-                <span>K8s Lab Server</span>
+                <span>K8s practice lab (beta)</span>
               </button>
               <button
                 type="button"

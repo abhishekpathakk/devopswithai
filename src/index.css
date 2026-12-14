@@ -3064,3 +3064,235 @@ h3 {
     gap: 0.75rem;
   }
 }
+
+/* Training: real facts, program list, steps */
+.training-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0 0 4.5rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.training-facts dt {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  color: var(--color-text-primary);
+}
+
+.training-facts dd {
+  margin: 0.25rem 0 0;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.training-programs,
+.training-steps {
+  margin-bottom: 5rem;
+}
+
+.training-programs-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 2rem;
+  align-items: end;
+  margin-bottom: 2rem;
+}
+
+.training-programs-head .text-title {
+  margin: 0;
+}
+
+.training-programs-head p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+}
+
+.program-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 5vw, 4rem);
+}
+
+.program-card {
+  padding: 2rem 0;
+  border-top: 1px solid var(--color-border-strong);
+  scroll-margin-top: 100px;
+}
+
+.program-track {
+  color: var(--color-text-faint);
+  font-size: 0.92rem;
+  margin: 0 0 0.4rem;
+}
+
+.program-card h3 {
+  font-size: 1.45rem;
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+}
+
+.program-meta {
+  color: var(--color-text-primary);
+  font-size: 0.95rem;
+  margin: 0 0 0.9rem;
+}
+
+.program-summary {
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+  margin: 0 0 0.9rem;
+}
+
+.program-topics {
+  list-style: disc;
+  margin: 0 0 1.1rem;
+  padding-left: 1.15rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.program-topics li::marker {
+  color: var(--color-text-faint);
+}
+
+.training-steps ol {
+  list-style: none;
+  counter-reset: step;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.training-steps li {
+  counter-increment: step;
+  border-top: 1px solid var(--color-border-strong);
+  padding-top: 1rem;
+}
+
+.training-steps li::before {
+  content: counter(step);
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--color-text-faint);
+  margin-bottom: 0.5rem;
+}
+
+.training-steps h3 {
+  font-size: 1.15rem;
+  margin: 0 0 0.4rem;
+}
+
+.training-steps p {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .training-facts,
+  .training-steps ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .program-list,
+  .training-programs-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .training-facts,
+  .training-steps ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Training: only the first project is shown; the rest are teasers */
+.project-card-locked {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card-locked .project-card-body {
+  filter: blur(7px);
+  opacity: 0.55;
+  user-select: none;
+  pointer-events: none;
+}
+
+.project-card-veil {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.project-card-veil span {
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: rgba(13, 13, 12, 0.75);
+  color: var(--color-text-primary);
+  font-size: 0.92rem;
+}
+
+.program-contact-btn {
+  display: inline-flex;
+  margin-top: 0.25rem;
+  padding: 0.65rem 1.1rem;
+  font-size: 0.95rem;
+}
+
+#enroll {
+  scroll-margin-top: 80px;
+}
+
+.home-flow {
+  margin: 0 0 1.25rem;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+  max-width: 60ch;
+}
+
+.home-flow strong {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.home-flow li::marker {
+  color: var(--color-text-faint);
+}
+
+/* Services index */
+.services-group {
+  padding-top: 2.5rem;
+}
+
+.services-link {
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.services-link:hover,
+.services-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}

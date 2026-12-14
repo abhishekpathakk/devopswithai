@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import IndustrialTraining from '../components/IndustrialTraining';
 import { m } from 'framer-motion';
+import { PROGRAMS, BATCH_SCHEDULE } from '../data/programs';
 
 const IndustrialTrainingPage = () => {
   const [formData, setFormData] = useState({
@@ -8,10 +9,23 @@ const IndustrialTrainingPage = () => {
     email: '',
     phone: '',
     college: '',
-    year: '3rd Year'
+    year: '3rd Year',
+    program: PROGRAMS[0].name
   });
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // "Contact for dates and syllabus" on a program card: pick that program and open the form.
+  useEffect(() => {
+    const selectProgram = (e) => {
+      setFormData((prev) => ({ ...prev, program: e.detail }));
+      setSubmitted(false);
+      document.getElementById('enroll')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => document.getElementById('training-name')?.focus({ preventScroll: true }), 450);
+    };
+    window.addEventListener('dwai-select-program', selectProgram);
+    return () => window.removeEventListener('dwai-select-program', selectProgram);
+  }, []);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -61,7 +75,7 @@ const IndustrialTrainingPage = () => {
           <div style={{ maxWidth: '600px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
               <h2 style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>Apply for the next batch</h2>
-              <p style={{ color: 'var(--color-text-secondary)', fontSize: '1.1rem' }}>Leave your details and I'll get back to you with dates, fees and the syllabus.</p>
+              <p style={{ color: 'var(--color-text-secondary)', fontSize: '1.1rem' }}>{BATCH_SCHEDULE} Leave your details and I'll email you the next batch date, timings and syllabus.</p>
             </div>
 
             {submitted ? (
@@ -82,6 +96,13 @@ const IndustrialTrainingPage = () => {
                 className="glass-panel" 
                 style={{ padding: '3rem', borderRadius: '16px', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}
               >
+                <div>
+                  <label htmlFor="training-program" style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>Program</label>
+                  <select id="training-program" name="program" value={formData.program} onChange={handleChange} className="form-input" style={{ width: '100%', padding: '1rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-primary)', color: 'var(--color-text-primary)' }}>
+                    {PROGRAMS.map((p) => <option key={p.id} value={p.name}>{p.name}</option>)}
+                  </select>
+                </div>
+
                 <div>
                   <label htmlFor="training-name" style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>Full Name</label>
                   <input id="training-name" type="text" name="name" required value={formData.name} onChange={handleChange} className="form-input" style={{ width: '100%', padding: '1rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-primary)', color: 'var(--color-text-primary)' }} />

@@ -1,6 +1,15 @@
 import { PROFILE } from './profile.js';
 const allSearchData = [
   {
+    id: "services",
+    title: "All services",
+    description: "DevOps and cloud, migration, legacy app and website modernization, app and MVP development, AI integration, MLOps and DataOps.",
+    category: "Services",
+    tags: ["Services", "Consulting", "DevOps", "Cloud", "Modernization", "AI", "MLOps", "DataOps"],
+    level: "Services",
+    path: "/services"
+  },
+  {
     id: "modernization-lab",
     title: "Modernization lab",
     description: "Explore five end-to-end engineering blueprints: Legacy to Cloud-Native, Idea to MVP, Monolith to Modular, Manual to CI/CD, and Traditional Infra to IaC.",

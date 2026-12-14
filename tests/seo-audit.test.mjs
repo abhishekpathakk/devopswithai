@@ -48,6 +48,11 @@ const CANONICAL_ROUTES = [
     expectedTypes: ['CollectionPage', 'ItemList', 'BreadcrumbList', 'JobPosting'],
   },
   {
+    path: '/services',
+    distFile: path.join('services', 'index.html'),
+    expectedTypes: ['CollectionPage', 'ItemList', 'BreadcrumbList'],
+  },
+  {
     path: '/case-studies',
     distFile: path.join('case-studies', 'index.html'),
     expectedTypes: ['CollectionPage', 'ItemList', 'BreadcrumbList'],
@@ -562,7 +567,7 @@ function assertValid404Html(html, label) {
 }
 
 describe('Build / dist/ SEO & Prerender Audit', () => {
-  it('contains all required static crawl assets and all 18 prerendered routes', () => {
+  it('contains all required static crawl assets and all 19 prerendered routes', () => {
     assert.ok(fs.existsSync(DIST_DIR), 'dist/ directory must exist (run npm run build)');
 
     for (const route of CANONICAL_ROUTES) {
@@ -576,7 +581,7 @@ describe('Build / dist/ SEO & Prerender Audit', () => {
     }
   });
 
-  it('dist/sitemap.xml is valid XML <urlset> with all 18 www URLs and zero apex URLs', () => {
+  it('dist/sitemap.xml is valid XML <urlset> with all 19 www URLs and zero apex URLs', () => {
     const sitemapPath = path.join(DIST_DIR, 'sitemap.xml');
     const xml = fs.readFileSync(sitemapPath, 'utf8');
 
@@ -606,7 +611,7 @@ describe('Build / dist/ SEO & Prerender Audit', () => {
     assert.equal(gscContent, GSC_EXPECTED_CONTENT);
   });
 
-  it('all 18 prerendered HTML files satisfy metadata, JSON-LD, heading, and semantic checks', () => {
+  it('all 19 prerendered HTML files satisfy metadata, JSON-LD, heading, and semantic checks', () => {
     const collectors = {
       titles: new Map(),
       descriptions: new Map(),
@@ -644,7 +649,7 @@ describe('Build / dist/ SEO & Prerender Audit', () => {
 const LIVE_ENABLED = process.env.LIVE_AUDIT === '1';
 
 describe('Live Site HTTP Audit (https://www.devopswithai.in/)', { skip: !LIVE_ENABLED }, () => {
-  it('A1: /sitemap.xml returns 200 XML with all 18 www URLs', async () => {
+  it('A1: /sitemap.xml returns 200 XML with all 19 www URLs', async () => {
     const res = await fetch(`${SITE_URL}/sitemap.xml`);
     assert.equal(res.status, 200);
     const contentType = res.headers.get('content-type') || '';
@@ -689,7 +694,7 @@ describe('Live Site HTTP Audit (https://www.devopswithai.in/)', { skip: !LIVE_EN
     );
   });
 
-  it('A4, A6, A7, A8: all 18 live routes return 200 with valid prerendered HTML, SEO metadata, JSON-LD, and semantics', async () => {
+  it('A4, A6, A7, A8: all 19 live routes return 200 with valid prerendered HTML, SEO metadata, JSON-LD, and semantics', async () => {
     const collectors = {
       titles: new Map(),
       descriptions: new Map(),
