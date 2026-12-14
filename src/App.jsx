@@ -210,13 +210,13 @@ function App() {
               </p>
             </div>
             <div>
-              <div className="footer-title">Capabilities</div>
+              <div className="footer-title">Services</div>
               <div className="footer-links">
                 <Link to="/services" className="footer-link">All services</Link>
-                <Link to="/services/app-development" className="footer-link">App development</Link>
-                <Link to="/services/modernization" className="footer-link">Legacy Modernization</Link>
-                <Link to="/services/rapid-mvp" className="footer-link">Rapid MVP</Link>
-                <Link to="/services/devops-cloud" className="footer-link">DevOps &amp; Cloud</Link>
+                <Link to="/services/app-development" className="footer-link">Application development</Link>
+                <Link to="/services/modernization" className="footer-link">Legacy apps and websites</Link>
+                <Link to="/services/rapid-mvp" className="footer-link">Rapid prototyping and MVPs</Link>
+                <Link to="/services/devops-cloud" className="footer-link">DevOps and cloud engineering</Link>
                 <Link to="/modernization-lab" className="footer-link">Modernization Lab</Link>
               </div>
             </div>

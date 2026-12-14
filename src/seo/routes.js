@@ -185,7 +185,7 @@ const STATIC_ROUTES = [
     path: '/industrial-training',
     title: 'DevOps, Cloud, Data & AI Training Programs | Live Online, ₹6,999 — DevOpsWithAI',
     description:
-      'Seven live online programs in cloud DevOps, full stack, cloud certifications, data analytics, data science, generative AI and digital marketing. Flat fee of ₹6,999, new batches twice a month, placement help by Abhishek Pathak.',
+      'Six live online programs in cloud DevOps, full stack, cloud certifications, data analytics, data science and generative AI. Flat fee of ₹6,999, new batches twice a month, placement help by Abhishek Pathak.',
     keywords:
       'DevOps and AI Industrial Training India, AWS GCP Kubernetes Live Project Training, MLOps DataOps Training, Placement Assistance, Abhishek Pathak, DevOpsWithAI',
     ogType: 'website',

@@ -100,22 +100,6 @@ export const PROGRAMS = [
       'Deploying AI apps to the cloud',
     ],
   },
-  {
-    id: 'digital-marketing-ai',
-    track: 'Marketing',
-    name: 'Digital marketing with AI',
-    level: 'Beginner',
-    duration: '3 months',
-    summary:
-      'Run paid ads, SEO and social media for a real business, using AI tools to work faster.',
-    topics: [
-      'Google Ads and Meta Ads',
-      'SEO and content',
-      'Social media marketing',
-      'Analytics and reporting',
-      'AI tools for marketing work',
-    ],
-  },
 ];
 
 // From the placement list on the training page (20 recent students).
