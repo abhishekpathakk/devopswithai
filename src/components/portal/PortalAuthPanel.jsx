@@ -61,9 +61,9 @@ export default function PortalAuthPanel({ onAuthSuccess }) {
         }}
       >
         <h2 id="portal-auth-heading" style={{ fontSize: '1.35rem' }}>
-          Student Access Console
+          Sign up or sign in
         </h2>
-        <span className="portal-mono-tag">LOCAL SANDBOX AUTH</span>
+        <span className="portal-mono-tag">Saved in this browser</span>
       </div>
 
       <div className="portal-auth-tabs" role="tablist" aria-label="Authentication mode">

@@ -85,9 +85,9 @@ export default function PortalQuestionsBank({
       <div className="portal-section-head">
         <div>
           <div className="portal-eyebrow">
-            <span>02 // INTERVIEW QUESTION LEDGER</span>
+            <span>Interview questions</span>
             <span className="portal-eyebrow-sep" aria-hidden="true">·</span>
-            <span className="portal-eyebrow-muted">CURATED SAMPLE QUESTIONS</span>
+            <span className="portal-eyebrow-muted">Sample questions</span>
           </div>
           <h2 id="questions-bank-heading">Company DevOps, SRE &amp; MLOps Questions</h2>
           <p className="portal-section-sub">
@@ -97,13 +97,13 @@ export default function PortalQuestionsBank({
 
         <div className="portal-counter-strip">
           <div className="portal-counter-cell">
-            <span className="portal-counter-key">PRACTICED</span>
+            <span className="portal-counter-key">Practiced</span>
             <span className="portal-counter-val portal-counter-val--emerald">
               {practicedSet.size} / {INTERVIEW_QUESTIONS.length}
             </span>
           </div>
           <div className="portal-counter-cell">
-            <span className="portal-counter-key">BOOKMARKED</span>
+            <span className="portal-counter-key">Bookmarked</span>
             <span className="portal-counter-val">{bookmarkedSet.size}</span>
           </div>
         </div>
@@ -116,7 +116,7 @@ export default function PortalQuestionsBank({
             <div style={{ position: 'relative' }}>
               <Search
                 size={15}
-                color="#94a3b8"
+                color="rgba(236, 233, 226, 0.62)"
                 style={{ position: 'absolute', left: '0.78rem', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
               />
               <input
@@ -192,7 +192,7 @@ export default function PortalQuestionsBank({
                   textAlign: 'center',
                   border: '1px dashed var(--sp-border)',
                   borderRadius: '8px',
-                  color: '#94a3b8',
+                  color: 'rgba(236, 233, 226, 0.62)',
                 }}
               >
                 No interview questions match your filters.
@@ -339,7 +339,7 @@ export default function PortalQuestionsBank({
 
             {showAnswer && (
               <div className="portal-ref-answer">
-                <div className="portal-label" style={{ color: '#38bdf8', marginBottom: '0.35rem' }}>
+                <div className="portal-label" style={{ color: '#ece9e2', marginBottom: '0.35rem' }}>
                   Reference Production Answer
                 </div>
                 {activeQuestion.referenceAnswer}
@@ -359,7 +359,7 @@ export default function PortalQuestionsBank({
                   gap: '0.5rem',
                 }}
               >
-                <span style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.74rem', color: '#94a3b8' }}>
+                <span style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.74rem', color: 'rgba(236, 233, 226, 0.62)' }}>
                   Mapped to Crack Plan: {activeQuestion.crackPlanPhaseId.toUpperCase()}
                 </span>
                 <button
@@ -375,7 +375,7 @@ export default function PortalQuestionsBank({
         ) : (
           <aside className="portal-question-inspector" aria-label="No matching question">
             <div className="portal-eyebrow">
-              <span className="portal-eyebrow-muted">INSPECTOR EMPTY</span>
+              <span className="portal-eyebrow-muted">Nothing selected</span>
             </div>
             <h3>No interview question matches your current filters.</h3>
             <p style={{ color: 'var(--sp-muted)', marginBottom: '1.15rem' }}>

@@ -70,9 +70,9 @@ export default function PortalLeaderboard({ currentUser, progress }) {
       <div className="portal-section-head">
         <div>
           <div className="portal-eyebrow">
-            <span>01 // COHORT LEDGER</span>
+            <span>Leaderboard</span>
             <span className="portal-eyebrow-sep" aria-hidden="true">·</span>
-            <span className="portal-eyebrow-muted">SAMPLE COHORT DATASET</span>
+            <span className="portal-eyebrow-muted">Sample cohort</span>
           </div>
           <h2 id="leaderboard-heading">Cohort Readiness Leaderboard</h2>
           <p className="portal-section-sub">
@@ -84,7 +84,7 @@ export default function PortalLeaderboard({ currentUser, progress }) {
           <div className="portal-rank-widget">
             <Trophy size={18} color="var(--sp-cyan)" />
             <div>
-              <div className="portal-rank-widget-label">YOUR LIVE RANK</div>
+              <div className="portal-rank-widget-label">Your rank</div>
               <div className="portal-rank-widget-val">
                 #{youEntry.rank} · {youEntry.score} pts ({youEntry.readinessTier})
               </div>
@@ -117,7 +117,7 @@ export default function PortalLeaderboard({ currentUser, progress }) {
         <div style={{ position: 'relative', minWidth: 0, flex: '1 1 220px', maxWidth: '280px' }}>
           <Search
             size={15}
-            color="#94a3b8"
+            color="rgba(236, 233, 226, 0.62)"
             style={{ position: 'absolute', left: '0.8rem', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
           />
           <input

@@ -90,8 +90,8 @@ const PipelineAnimation = () => {
         <svg viewBox="0 0 1000 320" preserveAspectRatio="none" className="pipeline-svg">
           <defs>
             <linearGradient id="lineGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="rgba(56, 189, 248, 0.15)" />
-              <stop offset="55%" stopColor="rgba(56, 189, 248, 0.75)" />
+              <stop offset="0%" stopColor="rgba(236, 233, 226, 0.15)" />
+              <stop offset="55%" stopColor="rgba(236, 233, 226, 0.75)" />
               <stop offset="100%" stopColor="#ece9e2" />
             </linearGradient>
             <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">

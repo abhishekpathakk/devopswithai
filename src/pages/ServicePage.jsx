@@ -104,8 +104,8 @@ const ServicePage = () => {
                     style={{
                       padding: '1.25rem 1.5rem',
                       borderRadius: '12px',
-                      background: 'rgba(10, 17, 32, 0.7)',
-                      border: '1px solid rgba(56, 189, 248, 0.2)',
+                      background: 'rgba(19, 19, 18, 0.7)',
+                      border: '1px solid rgba(236, 233, 226, 0.2)',
                       display: 'flex',
                       alignItems: 'center',
                       gap: '0.75rem',

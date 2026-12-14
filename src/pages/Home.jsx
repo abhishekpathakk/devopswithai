@@ -311,7 +311,7 @@ const Home = () => {
       </section>
 
       {/* 2. Business Challenges I Solve (Human Asymmetric Editorial Split — No 4-Tile Grid) */}
-      <section id="challenges" className="section-compact" style={{ backgroundColor: 'var(--color-bg-secondary)', borderTop: '1px solid rgba(56, 189, 248, 0.1)', borderBottom: '1px solid rgba(56, 189, 248, 0.1)' }}>
+      <section id="challenges" className="section-compact" style={{ backgroundColor: 'var(--color-bg-secondary)', borderTop: '1px solid rgba(236, 233, 226, 0.1)', borderBottom: '1px solid rgba(236, 233, 226, 0.1)' }}>
         <div className="container">
           <div className="challenges-asymmetric">
             <div>
@@ -452,7 +452,7 @@ const Home = () => {
               <ul className="comparison-list">
                 {TRADITIONAL_ITEMS.map((item, i) => (
                   <li key={i}>
-                    <XCircle size={18} color="#64748b" style={{ flexShrink: 0, marginTop: '3px' }} />
+                    <XCircle size={18} color="rgba(236, 233, 226, 0.5)" style={{ flexShrink: 0, marginTop: '3px' }} />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -632,7 +632,7 @@ const Home = () => {
             <p style={{ fontSize: 'min(1.15rem, 4.2vw)', maxWidth: '800px', margin: '0 auto 1.5rem' }}>
               As a tech lead who has modernized mission-critical platforms across <strong>global retail, logistics, and automotive</strong> enterprises, I don&apos;t stop at generating application code. I take your software all the way through architecture, security, Infrastructure as Code, CI/CD, testing, and production reliability.
             </p>
-            <p style={{ fontSize: '1.05rem', color: '#e2e8f0', maxWidth: '760px', margin: '0 auto 2rem', fontStyle: 'italic' }}>
+            <p style={{ fontSize: '1.05rem', color: '#ece9e2', maxWidth: '760px', margin: '0 auto 2rem', fontStyle: 'italic' }}>
               &ldquo;I don&apos;t just use AI to write code. I use AI-driven engineering to rethink how software is designed, built, modernized, tested, secured, and delivered.&rdquo;
             </p>
             <div className="hero-buttons" style={{ justifyContent: 'center' }}>

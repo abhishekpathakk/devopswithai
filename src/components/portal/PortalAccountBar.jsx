@@ -92,18 +92,18 @@ export default function PortalAccountBar({
     () => [
       {
         id: 'msg-k8s-status',
-        tag: 'IMPORTANT',
+        tag: 'Important',
         title: labActivated ? 'K8s 3-Node Sandbox Ready' : 'Activate Your K8s Lab Server',
         body: labActivated
           ? 'Your simulated cluster dwai-k8s-dev is online. Launch kubectl diagnostics in the K8s Lab tab.'
-          : 'Unlock the 3-node Kubernetes troubleshooting sandbox via UPI ($20 / ₹1,699) to run live drills.',
+          : 'Unlock the 3-node Kubernetes troubleshooting sandbox via UPI (₹2,000) to run live drills.',
         time: 'Pinned',
         tab: 'k8s-lab',
         cta: labActivated ? 'Open K8s Lab' : 'View Activation',
       },
       {
         id: 'msg-cohort-sync',
-        tag: 'COHORT',
+        tag: 'Cohort',
         title: 'Weekend Production Incident Triage',
         body: 'Live architecture & SRE debugging session every Saturday at 8:00 PM IST. Bring your Crack Plan questions.',
         time: '2h ago',
@@ -112,7 +112,7 @@ export default function PortalAccountBar({
       },
       {
         id: 'msg-question-drop',
-        tag: 'INTERVIEW',
+        tag: 'Interview',
         title: '2026 Enterprise Question Drop',
         body: 'Fresh Kubernetes, Terraform, and MLOps prompts from TCS, Accenture, and Wipro interviews are ready to drill.',
         time: '1d ago',
@@ -211,7 +211,7 @@ export default function PortalAccountBar({
           >
             <div className="portal-popover-head">
               <div>
-                <span className="portal-nav-tag">MESSAGE CENTER</span>
+                <span className="portal-nav-tag">Messages</span>
                 <p className="portal-popover-sub">Important cohort &amp; lab updates</p>
               </div>
               {unreadMessageCount > 0 && (
@@ -286,7 +286,7 @@ export default function PortalAccountBar({
           >
             <div className="portal-popover-head">
               <div>
-                <span className="portal-nav-tag">NOTIFICATIONS</span>
+                <span className="portal-nav-tag">Notifications</span>
                 <p className="portal-popover-sub">Progress &amp; activity alerts</p>
               </div>
               {unreadNotificationCount > 0 && (
@@ -373,7 +373,7 @@ export default function PortalAccountBar({
                 <strong>{studentScore} PTS</strong>
               </div>
               <div>
-                <span>READINESS</span>
+                <span>Readiness</span>
                 <strong>{readinessPct}%</strong>
               </div>
             </div>

@@ -37,7 +37,7 @@ const TOTAL_MILESTONES = CRACK_PLAN_PHASES.reduce(
 );
 
 const FOCUS_TABS = [
-  { id: 'all', label: 'All Modules', testId: 'portal-tab-all', icon: LayoutGrid },
+  { id: 'all', label: 'Everything', testId: 'portal-tab-all', icon: LayoutGrid },
   { id: 'leaderboard', label: 'Leaderboard', testId: 'portal-tab-leaderboard', icon: Trophy },
   { id: 'questions', label: 'Questions', testId: 'portal-tab-questions', icon: HelpCircle },
   { id: 'crack-plan', label: 'Crack Plan', testId: 'portal-tab-crack-plan', icon: CheckSquare },
@@ -172,47 +172,40 @@ export default function StudentPortal() {
             <div className="portal-auth-split">
               {/* Left Editorial Briefing */}
               <section className="portal-hero-briefing" aria-labelledby="portal-hero-title">
-                <div className="portal-eyebrow">
-                  <span className="portal-eyebrow-dot" aria-hidden="true" />
-                  <span>CAPABILITY SHOWCASE · V1.0</span>
-                  <span className="portal-eyebrow-sep" aria-hidden="true">//</span>
-                  <span className="portal-eyebrow-muted">BROWSER-LOCAL PERSISTENCE</span>
-                </div>
-
                 <h1 id="portal-hero-title" className="portal-h1">
-                  DevOps &amp; AI Student Portal
+                  Student portal
                 </h1>
 
                 <p className="portal-lead">
-                  An interactive engineering readiness workspace built by Abhishek Pathak. Create a local sandbox profile or sign back in to track your cohort rank, drill real-world production interview questions, complete the 6-week crack plan, and unlock the simulated 3-node Kubernetes lab server.
+                  A place for my training students to prepare for DevOps interviews. Practice real interview questions, work through a six-week plan, see where you stand in your cohort, and fix broken clusters in a practice Kubernetes lab. Your progress is saved in this browser.
                 </p>
 
                 <div className="portal-spec-strip">
                   <div className="portal-spec-cell">
-                    <div className="portal-spec-value">{LEADERBOARD_STUDENTS.length} Peers</div>
-                    <div className="portal-spec-key">COHORT LEADERBOARD</div>
+                    <div className="portal-spec-value">{LEADERBOARD_STUDENTS.length} students</div>
+                    <div className="portal-spec-key">on the leaderboard</div>
                   </div>
                   <div className="portal-spec-cell">
-                    <div className="portal-spec-value">{INTERVIEW_QUESTIONS.length} Prompts</div>
-                    <div className="portal-spec-key">COMPANY QUESTION BANK</div>
+                    <div className="portal-spec-value">{INTERVIEW_QUESTIONS.length} questions</div>
+                    <div className="portal-spec-key">for interview practice</div>
                   </div>
                   <div className="portal-spec-cell">
                     <div className="portal-spec-value">
-                      {TOTAL_MILESTONES} Steps · {K8S_LAB_SCENARIOS.length} Labs
+                      {TOTAL_MILESTONES} steps · {K8S_LAB_SCENARIOS.length} labs
                     </div>
-                    <div className="portal-spec-key">CRACK PLAN &amp; K8S SANDBOX</div>
+                    <div className="portal-spec-key">in the plan and lab</div>
                   </div>
                 </div>
 
                 <div className="portal-cross-links">
                   <Link to="/industrial-training" className="portal-btn portal-btn--ghost portal-btn--sm">
-                    Industrial Training Curriculum
+                    Training program
                   </Link>
                   <Link to="/modernization-lab" className="portal-btn portal-btn--ghost portal-btn--sm">
-                    Modernization Lab Blueprints
+                    Modernization lab
                   </Link>
                   <Link to="/case-studies" className="portal-btn portal-btn--ghost portal-btn--sm">
-                    Architecture Case Studies
+                    Case studies
                   </Link>
                 </div>
               </section>
@@ -225,47 +218,40 @@ export default function StudentPortal() {
             <section className="portal-preview-strip" aria-labelledby="portal-preview-heading">
               <div className="portal-preview-header">
                 <div>
-                  <div className="portal-eyebrow">
-                    <span>PORTAL ARCHITECTURE PREVIEW</span>
-                  </div>
-                  <h2 id="portal-preview-heading">Four Integrated Modules Unlocked on Sign-In</h2>
+                  <h2 id="portal-preview-heading">What's inside</h2>
                 </div>
                 <span className="portal-status-inline portal-status-inline--amber">
                   <span className="portal-status-dot" aria-hidden="true" />
-                  {portalState.hydrated ? 'AUTHENTICATE ABOVE TO ENTER' : 'INITIALIZING SANDBOX'}
+                  {portalState.hydrated ? 'Sign in to open' : 'Loading…'}
                 </span>
               </div>
 
               <div className="portal-preview-rows">
                 <article className="portal-preview-row">
-                  <div className="portal-eyebrow">01 // LEADERBOARD</div>
-                  <h3>Dynamic Cohort Readiness Ledger</h3>
+                                    <h3>Leaderboard</h3>
                   <p>
-                    Filter by engineering track, sort by labs or streak, and watch your live &ldquo;YOU&rdquo; rank climb as you complete milestones and K8s incidents.
+                    See how you compare with others in your cohort. Your rank goes up as you finish milestones and lab incidents.
                   </p>
                 </article>
 
                 <article className="portal-preview-row">
-                  <div className="portal-eyebrow">02 // QUESTION BANK</div>
-                  <h3>Company SRE, Cloud &amp; MLOps Bank</h3>
+                                    <h3>Interview questions</h3>
                   <p>
-                    Inspect {INTERVIEW_QUESTIONS.length} curated production questions from AWS, Google Cloud, Flipkart, Razorpay, Atlassian, and CRED with evaluator rubrics.
+                    {INTERVIEW_QUESTIONS.length} questions of the kind asked at AWS, Google Cloud, Flipkart, Razorpay, Atlassian and CRED, each with what a good answer covers.
                   </p>
                 </article>
 
                 <article className="portal-preview-row">
-                  <div className="portal-eyebrow">03 // CRACK PLAN</div>
-                  <h3>4-Phase, 6-Week Interview Roadmap</h3>
+                                    <h3>Six-week interview plan</h3>
                   <p>
-                    Check off {TOTAL_MILESTONES} technical milestones across Linux/Networking, Kubernetes, IaC/GitOps, and Incident Triage with live readiness tracking.
+                    {TOTAL_MILESTONES} milestones across Linux and networking, Kubernetes, infrastructure as code and GitOps, and incident handling.
                   </p>
                 </article>
 
                 <article className="portal-preview-row">
-                  <div className="portal-eyebrow">04 // KUBERNETES LAB SERVER</div>
-                  <h3>$20 Simulated 3-Node K8s Sandbox</h3>
+                                    <h3>Kubernetes practice lab</h3>
                   <p>
-                    Complete the simulated $20 sandbox activation flow (no real billing) to unlock live kubectl diagnostics and 3 cluster troubleshooting missions.
+                    A simulated three-node cluster with {K8S_LAB_SCENARIOS.length} broken-cluster missions to debug with kubectl. Unlocked with a lab pass (₹2,000 by UPI).
                   </p>
                 </article>
               </div>
@@ -273,19 +259,13 @@ export default function StudentPortal() {
           </div>
         ) : (
           <div data-testid="portal-authenticated-view">
-            {/* Authenticated Command Header */}
+            {/* Signed-in header */}
             <header className="portal-command-header">
               <div className="portal-command-top">
                 <div className="portal-command-title-wrap">
-                  <div className="portal-eyebrow">
-                    <span className="portal-eyebrow-dot" aria-hidden="true" />
-                    <span>STUDENT COMMAND DECK</span>
-                    <span className="portal-eyebrow-sep" aria-hidden="true">//</span>
-                    <span className="portal-eyebrow-muted">BROWSER-LOCAL PERSISTENCE</span>
-                  </div>
-                  <h1 className="portal-h1">DevOps &amp; AI Student Portal</h1>
+                  <h1 className="portal-h1">Student portal</h1>
                   <p className="portal-command-lead">
-                    Track your cohort score, drill production interview prompts, execute your crack plan, and manage your Kubernetes lab server.
+                    Practice interview questions, work through your plan and use the Kubernetes lab. Progress is saved in this browser.
                   </p>
                 </div>
 
@@ -305,19 +285,19 @@ export default function StudentPortal() {
                 </div>
 
                 <div className="portal-telemetry-cell">
-                  <span className="portal-telemetry-key">COHORT SCORE</span>
-                  <span className="portal-telemetry-value">{studentScore} PTS</span>
+                  <span className="portal-telemetry-key">Score</span>
+                  <span className="portal-telemetry-value">{studentScore} pts</span>
                 </div>
 
                 <div className="portal-telemetry-cell">
-                  <span className="portal-telemetry-key">READINESS</span>
+                  <span className="portal-telemetry-key">Readiness</span>
                   <span className="portal-telemetry-value portal-telemetry-value--emerald">
                     {readiness.readinessPct}%
                   </span>
                 </div>
 
                 <div className="portal-telemetry-cell">
-                  <span className="portal-telemetry-key">K8S LAB</span>
+                  <span className="portal-telemetry-key">K8s lab</span>
                   <span
                     className={`portal-status-inline ${
                       progress.k8sLab?.activated
@@ -326,7 +306,7 @@ export default function StudentPortal() {
                     }`}
                   >
                     <span className="portal-status-dot" aria-hidden="true" />
-                    {progress.k8sLab?.activated ? 'ACTIVATED' : 'LOCKED ($20)'}
+                    {progress.k8sLab?.activated ? 'Active' : 'Locked'}
                   </span>
                 </div>
               </div>

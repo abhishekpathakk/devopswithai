@@ -805,8 +805,8 @@ async function run() {
     assert.equal(initialK8sState, 'locked', 'New user K8s lab must start locked');
     const lockedK8sText = await page.textContent('[data-testid="k8s-lab-section"]');
     assert.ok(
-      /Pay\s+\$20/i.test(lockedK8sText || ''),
-      `Expected locked K8s lab prompt to mention "Pay $20", got "${lockedK8sText}"`
+      /Pay\s+₹2,000/i.test(lockedK8sText || ''),
+      `Expected locked K8s lab prompt to mention "Pay ₹2,000", got "${lockedK8sText}"`
     );
     await page.waitForSelector('[data-testid="k8s-activate-btn"]');
 

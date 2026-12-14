@@ -33,9 +33,9 @@ export default function PortalCrackPlan({
       <div className="portal-section-head">
         <div>
           <div className="portal-eyebrow">
-            <span>03 // INTERVIEW EXECUTION ROADMAP</span>
+            <span>Interview plan</span>
             <span className="portal-eyebrow-sep" aria-hidden="true">·</span>
-            <span className="portal-eyebrow-muted">4 PHASES · 16 MILESTONES</span>
+            <span className="portal-eyebrow-muted">4 phases · 16 milestones</span>
           </div>
           <h2 id="crack-plan-heading">6-Week DevOps &amp; AI Interview Crack Plan</h2>
           <p className="portal-section-sub">
@@ -45,7 +45,7 @@ export default function PortalCrackPlan({
 
         <div className="portal-readiness-box" data-testid="crack-plan-readiness">
           <div className="portal-label" style={{ marginBottom: 0 }}>
-            OVERALL CRACK PLAN READINESS
+            Overall readiness
           </div>
           <div className="portal-readiness-value">{readiness.readinessPct}%</div>
           <div
@@ -73,7 +73,7 @@ export default function PortalCrackPlan({
             onClick={() => onSelectPhase('all')}
           >
             <div className="portal-phase-btn-top">
-              <span>ALL PHASES</span>
+              <span>All phases</span>
               <span>
                 {readiness.completedCount}/{readiness.totalMilestones}
               </span>

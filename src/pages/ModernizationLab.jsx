@@ -156,8 +156,8 @@ const ModernizationLab = () => {
           position: 'relative',
           overflow: 'hidden',
           padding: '5.5rem 0 4rem',
-          background: 'radial-gradient(ellipse at 50% 0%, rgba(14, 30, 64, 0.9) 0%, #050811 65%, #050505 100%)',
-          borderBottom: '1px solid rgba(56, 189, 248, 0.15)'
+          background: 'var(--color-bg-primary)',
+          borderBottom: '1px solid rgba(236, 233, 226, 0.15)'
         }}
       >
         <div className="container" style={{ position: 'relative', zIndex: 1 }}>

@@ -2,33 +2,29 @@
 /* Strict Scoping: zero un-scoped element/root rules (bundled into all prerendered routes). */
 
 .student-portal-shell {
-  --sp-bg: #050505;
-  --sp-surface-1: #070c18;
-  --sp-surface-2: #0b1326;
-  --sp-surface-3: #0f172a;
-  --sp-border: rgba(148, 163, 184, 0.16);
-  --sp-border-strong: rgba(56, 189, 248, 0.28);
-  --sp-cyan: #00d2ff;
-  --sp-sky: #38bdf8;
-  --sp-accent-glow: rgba(0, 210, 255, 0.08);
+  --sp-bg: #0d0d0c;
+  --sp-surface-1: #131312;
+  --sp-surface-2: #181816;
+  --sp-surface-3: #1e1e1c;
+  --sp-border: rgba(236, 233, 226, 0.12);
+  --sp-border-strong: rgba(236, 233, 226, 0.28);
+  --sp-cyan: #ece9e2;
+  --sp-sky: #ece9e2;
+  --sp-accent-glow: rgba(236, 233, 226, 0.08);
   --sp-emerald: #10b981;
   --sp-amber: #f59e0b;
   --sp-rose: #fb7185;
-  --sp-text: #e2e8f0;
-  --sp-muted: #94a3b8;
-  --sp-white: #ffffff;
-  --sp-font-display: 'Space Grotesk', system-ui, sans-serif;
-  --sp-font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --sp-font-body: 'Inter', system-ui, sans-serif;
+  --sp-text: #ece9e2;
+  --sp-muted: rgba(236, 233, 226, 0.64);
+  --sp-white: #ece9e2;
+  --sp-font-display: var(--font-display);
+  --sp-font-mono: var(--font-mono);
+  --sp-font-body: var(--font-main);
 
   min-height: 100vh;
   padding-top: 88px;
   padding-bottom: 5rem;
   background-color: var(--sp-bg);
-  background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
   color: var(--sp-text);
   font-family: var(--sp-font-body);
   overflow-x: clip;
@@ -69,11 +65,11 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--sp-font-mono);
+  font-family: var(--sp-font-body);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--sp-sky);
   line-height: 1.4;
 }
@@ -87,7 +83,7 @@
 }
 
 .portal-eyebrow-sep {
-  color: rgba(148, 163, 184, 0.45);
+  color: rgba(236, 233, 226, 0.45);
 }
 
 .portal-eyebrow-muted {
@@ -100,10 +96,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.42rem;
-  font-family: var(--sp-font-mono);
+  font-family: var(--sp-font-body);
   font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  letter-spacing: 0;
   color: var(--sp-muted);
   white-space: nowrap;
 }
@@ -153,11 +149,11 @@
   display: inline-flex;
   align-items: center;
   gap: 0.42rem;
-  font-family: var(--sp-font-mono);
+  font-family: var(--sp-font-body);
   font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   padding: 0.28rem 0.6rem;
   border-radius: 4px;
   border: 1px solid var(--sp-border);
@@ -221,12 +217,12 @@
 
 .portal-btn--primary {
   background: var(--sp-cyan);
-  color: #050505;
+  color: #0d0d0c;
   border-color: var(--sp-cyan);
 }
 
 .portal-btn--primary:hover {
-  background: #38e1ff;
+  background: #d6d1c7;
   transform: translateY(-1px);
 }
 
@@ -261,11 +257,11 @@
 /* Form Elements */
 .portal-label {
   display: block;
-  font-family: var(--sp-font-mono);
+  font-family: var(--sp-font-body);
   font-size: 0.72rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--sp-muted);
   margin-bottom: 0.45rem;
 }
@@ -284,7 +280,7 @@
 }
 
 .portal-input::placeholder {
-  color: #64748b;
+  color: rgba(236, 233, 226, 0.5);
 }
 
 .portal-input:hover,
@@ -360,10 +356,10 @@
 }
 
 .portal-spec-key {
-  font-family: var(--sp-font-mono);
+  font-family: var(--sp-font-body);
   font-size: 0.7rem;
   color: var(--sp-muted);
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
   margin-top: 0.2rem;
 }
 
@@ -398,11 +394,11 @@
   background: transparent;
   border: 1px solid transparent;
   color: var(--sp-muted);
-  font-family: var(--sp-font-mono);
+  font-family: var(--sp-font-body);
   font-size: 0.76rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  text-transform: none;
+  letter-spacing: 0;
   padding: 0.58rem 0.75rem;
   border-radius: 5px;
   cursor: pointer;
@@ -583,7 +579,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
-  font-family: var(--sp-font-mono);
+  font-family: var(--sp-font-body);
   font-size: 0.74rem;
   color: var(--sp-muted);
   overflow-wrap: anywhere;
@@ -609,16 +605,16 @@
 }
 
 .portal-telemetry-key {
-  font-family: var(--sp-font-mono);
+  font-family: var(--sp-font-body);
   font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--sp-muted);
 }
 
 .portal-telemetry-value {
-  font-family: var(--sp-font-mono);
+  font-family: var(--sp-font-body);
   font-size: 0.92rem;
   font-weight: 700;
   color: var(--sp-white);
@@ -650,21 +646,21 @@
   border-radius: 6px 6px 0 0;
   background: transparent;
   color: var(--sp-muted);
-  font-family: var(--sp-font-mono);
+  font-family: var(--sp-font-body);
   font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   cursor: pointer;
   transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 
 .portal-tab-btn:hover {
   color: var(--sp-white);
-  background: rgba(15, 23, 42, 0.55);
+  background: rgba(236, 233, 226, 0.04);
 }
 
 .portal-tab-btn.is-active {
-  background: rgba(0, 210, 255, 0.07);
+  background: rgba(236, 233, 226, 0.07);
   border-bottom-color: var(--sp-cyan);
   color: var(--sp-white);
 }
@@ -744,16 +740,16 @@
 }
 
 .portal-counter-key {
-  font-family: var(--sp-font-mono);
+  font-family: var(--sp-font-body);
   font-size: 0.64rem;
   font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--sp-muted);
 }
 
 .portal-counter-val {
-  font-family: var(--sp-font-mono);
+  font-family: var(--sp-font-body);
   font-size: 0.84rem;
   font-weight: 700;
   color: var(--sp-white);
@@ -776,10 +772,10 @@
 }
 
 .portal-rank-widget-label {
-  font-family: var(--sp-font-mono);
+  font-family: var(--sp-font-body);
   font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--sp-sky);
 }
 
@@ -811,7 +807,7 @@
   background: var(--sp-surface-2);
   border: 1px solid var(--sp-border);
   color: var(--sp-muted);
-  font-family: var(--sp-font-mono);
+  font-family: var(--sp-font-body);
   font-size: 0.73rem;
   padding: 0.4rem 0.72rem;
   border-radius: 5px;
@@ -849,10 +845,10 @@
 }
 
 .portal-ledger-table th {
-  font-family: var(--sp-font-mono);
+  font-family: var(--sp-font-body);
   font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--sp-muted);
   padding: 0.85rem 1rem;
   background: var(--sp-surface-2);
@@ -891,16 +887,16 @@
 }
 
 .portal-ledger-table tbody tr:hover {
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(236, 233, 226, 0.04);
 }
 
 .portal-ledger-row--you {
-  background: rgba(0, 210, 255, 0.06) !important;
+  background: rgba(236, 233, 226, 0.06) !important;
   box-shadow: inset 2px 0 0 var(--sp-cyan);
 }
 
 .portal-rank-num {
-  font-family: var(--sp-font-mono);
+  font-family: var(--sp-font-body);
   font-weight: 700;
   color: var(--sp-white);
 }
@@ -910,10 +906,10 @@
 }
 
 .portal-you-marker {
-  font-family: var(--sp-font-mono);
+  font-family: var(--sp-font-body);
   font-size: 0.64rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--sp-cyan);
   padding: 0.1rem 0.38rem;
   border: 1px solid var(--sp-border-strong);
@@ -968,7 +964,7 @@
 
 .portal-question-row.is-selected {
   border-color: var(--sp-cyan);
-  background: rgba(0, 210, 255, 0.06);
+  background: rgba(236, 233, 226, 0.06);
   box-shadow: inset 2px 0 0 var(--sp-cyan);
 }
 
@@ -985,7 +981,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 0.42rem;
-  font-family: var(--sp-font-mono);
+  font-family: var(--sp-font-body);
   font-size: 0.72rem;
   color: var(--sp-muted);
 }
@@ -1084,7 +1080,7 @@
 .portal-progress-track {
   height: 2px;
   width: 100%;
-  background: rgba(148, 163, 184, 0.18);
+  background: rgba(236, 233, 226, 0.18);
   border-radius: 999px;
   overflow: hidden;
   margin-top: 0.65rem;
@@ -1116,7 +1112,7 @@
 
 .portal-phase-btn.is-active {
   border-color: var(--sp-cyan);
-  background: rgba(0, 210, 255, 0.06);
+  background: rgba(236, 233, 226, 0.06);
 }
 
 .portal-phase-btn-top {
@@ -1124,7 +1120,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--sp-font-mono);
+  font-family: var(--sp-font-body);
   font-size: 0.7rem;
   color: var(--sp-sky);
   margin-bottom: 0.35rem;
@@ -1232,7 +1228,7 @@
   background: var(--sp-surface-2);
   border: 1px solid var(--sp-border);
   color: var(--sp-sky);
-  font-family: var(--sp-font-mono);
+  font-family: var(--sp-font-body);
   font-size: 0.71rem;
   padding: 0.22rem 0.52rem;
   border-radius: 4px;
@@ -1431,7 +1427,7 @@
 .portal-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(2, 6, 23, 0.8);
+  background: rgba(19, 19, 18, 0.8);
   backdrop-filter: blur(5px);
   z-index: 3000;
   display: flex;

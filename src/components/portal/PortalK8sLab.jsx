@@ -24,7 +24,7 @@ const QUICK_COMMANDS = [
 
 const UPI_ID = 'abhishekpathak1111@upi';
 const UPI_PAY_URI =
-  'upi://pay?pa=abhishekpathak1111@upi&pn=Abhishek%20Pathak&am=1700&cu=INR&tn=DevOpsWithAI%20K8s%20Lab';
+  'upi://pay?pa=abhishekpathak1111@upi&pn=Abhishek%20Pathak&am=2000&cu=INR&tn=DevOpsWithAI%20K8s%20Lab';
 
 export default function PortalK8sLab({
   currentUser,
@@ -98,9 +98,9 @@ export default function PortalK8sLab({
       <div className="portal-section-head">
         <div>
           <div className="portal-eyebrow">
-            <span>04 // KUBERNETES SANDBOX SERVER</span>
+            <span>Kubernetes practice lab</span>
             <span className="portal-eyebrow-sep" aria-hidden="true">·</span>
-            <span className="portal-eyebrow-muted">SIMULATED SHOWCASE</span>
+            <span className="portal-eyebrow-muted">Simulated cluster</span>
           </div>
           <h2 id="k8s-lab-heading">Dedicated Kubernetes Lab Server</h2>
           <p className="portal-section-sub">
@@ -113,7 +113,7 @@ export default function PortalK8sLab({
             <>
               <span className="portal-mono-tag portal-mono-tag--emerald">
                 <Unlock size={12} />
-                CLUSTER ONLINE · SANDBOX ACTIVATED
+                Lab active
               </span>
               <span
                 style={{
@@ -129,7 +129,7 @@ export default function PortalK8sLab({
           ) : (
             <span className="portal-mono-tag portal-mono-tag--amber">
               <Lock size={12} />
-              LOCKED · $20 ACTIVATION REQUIRED
+              Locked · ₹2,000 to activate
             </span>
           )}
         </div>
@@ -139,34 +139,34 @@ export default function PortalK8sLab({
         <div className="portal-k8s-locked-blueprint">
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             <div className="portal-eyebrow">
-              <span>CLUSTER SPECIFICATION</span>
+              <span>What you get</span>
               <span className="portal-eyebrow-sep" aria-hidden="true">·</span>
-              <span className="portal-eyebrow-muted">DWAI-SANDBOX-01</span>
+              <span className="portal-eyebrow-muted">dwai-sandbox-01</span>
             </div>
             <h3 style={{ fontSize: '1.35rem' }}>
               Test Kubernetes Workflows in an Isolated 3-Node Sandbox
             </h3>
             <p style={{ color: 'var(--sp-text)' }}>
-              Pay $20 to activate your dedicated Kubernetes lab server so you can test Kubernetes, run{' '}
+              Pay ₹2,000 to activate your dedicated Kubernetes lab server so you can test Kubernetes, run{' '}
               <code style={{ fontFamily: 'var(--sp-font-mono)', color: 'var(--sp-sky)' }}>kubectl</code>{' '}
               diagnostics, and complete cluster labs.
             </p>
 
             <div className="portal-k8s-spec-grid">
               <div className="portal-k8s-node-cell">
-                <div className="portal-label" style={{ marginBottom: '0.2rem' }}>CONTROL PLANE</div>
+                <div className="portal-label" style={{ marginBottom: '0.2rem' }}>Control plane</div>
                 <div style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.82rem', color: 'var(--sp-white)' }}>
                   1× control-plane-01 (v1.31.2)
                 </div>
               </div>
               <div className="portal-k8s-node-cell">
-                <div className="portal-label" style={{ marginBottom: '0.2rem' }}>WORKER NODES</div>
+                <div className="portal-label" style={{ marginBottom: '0.2rem' }}>Worker nodes</div>
                 <div style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.82rem', color: 'var(--sp-white)' }}>
                   2× worker-spot (01 &amp; 02)
                 </div>
               </div>
               <div className="portal-k8s-node-cell">
-                <div className="portal-label" style={{ marginBottom: '0.2rem' }}>INCIDENT MISSIONS</div>
+                <div className="portal-label" style={{ marginBottom: '0.2rem' }}>Incident missions</div>
                 <div style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.82rem', color: 'var(--sp-white)' }}>
                   CrashLoop, Scale, OOMKilled
                 </div>
@@ -176,11 +176,11 @@ export default function PortalK8sLab({
 
           <div className="portal-k8s-offer-box">
             <div>
-              <div className="portal-label">SANDBOX PROVISIONING PASS · INDIA UPI</div>
+              <div className="portal-label">Lab pass · pay by UPI</div>
               <div className="portal-k8s-price-line">
-                <span className="portal-k8s-price">$20</span>
+                <span className="portal-k8s-price">₹2,000</span>
                 <span style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.8rem', color: 'var(--sp-muted)' }}>
-                  USD · ~₹1,700 INR VIA UPI
+                  one-time, by UPI
                 </span>
               </div>
               <p style={{ fontSize: '0.85rem', color: 'var(--sp-muted)', marginTop: '0.5rem' }}>
@@ -260,7 +260,7 @@ export default function PortalK8sLab({
                 style={{ textDecoration: 'none', justifyContent: 'center' }}
               >
                 <QrCode size={17} />
-                <span>Pay ₹1,700 via UPI App</span>
+                <span>Pay ₹2,000 via UPI app</span>
                 <ExternalLink size={14} />
               </a>
               <div
@@ -270,8 +270,8 @@ export default function PortalK8sLab({
               >
                 After payment, email your UTR to{' '}
                 <a
-                  href={`mailto:mr.abhishekpathak@gmail.com?subject=${encodeURIComponent('K8s Lab UPI Activation')}&body=${encodeURIComponent(`Hi Abhishek,\n\nI completed the ₹1,700 ($20) UPI payment to ${UPI_ID}.\nAccount email: ${currentUser?.email || ''}\nUTR / Transaction ID: `)}`}
-                  style={{ color: '#38bdf8', textDecoration: 'underline' }}
+                  href={`mailto:mr.abhishekpathak@gmail.com?subject=${encodeURIComponent('K8s Lab UPI Activation')}&body=${encodeURIComponent(`Hi Abhishek,\n\nI completed the ₹2,000 UPI payment to ${UPI_ID}.\nAccount email: ${currentUser?.email || ''}\nUTR / Transaction ID: `)}`}
+                  style={{ color: '#ece9e2', textDecoration: 'underline' }}
                 >
                   mr.abhishekpathak@gmail.com
                 </a>{' '}
@@ -288,7 +288,7 @@ export default function PortalK8sLab({
               <Server size={20} color="#34d399" />
               <div>
                 <div style={{ fontFamily: 'var(--sp-font-mono)', fontSize: '0.75rem', color: '#34d399', fontWeight: 700 }}>
-                  CLUSTER ONLINE · SANDBOX ACTIVATED
+                  Lab active
                 </div>
                 <div style={{ fontSize: '0.88rem', color: 'var(--sp-text)' }}>
                   Context: <strong>{clusterSnapshot.clusterName}</strong> ({clusterSnapshot.clusterVersion}) · Student: {currentUser?.email}
@@ -362,7 +362,7 @@ export default function PortalK8sLab({
                         ) : (
                           <span className="portal-status-inline portal-status-inline--rose" style={{ fontSize: '0.7rem' }}>
                             <span className="portal-status-dot" aria-hidden="true" />
-                            INCIDENT ACTIVE
+                            Incident active
                           </span>
                         )}
                       </div>
@@ -478,7 +478,7 @@ export default function PortalK8sLab({
                 aria-live="polite"
               >
                 {(!k8sLab.commandHistory || k8sLab.commandHistory.length === 0) ? (
-                  <div style={{ color: '#94a3b8' }}>
+                  <div style={{ color: 'rgba(236, 233, 226, 0.62)' }}>
                     {`# Connected to ${clusterSnapshot.clusterName} (${clusterSnapshot.clusterVersion})\n# Click a quick command chip or type \`kubectl get pods\` below to begin diagnostics.`}
                   </div>
                 ) : (
