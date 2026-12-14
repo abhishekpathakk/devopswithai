@@ -8,9 +8,7 @@ const PrivacyPolicy = () => {
   return (
     <div style={{ paddingTop: '110px', paddingBottom: '6rem' }}>
       <article className="container" style={{ maxWidth: '820px' }}>
-        <h1 className="text-display" style={{ marginBottom: '1.5rem' }}>
-          Privacy Policy
-        </h1>
+        <h1 className="text-display" style={{ marginBottom: '1.5rem' }}>Privacy policy</h1>
         <p style={{ color: 'var(--color-text-secondary)', marginBottom: '2.5rem' }}>
           This Privacy Policy explains how DevOpsWithAI (&ldquo;we&rdquo;, &ldquo;us&rdquo;,
           operated by Abhishek Pathak at <strong>devopswithai.in</strong>) collects, uses, and
@@ -19,7 +17,7 @@ const PrivacyPolicy = () => {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
           <section style={{ borderTop: '1px solid var(--color-border)', paddingTop: '1.5rem' }}>
-            <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>1. Information We Collect</h2>
+            <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>1. Information we collect</h2>
             <p style={{ fontSize: '1rem', marginBottom: '0.75rem' }}>
               We only collect information you voluntarily provide through our contact, consultation,
               career application, or industrial training enrollment forms, such as:
@@ -32,7 +30,7 @@ const PrivacyPolicy = () => {
           </section>
 
           <section style={{ borderTop: '1px solid var(--color-border)', paddingTop: '1.5rem' }}>
-            <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>2. How We Use Information</h2>
+            <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>2. How we use information</h2>
             <p style={{ fontSize: '1rem', marginBottom: 0 }}>
               Submitted information is used solely to respond to your inquiry, schedule technical
               consultations, process training enrollments, or evaluate career applications. We do
@@ -41,7 +39,7 @@ const PrivacyPolicy = () => {
           </section>
 
           <section style={{ borderTop: '1px solid var(--color-border)', paddingTop: '1.5rem' }}>
-            <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>3. Infrastructure &amp; Storage</h2>
+            <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>3. Infrastructure &amp; storage</h2>
             <p style={{ fontSize: '1rem', marginBottom: 0 }}>
               Static site assets are served via AWS CloudFront and S3. Form submissions are
               transmitted over HTTPS and stored securely in AWS cloud services (API Gateway, AWS
@@ -50,7 +48,7 @@ const PrivacyPolicy = () => {
           </section>
 
           <section style={{ borderTop: '1px solid var(--color-border)', paddingTop: '1.5rem' }}>
-            <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>4. Cookies &amp; Third-Party Links</h2>
+            <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>4. Cookies &amp; third-party links</h2>
             <p style={{ fontSize: '1rem', marginBottom: 0 }}>
               We do not run invasive advertising trackers. Our site may link to external platforms
               such as LinkedIn or GitHub; their respective privacy policies govern your activity on
@@ -59,7 +57,7 @@ const PrivacyPolicy = () => {
           </section>
 
           <section style={{ borderTop: '1px solid var(--color-border)', paddingTop: '1.5rem' }}>
-            <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>5. Data Requests &amp; Contact</h2>
+            <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>5. Data requests &amp; contact</h2>
             <p style={{ fontSize: '1rem', marginBottom: 0 }}>
               You may request access to, correction of, or deletion of your submitted information at
               any time by emailing{' '}

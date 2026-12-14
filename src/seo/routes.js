@@ -171,7 +171,7 @@ const STATIC_ROUTES = [
   },
   {
     path: '/modernization-lab',
-    title: 'AI-Driven Modernization Lab | Engineering Blueprints — DevOpsWithAI',
+    title: 'Modernization Lab | Worked Examples by Abhishek Pathak — DevOpsWithAI',
     description:
       'Explore five end-to-end engineering blueprints by Abhishek Pathak: Legacy to Cloud-Native, Business Requirement to MVP, Monolith to Modular, Manual to CI/CD, and Traditional Infra to IaC.',
     keywords:
@@ -258,7 +258,7 @@ const SERVICE_ROUTES = Object.entries(servicesData).map(([serviceId, service]) =
   return {
     path: `/services/${serviceId}`,
     serviceId,
-    title: `${service.title} | DevOpsWithAI`,
+    title: `${service.title} | Abhishek Pathak — DevOpsWithAI`,
     description: service.description,
     keywords:
       SERVICE_KEYWORDS_BY_ID[serviceId] ||
@@ -428,7 +428,7 @@ export function getStructuredData(pathname = '/') {
         {
           '@type': 'CollectionPage',
           '@id': `${SITE_URL}/modernization-lab#page`,
-          name: 'AI-Driven Modernization Lab',
+          name: 'Modernization Lab',
           description: matchedRoute.description,
           url: `${SITE_URL}/modernization-lab`,
           mainEntity: { '@id': `${SITE_URL}/modernization-lab#blueprints` },
@@ -436,7 +436,7 @@ export function getStructuredData(pathname = '/') {
         {
           '@type': 'ItemList',
           '@id': `${SITE_URL}/modernization-lab#blueprints`,
-          name: 'AI-Driven Engineering Blueprints',
+          name: 'Modernization worked examples',
           numberOfItems: MODERNIZATION_BLUEPRINTS.length,
           itemListElement: MODERNIZATION_BLUEPRINTS.map((bp, index) => ({
             '@type': 'ListItem',

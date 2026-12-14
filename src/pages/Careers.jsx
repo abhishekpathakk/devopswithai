@@ -7,7 +7,7 @@ const ROLES = [
     id: 'devops-intern',
     title: 'DevOps & Cloud Intern',
     category: 'Intern',
-    experience: 'Fresher (0–1 Years)',
+    experience: 'Fresher (0–1 years)',
     filterKey: 'fresher',
     location: 'Remote • India / Global',
     type: 'Internship (Full-Time)',
@@ -32,7 +32,7 @@ const ROLES = [
     id: 'devops-engineer-fresher',
     title: 'Associate DevOps Engineer',
     category: 'DevOps Engineer',
-    experience: 'Fresher (0–1 Years)',
+    experience: 'Fresher (0–1 years)',
     filterKey: 'fresher',
     location: 'Remote • India / Global',
     type: 'Full-Time',
@@ -57,7 +57,7 @@ const ROLES = [
     id: 'devops-engineer-mid',
     title: 'DevOps Engineer',
     category: 'DevOps Engineer',
-    experience: '2–4 Years',
+    experience: '2–4 years',
     filterKey: '2-4',
     location: 'Remote • India / Global',
     type: 'Full-Time',
@@ -82,7 +82,7 @@ const ROLES = [
     id: 'senior-devops-engineer',
     title: 'Senior DevOps / Platform Engineer',
     category: 'DevOps Engineer',
-    experience: '4–8 Years',
+    experience: '4–8 years',
     filterKey: '4-8',
     location: 'Remote • India / Global',
     type: 'Full-Time',
@@ -107,7 +107,7 @@ const ROLES = [
     id: 'cloud-devops-architect',
     title: 'Cloud & DevOps Architect',
     category: 'Architect',
-    experience: '8–12 Years',
+    experience: '8–12 years',
     filterKey: '8-12',
     location: 'Remote • India / Global',
     type: 'Full-Time / Principal',
@@ -131,11 +131,11 @@ const ROLES = [
 ];
 
 const FILTERS = [
-  { key: 'all', label: 'All Open Roles' },
-  { key: 'fresher', label: 'Fresher / Intern (0–1 Yrs)' },
-  { key: '2-4', label: '2–4 Years' },
-  { key: '4-8', label: '4–8 Years' },
-  { key: '8-12', label: '8–12 Years' },
+  { key: 'all', label: 'All roles' },
+  { key: 'fresher', label: 'Freshers and interns (0–1 yrs)' },
+  { key: '2-4', label: '2–4 years' },
+  { key: '4-8', label: '4–8 years' },
+  { key: '8-12', label: '8–12 years' },
 ];
 
 const Careers = () => {
@@ -157,7 +157,7 @@ const Careers = () => {
     <div style={{ paddingTop: '110px', paddingBottom: '6rem' }}>
       <section className="container" style={{ marginBottom: '3.5rem' }}>
         <h1 className="text-display" style={{ maxWidth: '820px', marginBottom: '1.25rem' }}>
-          Build Production Systems With Us
+          Work with me
         </h1>
         <p
           style={{
@@ -167,9 +167,9 @@ const Careers = () => {
             marginBottom: '2rem',
           }}
         >
-          We hire year-round across every stage of engineering—from curious freshers and interns
-          learning real cloud workflows to experienced DevOps engineers and principal architects.
-          All listed positions remain open for rolling applications.
+          I hire year-round, from freshers and interns learning real cloud work to experienced
+          DevOps engineers and architects. Every role below stays open until it is filled, so
+          apply whenever you are ready.
         </p>
 
         {/* Filter Bar */}
@@ -191,10 +191,7 @@ const Careers = () => {
                   }
                 }}
                 style={{
-                  fontFamily: 'var(--font-mono)',
                   fontSize: '0.78rem',
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
                   padding: '0.55rem 1rem',
                   borderRadius: '4px',
                   cursor: 'pointer',
@@ -220,7 +217,7 @@ const Careers = () => {
             borderTop: '1px solid var(--color-border)',
           }}
         >
-          {visibleRoles.map((role, index) => {
+          {visibleRoles.map((role) => {
             const isOpen = expandedRoleId === role.id;
             const mailSubject = encodeURIComponent(
               `Application: ${role.title} (${role.experience})`
@@ -265,15 +262,10 @@ const Careers = () => {
                         gap: '0.75rem',
                         flexWrap: 'wrap',
                         marginBottom: '0.5rem',
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '0.75rem',
-                        letterSpacing: '0.1em',
-                        textTransform: 'uppercase',
+                        fontSize: '0.88rem',
                         color: 'var(--color-text-secondary)',
                       }}
                     >
-                      <span>0{index + 1}</span>
-                      <span>•</span>
                       <span>{role.category}</span>
                       <span>•</span>
                       <span
@@ -312,14 +304,11 @@ const Careers = () => {
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '0.5rem',
-                      fontFamily: 'var(--font-mono)',
                       fontSize: '0.78rem',
-                      letterSpacing: '0.08em',
-                      textTransform: 'uppercase',
                       color: 'var(--color-text-primary)',
                     }}
                   >
-                    {isOpen ? 'Hide JD' : 'View JD'}
+                    {isOpen ? 'Hide details' : 'Show details'}
                     {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
                   </div>
                 </button>
@@ -354,15 +343,13 @@ const Careers = () => {
                       <div>
                         <h3
                           style={{
-                            fontFamily: 'var(--font-mono)',
-                            fontSize: '0.8rem',
-                            letterSpacing: '0.12em',
-                            textTransform: 'uppercase',
+                            fontSize: '1rem',
+                            fontWeight: 600,
                             color: 'var(--color-text-secondary)',
                             marginBottom: '1rem',
                           }}
                         >
-                          Key Responsibilities
+                          What you'll do
                         </h3>
                         <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
                           {role.responsibilities.map((item, i) => (
@@ -390,15 +377,13 @@ const Careers = () => {
                       <div>
                         <h3
                           style={{
-                            fontFamily: 'var(--font-mono)',
-                            fontSize: '0.8rem',
-                            letterSpacing: '0.12em',
-                            textTransform: 'uppercase',
+                            fontSize: '1rem',
+                            fontWeight: 600,
                             color: 'var(--color-text-secondary)',
                             marginBottom: '1rem',
                           }}
                         >
-                          Requirements &amp; Qualifications
+                          What you'll need
                         </h3>
                         <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
                           {role.requirements.map((item, i) => (
@@ -436,7 +421,6 @@ const Careers = () => {
                         <span
                           key={tech}
                           style={{
-                            fontFamily: 'var(--font-mono)',
                             fontSize: '0.75rem',
                             padding: '0.3rem 0.7rem',
                             border: '1px solid var(--color-border)',
@@ -470,8 +454,7 @@ const Careers = () => {
                       <Link
                         to="/#contact"
                         style={{
-                          fontFamily: 'var(--font-mono)',
-                          fontSize: '0.8rem',
+                          fontSize: '0.95rem',
                           color: 'var(--color-text-secondary)',
                           textDecoration: 'underline',
                         }}

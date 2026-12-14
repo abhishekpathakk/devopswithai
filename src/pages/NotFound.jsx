@@ -5,9 +5,7 @@ const NotFound = () => {
   return (
     <div style={{ paddingTop: '120px', paddingBottom: '6rem' }}>
       <section className="container" style={{ maxWidth: '760px', textAlign: 'center' }}>
-        <h1 className="text-display" style={{ marginBottom: '1.25rem' }}>
-          Page Not Found
-        </h1>
+        <h1 className="text-display" style={{ marginBottom: '1.25rem' }}>Page not found</h1>
         <p
           style={{
             fontSize: '1.1rem',

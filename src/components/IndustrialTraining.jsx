@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { m } from 'framer-motion';
-import { Code, GraduationCap, ArrowRight } from 'lucide-react';
+import { Code, GraduationCap } from 'lucide-react';
 
 const showStudentPortal = import.meta.env.VITE_HIDE_STUDENT_PORTAL !== 'true';
 
@@ -105,7 +105,7 @@ const IndustrialTraining = () => {
           </div>
 
           {/* Student Testimonials & Packages */}
-          <div className="student-wall" style={{ padding: '4rem 2rem', backgroundColor: 'rgba(100, 150, 255, 0.05)', borderRadius: '24px', border: '1px solid var(--color-border)' }}>
+          <div className="student-wall" style={{ padding: '4rem 2rem', backgroundColor: 'var(--color-bg-secondary)', borderRadius: '24px', border: '1px solid var(--color-border)' }}>
             <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
               <h2 className="text-title" style={{ marginBottom: '1rem' }}>Where our students work now</h2>
               <p style={{ color: 'var(--color-text-secondary)', fontSize: 'min(1.1rem, 4vw)' }}>Recent students and the roles they joined after the program.</p>
@@ -134,22 +134,12 @@ const IndustrialTraining = () => {
             </div>
           </div>
           
-          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', marginTop: '4rem' }}>
-            <button 
-              className="btn btn-primary" 
-              style={{ padding: '1.25rem 3rem', fontSize: '1.2rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
-              onClick={() => document.getElementById('enroll')?.scrollIntoView({ behavior: 'smooth' })}
-            >
-              Enroll in Industrial Training <ArrowRight size={20} />
-            </button>
-            {showStudentPortal && <Link
-              to="/student-portal"
-              className="btn btn-outline"
-              style={{ padding: '1.25rem 2.25rem', fontSize: '1.1rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
-            >
-              Open Student Portal <ArrowRight size={18} />
-            </Link>}
-          </div>
+          {showStudentPortal && (
+            <p style={{ textAlign: 'center', marginTop: '3rem', color: 'var(--color-text-secondary)' }}>
+              Already enrolled?{' '}
+              <Link to="/student-portal" className="home-inline-link">Open the student portal</Link>
+            </p>
+          )}
 
         </div>
       </section>

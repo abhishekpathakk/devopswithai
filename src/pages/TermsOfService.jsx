@@ -8,9 +8,7 @@ const TermsOfService = () => {
   return (
     <div style={{ paddingTop: '110px', paddingBottom: '6rem' }}>
       <article className="container" style={{ maxWidth: '820px' }}>
-        <h1 className="text-display" style={{ marginBottom: '1.5rem' }}>
-          Terms of Service
-        </h1>
+        <h1 className="text-display" style={{ marginBottom: '1.5rem' }}>Terms of service</h1>
         <p style={{ color: 'var(--color-text-secondary)', marginBottom: '2.5rem' }}>
           By accessing or using <strong>devopswithai.in</strong>, operated by Abhishek Pathak
           (&ldquo;DevOpsWithAI&rdquo;), you agree to the following terms.
@@ -18,7 +16,7 @@ const TermsOfService = () => {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
           <section style={{ borderTop: '1px solid var(--color-border)', paddingTop: '1.5rem' }}>
-            <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>1. Scope of Information</h2>
+            <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>1. Scope of information</h2>
             <p style={{ fontSize: '1rem', marginBottom: 0 }}>
               All architecture blueprints, Modernization Lab demos, and technical write-ups on this
               website are provided for informational and illustrative purposes. Formal consulting,
@@ -28,7 +26,7 @@ const TermsOfService = () => {
           </section>
 
           <section style={{ borderTop: '1px solid var(--color-border)', paddingTop: '1.5rem' }}>
-            <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>2. Industrial Training &amp; Careers</h2>
+            <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>2. Industrial training &amp; careers</h2>
             <p style={{ fontSize: '1rem', marginBottom: 0 }}>
               Submitting an enrollment inquiry or career application does not guarantee cohort
               admission or an offer of employment. Curriculum schedules, mentorship formats, and
@@ -37,7 +35,7 @@ const TermsOfService = () => {
           </section>
 
           <section style={{ borderTop: '1px solid var(--color-border)', paddingTop: '1.5rem' }}>
-            <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>3. Intellectual Property</h2>
+            <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>3. Intellectual property</h2>
             <p style={{ fontSize: '1rem', marginBottom: 0 }}>
               All original content, branding, interactive demos, and copy on devopswithai.in remain
               the intellectual property of Abhishek Pathak / DevOpsWithAI unless otherwise stated.
@@ -46,7 +44,7 @@ const TermsOfService = () => {
           </section>
 
           <section style={{ borderTop: '1px solid var(--color-border)', paddingTop: '1.5rem' }}>
-            <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>4. Acceptable Use &amp; Liability</h2>
+            <h2 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>4. Acceptable use &amp; liability</h2>
             <p style={{ fontSize: '1rem', marginBottom: 0 }}>
               You agree not to misuse this website, attempt unauthorized access to backend
               endpoints, or run automated scraping/load traffic against our infrastructure. This

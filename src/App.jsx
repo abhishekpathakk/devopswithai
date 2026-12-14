@@ -93,7 +93,7 @@ function App() {
             <BrainCircuit size={28} />
             <span style={{ display: 'flex', flexDirection: 'column', lineHeight: '1.1' }}>
               <span>Abhishek Pathak</span>
-              <span style={{ fontSize: '0.7rem', fontWeight: '500', color: 'var(--color-text-secondary)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>DevOps &amp; AI</span>
+              <span style={{ fontSize: '0.78rem', fontWeight: '500', color: 'var(--color-text-secondary)' }}>DevOps with AI</span>
             </span>
           </Link>
 
@@ -117,7 +117,7 @@ function App() {
             {isHome ? (
               <>
                 <Link to="/modernization-lab" className="nav-link" onClick={() => setIsMenuOpen(false)}>Modernization Lab</Link>
-                <Link to="/about" className="nav-link" onClick={() => setIsMenuOpen(false)}>About Us</Link>
+                <Link to="/about" className="nav-link" onClick={() => setIsMenuOpen(false)}>About</Link>
                 <Link to="/careers" className="nav-link" onClick={() => setIsMenuOpen(false)}>Careers</Link>
                 <Link to="/industrial-training" className="nav-link" style={{ color: 'var(--color-accent)' }} onClick={() => setIsMenuOpen(false)}>Industrial Training</Link>
                 {showStudentPortal && <Link to="/student-portal" className="nav-link" onClick={() => setIsMenuOpen(false)}>Student Portal</Link>}
@@ -126,7 +126,7 @@ function App() {
               <>
                 <Link to="/" className="nav-link" onClick={() => setIsMenuOpen(false)}>Home</Link>
                 <Link to="/modernization-lab" className="nav-link" onClick={() => setIsMenuOpen(false)}>Modernization Lab</Link>
-                <Link to="/about" className="nav-link" onClick={() => setIsMenuOpen(false)}>About Us</Link>
+                <Link to="/about" className="nav-link" onClick={() => setIsMenuOpen(false)}>About</Link>
                 <Link to="/careers" className="nav-link" onClick={() => setIsMenuOpen(false)}>Careers</Link>
                 <Link to="/industrial-training" className="nav-link" style={{ color: 'var(--color-accent)' }} onClick={() => setIsMenuOpen(false)}>Industrial Training</Link>
                 {showStudentPortal && <Link to="/student-portal" className="nav-link" onClick={() => setIsMenuOpen(false)}>Student Portal</Link>}
@@ -172,7 +172,7 @@ function App() {
                 }
               }}
             >
-              Contact Us
+              Contact
             </Link>
           </div>
         </div>
@@ -200,7 +200,7 @@ function App() {
         <div className="container">
           <div className="footer-grid">
             <div>
-              <div className="footer-logo">Abhishek Pathak<br /><span style={{ fontSize: '1rem', color: 'var(--color-text-secondary)' }}>DevOps &amp; AI</span></div>
+              <div className="footer-logo">Abhishek Pathak<br /><span style={{ fontSize: '1rem', color: 'var(--color-text-secondary)' }}>DevOps with AI</span></div>
               <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem' }}>
                 DevOps, cloud and software modernization work by Abhishek Pathak, plus hands-on industrial training for engineers starting out.
               </p>
@@ -208,7 +208,7 @@ function App() {
             <div>
               <div className="footer-title">Capabilities</div>
               <div className="footer-links">
-                <Link to="/services/app-development" className="footer-link">AI-Driven App Dev</Link>
+                <Link to="/services/app-development" className="footer-link">App development</Link>
                 <Link to="/services/modernization" className="footer-link">Legacy Modernization</Link>
                 <Link to="/services/rapid-mvp" className="footer-link">Rapid MVP</Link>
                 <Link to="/services/devops-cloud" className="footer-link">DevOps &amp; Cloud</Link>
@@ -218,7 +218,7 @@ function App() {
             <div>
               <div className="footer-title">Company</div>
               <div className="footer-links">
-                <Link to="/about" className="footer-link">About Us</Link>
+                <Link to="/about" className="footer-link">About</Link>
                 {showStudentPortal && <Link to="/student-portal" className="footer-link">Student Portal</Link>}
                 <Link to="/case-studies" className="footer-link">Case Studies</Link>
                 <Link to="/careers" className="footer-link">Careers</Link>

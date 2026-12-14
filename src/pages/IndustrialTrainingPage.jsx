@@ -60,8 +60,8 @@ const IndustrialTrainingPage = () => {
         <div className="container">
           <div style={{ maxWidth: '600px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-              <h2 style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>Enroll Now</h2>
-              <p style={{ color: 'var(--color-text-secondary)', fontSize: '1.1rem' }}>Secure your spot in the next Industrial Training cohort.</p>
+              <h2 style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>Apply for the next batch</h2>
+              <p style={{ color: 'var(--color-text-secondary)', fontSize: '1.1rem' }}>Leave your details and I'll get back to you with dates, fees and the syllabus.</p>
             </div>
 
             {submitted ? (
@@ -84,22 +84,22 @@ const IndustrialTrainingPage = () => {
               >
                 <div>
                   <label htmlFor="training-name" style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>Full Name</label>
-                  <input id="training-name" type="text" name="name" required value={formData.name} onChange={handleChange} className="form-input" style={{ width: '100%', padding: '1rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-primary)', color: 'var(--color-text-primary)' }} placeholder="John Doe" />
+                  <input id="training-name" type="text" name="name" required value={formData.name} onChange={handleChange} className="form-input" style={{ width: '100%', padding: '1rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-primary)', color: 'var(--color-text-primary)' }} />
                 </div>
                 
                 <div>
                   <label htmlFor="training-email" style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>Email Address</label>
-                  <input id="training-email" type="email" name="email" required value={formData.email} onChange={handleChange} className="form-input" style={{ width: '100%', padding: '1rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-primary)', color: 'var(--color-text-primary)' }} placeholder="john@example.com" />
+                  <input id="training-email" type="email" name="email" required value={formData.email} onChange={handleChange} className="form-input" style={{ width: '100%', padding: '1rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-primary)', color: 'var(--color-text-primary)' }} />
                 </div>
 
                 <div>
                   <label htmlFor="training-phone" style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>Phone Number</label>
-                  <input id="training-phone" type="tel" name="phone" required value={formData.phone} onChange={handleChange} className="form-input" style={{ width: '100%', padding: '1rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-primary)', color: 'var(--color-text-primary)' }} placeholder="+91 9876543210" />
+                  <input id="training-phone" type="tel" name="phone" required value={formData.phone} onChange={handleChange} className="form-input" style={{ width: '100%', padding: '1rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-primary)', color: 'var(--color-text-primary)' }} placeholder="+91" />
                 </div>
 
                 <div>
                   <label htmlFor="training-college" style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>College / University</label>
-                  <input id="training-college" type="text" name="college" required value={formData.college} onChange={handleChange} className="form-input" style={{ width: '100%', padding: '1rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-primary)', color: 'var(--color-text-primary)' }} placeholder="e.g. Graphic Era Dehradun" />
+                  <input id="training-college" type="text" name="college" required value={formData.college} onChange={handleChange} className="form-input" style={{ width: '100%', padding: '1rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-primary)', color: 'var(--color-text-primary)' }} placeholder="Your college or university" />
                 </div>
 
                 <div>
